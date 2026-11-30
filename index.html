@@ -308,7 +308,7 @@
       <li>Odłącz i podłącz USB. Dioda głowicy co 2 s krótko błyska — głowica działa (czerwony błysk = jeszcze bez pary). Na akumulatorze, bez kabla do komputera i bez odczytu, głowica zasypia po 1 min (dioda gaśnie) — obudzisz ją, przytrzymując przycisk ok. 1 s.</li>
     </ol>
     <div class="actions">
-      <esp-web-install-button manifest="manifest-opto.json?v=ba9838a">
+      <esp-web-install-button manifest="manifest-opto.json?v=2127839">
         <button slot="activate" class="btn">Zainstaluj optogłowicę</button>
         <span slot="unsupported" class="status">Ta przeglądarka nie obsługuje instalacji. Użyj Chrome lub Edge.</span>
         <span slot="not-allowed" class="status">Strona musi być otwarta przez https.</span>
@@ -330,7 +330,7 @@
     <div class="actions">
       <button class="btn secondary" id="dongle-prep">Krok 1: przełącz dongle w tryb wgrywania</button>
       <div class="status" id="dongle-prep-status" aria-live="polite"></div>
-      <esp-web-install-button manifest="manifest-dongle.json?v=ba9838a">
+      <esp-web-install-button manifest="manifest-dongle.json?v=2127839">
         <button slot="activate" class="btn">Krok 2: zainstaluj dongle</button>
         <span slot="unsupported" class="status">Ta przeglądarka nie obsługuje instalacji. Użyj Chrome lub Edge.</span>
         <span slot="not-allowed" class="status">Strona musi być otwarta przez https.</span>
@@ -664,7 +664,7 @@
   <details>
     <summary>Dongle — dioda LED_1 (bateria głowicy)</summary>
     <div class="table-wrap"><table>
-      <tr><td>świeci ciągle</td><td>łącze działa, akumulator głowicy powyżej ok. 3,7 V (albo głowica nie podaje pomiaru baterii)</td></tr>
+      <tr><td>zgaszona</td><td>łącze działa, akumulator głowicy powyżej ok. 3,7 V (albo głowica nie podaje pomiaru baterii)</td></tr>
       <tr><td>krótki błysk co 2 s</td><td>ok. 3,6–3,7 V (ok. 20–30%)</td></tr>
       <tr><td>miga 1 raz na sekundę</td><td>ok. 3,5–3,6 V (ok. 10–20%)</td></tr>
       <tr><td>miga 4 razy na sekundę</td><td>poniżej 3,5 V — naładuj głowicę</td></tr>
