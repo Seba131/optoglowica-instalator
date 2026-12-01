@@ -308,7 +308,7 @@
       <li>Odłącz i podłącz USB. Dioda głowicy co 2 s krótko błyska — głowica działa (czerwony błysk = jeszcze bez pary). Na akumulatorze, bez kabla do komputera i bez odczytu, głowica zasypia po 1 min (dioda gaśnie) — obudzisz ją, przytrzymując przycisk ok. 1 s.</li>
     </ol>
     <div class="actions">
-      <esp-web-install-button manifest="manifest-opto.json?v=2127839">
+      <esp-web-install-button manifest="manifest-opto.json?v=a911cab">
         <button slot="activate" class="btn">Zainstaluj optogłowicę</button>
         <span slot="unsupported" class="status">Ta przeglądarka nie obsługuje instalacji. Użyj Chrome lub Edge.</span>
         <span slot="not-allowed" class="status">Strona musi być otwarta przez https.</span>
@@ -330,7 +330,7 @@
     <div class="actions">
       <button class="btn secondary" id="dongle-prep">Krok 1: przełącz dongle w tryb wgrywania</button>
       <div class="status" id="dongle-prep-status" aria-live="polite"></div>
-      <esp-web-install-button manifest="manifest-dongle.json?v=2127839">
+      <esp-web-install-button manifest="manifest-dongle.json?v=a911cab">
         <button slot="activate" class="btn">Krok 2: zainstaluj dongle</button>
         <span slot="unsupported" class="status">Ta przeglądarka nie obsługuje instalacji. Użyj Chrome lub Edge.</span>
         <span slot="not-allowed" class="status">Strona musi być otwarta przez https.</span>
@@ -424,7 +424,7 @@
     </div>
     <ol id="pair-steps">
       <li>Połóż głowicę <strong>obok dongla</strong> (najlepiej do 1 m).</li>
-      <li><strong>Przytrzymaj przycisk głowicy.</strong> Po ok. 3 s dioda głowicy zaświeci na <strong>niebiesko</strong> (na prototypie żółta) — wtedy <strong>puść</strong>. Jeśli głowica spała, po 1 s zaświeci na zielono — to tylko obudzenie, trzymaj dalej do niebieskiej. <em>Prototyp bez diody RGB:</em> żółta zapala się już po 1 s, jeśli głowica spała — licz 3 s od naciśnięcia i dopiero wtedy puść.</li>
+      <li><strong>Przytrzymaj przycisk głowicy.</strong> Po ok. 3 s dioda głowicy zaświeci na <strong>niebiesko</strong> — wtedy <strong>puść</strong>. Jeśli głowica spała, po 1 s zaświeci na zielono — to tylko obudzenie, trzymaj dalej do niebieskiej.</li>
       <li>Dioda głowicy zacznie szybko migać. Po kilku sekundach pojawi się tutaj wynik.</li>
     </ol>
     <p class="small" style="margin:0" id="pair-warn">Nie trzymaj przycisku dłużej niż 10 s. Jeśli dioda głowicy zacznie migać bardzo szybko na czerwono, NIE naciskaj — po 5 s para zostanie (krótkie naciśnięcie w tym czasie skasowałoby parę).</p>
@@ -560,7 +560,7 @@
       <li>Połóż głowicę obok dongla.</li>
       <li>Przytrzymaj przycisk <strong>PAIR</strong> dongla (na płytkach bez PAIR: BOOT). Po 3 s diody TX i RX zaświecą na stałe — <strong>puść</strong>. Diody zaczną migać naprzemiennie.<br>
           <span class="small">BOOT wciśnięty przy podłączaniu USB włącza tryb wgrywania — naciskaj go, gdy dongle już pracuje.</span></li>
-      <li>W ciągu 30 s przytrzymaj przycisk głowicy, aż dioda zaświeci na <strong>niebiesko</strong> (ok. 3 s; zielona po 1 s = głowica tylko obudzona — trzymaj dalej) — <strong>puść</strong>. Prototyp bez diody RGB, gdy głowica spała: żółta świeci już po 1 s — licz 3 s i dopiero wtedy puść.</li>
+      <li>W ciągu 30 s przytrzymaj przycisk głowicy, aż dioda zaświeci na <strong>niebiesko</strong> (ok. 3 s; zielona po 1 s = głowica tylko obudzona — trzymaj dalej) — <strong>puść</strong>.</li>
       <li>Sukces: dioda głowicy świeci 2 s na zielono, obie diody dongla 2 s.</li>
     </ol>
     <p class="small" style="margin:10px 0 0">Parowanie zaczyna się dopiero po <strong>puszczeniu</strong> przycisku trzymanego 3–10 s. Krótkie naciśnięcie nic nie robi, a od 10 do 20 s to kasowanie pary — na głowicy dopiero po potwierdzeniu: po puszczeniu czerwona miga bardzo szybko i w ciągu 5 s trzeba krótko (0,1–1 s) nacisnąć przycisk jeszcze raz. Bez tego albo przy dłuższym naciśnięciu para zostaje (takie naciśnięcie nie uruchamia też parowania). Przycisk trzymany dłużej niż 20 s niczego nie robi (zabezpieczenie przed zaciętym przyciskiem) — wtedy po prostu puść. Do kasowania śpiącą głowicę najpierw obudź przyciskiem (ok. 1 s) i puść: przytrzymanie, które ją budzi, nie skasuje pary.</p>
@@ -645,7 +645,6 @@
       <tr><td>5 magentowych mignięć (czerwony + niebieski), potem nic</td><td>układ ≥ 85 °C — ochrona przed przegrzaniem; poczekaj, aż ostygnie, obudź przyciskiem 1 s</td></tr>
       <tr><td>zielona po przytrzymaniu przycisku 1 s</td><td>głowica obudzona — można puścić</td></tr>
     </table></div>
-    <p class="small">Prototyp bez diody RGB: kolory zastępuje żółta dioda na XIAO (świeci, gdy świeciłby dowolny kolor). Stan pary i łącza sprawdzisz wtedy w zakładce Parowanie i diagnostyka.</p>
   </details>
   <details>
     <summary>Dongle — diody TX i RX</summary>
