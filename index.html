@@ -107,7 +107,7 @@
     position: sticky; top: 0; z-index: 5;
     display: flex; gap: 6px; padding: 10px 0;
     background: var(--bg); border-bottom: 1px solid var(--line);
-    overflow-x: auto;
+    flex-wrap: wrap;
   }
   nav.tabs button {
     appearance: none; border: 1px solid var(--line); background: var(--card); color: var(--text);
@@ -256,6 +256,16 @@
   .legend { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
   .legend span { padding: 3px 10px; border-radius: 999px; font-size: .85rem; font-weight: 600; }
 
+  .led { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 8px; vertical-align: -1px; border: 1px solid rgba(0,0,0,.25); }
+  .led.g { background: #22b455; }
+  .led.y { background: #f2b800; }
+  .led.r { background: #e0352b; }
+  .led.b { background: #2f7bf0; }
+  .led.m { background: #d63fc4; }
+  .led.blink { animation: ledblink 1.2s steps(1) infinite; }
+  @keyframes ledblink { 50% { opacity: .2; } }
+  @media (prefers-reduced-motion: reduce) { .led.blink { animation: none; } }
+
   footer {
     margin-top: 40px; padding: 22px 0 32px; border-top: 1px solid var(--line);
     color: var(--muted); font-size: .9rem;
@@ -280,7 +290,8 @@
 <nav class="tabs" role="tablist" aria-label="Sekcje strony">
   <button role="tab" id="tab-install" aria-controls="sec-install" aria-selected="true">1. Instalacja</button>
   <button role="tab" id="tab-term" aria-controls="sec-term" aria-selected="false">2. Parowanie i diagnostyka</button>
-  <button role="tab" id="tab-help" aria-controls="sec-help" aria-selected="false">3. Pomoc i diody</button>
+  <button role="tab" id="tab-help" aria-controls="sec-help" aria-selected="false">3. Pomoc</button>
+  <button role="tab" id="tab-manual" aria-controls="sec-manual" aria-selected="false">4. Instrukcja</button>
 </nav>
 
 <!-- ============================================================ INSTALACJA -->
@@ -308,7 +319,7 @@
       <li>Odłącz i podłącz USB. Dioda głowicy co 2 s krótko błyska — głowica działa (czerwony błysk = jeszcze bez pary). Na akumulatorze, bez kabla do komputera i bez odczytu, głowica zasypia po 1 min (dioda gaśnie) — obudzisz ją, przytrzymując przycisk ok. 1 s.</li>
     </ol>
     <div class="actions">
-      <esp-web-install-button manifest="manifest-opto.json?v=a911cab">
+      <esp-web-install-button manifest="manifest-opto.json?v=c6d4b05">
         <button slot="activate" class="btn">Zainstaluj optogłowicę</button>
         <span slot="unsupported" class="status">Ta przeglądarka nie obsługuje instalacji. Użyj Chrome lub Edge.</span>
         <span slot="not-allowed" class="status">Strona musi być otwarta przez https.</span>
@@ -330,7 +341,7 @@
     <div class="actions">
       <button class="btn secondary" id="dongle-prep">Krok 1: przełącz dongle w tryb wgrywania</button>
       <div class="status" id="dongle-prep-status" aria-live="polite"></div>
-      <esp-web-install-button manifest="manifest-dongle.json?v=a911cab">
+      <esp-web-install-button manifest="manifest-dongle.json?v=c6d4b05">
         <button slot="activate" class="btn">Krok 2: zainstaluj dongle</button>
         <span slot="unsupported" class="status">Ta przeglądarka nie obsługuje instalacji. Użyj Chrome lub Edge.</span>
         <span slot="not-allowed" class="status">Strona musi być otwarta przez https.</span>
@@ -424,7 +435,7 @@
     </div>
     <ol id="pair-steps">
       <li>Połóż głowicę <strong>obok dongla</strong> (najlepiej do 1 m).</li>
-      <li><strong>Przytrzymaj przycisk głowicy.</strong> Po ok. 3 s dioda głowicy zaświeci na <strong>niebiesko</strong> — wtedy <strong>puść</strong>. Jeśli głowica spała, po 1 s zaświeci na zielono — to tylko obudzenie, trzymaj dalej do niebieskiej.</li>
+      <li><strong>Przytrzymaj przycisk głowicy.</strong> Po ok. 3 s dioda głowicy zaświeci na <strong>niebiesko</strong> — wtedy <strong>puść</strong>. Po 1 s zaświeci na zielono (spała — to tylko obudzenie) albo na żółto (była włączona) — <strong>nie puszczaj</strong>, trzymaj dalej do niebieskiej; puszczenie przy żółtej usypia głowicę.</li>
       <li>Dioda głowicy zacznie szybko migać. Po kilku sekundach pojawi się tutaj wynik.</li>
     </ol>
     <p class="small" style="margin:0" id="pair-warn">Nie trzymaj przycisku dłużej niż 10 s. Jeśli dioda głowicy zacznie migać bardzo szybko na czerwono, NIE naciskaj — po 5 s para zostanie (krótkie naciśnięcie w tym czasie skasowałoby parę).</p>
@@ -439,7 +450,7 @@
   <h2>Ustawienia głowicy</h2>
   <h3 style="margin-top:8px">Czas czuwania (usypianie)</h3>
   <details class="more"><summary>Jak działa usypianie</summary>
-    <p class="small">Głowica zasypia, żeby oszczędzać akumulator, gdy przez ustawiony <strong>czas czuwania</strong> nikt nie odczytuje licznika (program odczytowy nie wysyła zapytań i nie odbiera danych; sam nasłuch, np. SML, liczy się najwyżej 5 min). Śpiąca głowica nie odpowiada — przed odczytem <strong>obudź ją: przytrzymaj przycisk głowicy ok. 1 s</strong>. Z kablem USB podłączonym do komputera głowica nie zasypia. Ustawienie zapisuje się w głowicy i zostaje po wyłączeniu; wgranie firmware przez tę stronę przywraca 1 min. Każda minuta czuwania to szacunkowo ok. 1,5 mAh akumulatora — długi czas (np. 30 min) zużywa go wielokrotnie szybciej niż 1 min.</p>
+    <p class="small">Głowica zasypia, żeby oszczędzać akumulator, gdy przez ustawiony <strong>czas czuwania</strong> nikt nie odczytuje licznika (program odczytowy nie wysyła zapytań i nie odbiera danych; sam nasłuch, np. SML, liczy się najwyżej 5 min). Śpiąca głowica nie odpowiada — przed odczytem <strong>obudź ją: przytrzymaj przycisk głowicy ok. 1 s</strong>. Z kablem USB podłączonym do komputera głowica nie zasypia. Włączoną głowicę można też wyłączyć od razu: przytrzymaj przycisk 1–3 s (żółta) i puść. Ustawienie zapisuje się w głowicy i zostaje po wyłączeniu; wgranie firmware przez tę stronę przywraca 1 min. Każda minuta czuwania to szacunkowo ok. 1,5 mAh akumulatora — długi czas (np. 30 min) zużywa go wielokrotnie szybciej niż 1 min.</p>
   </details>
   <div class="row">
     <label for="sleep-sel">Czas czuwania</label>
@@ -465,7 +476,7 @@
 
   <h3>Moc nadawania radia</h3>
   <details class="more"><summary>Jak działa moc nadawania</summary>
-    <p class="small">Jedno ustawienie dla <strong>obu urządzeń naraz</strong> — głowica i dongle nadają z tą samą mocą. Zwykle zostaw <strong>maksymalną</strong> (domyślnie). Niższa moc to mniej zakłóceń dla pobliskiego Wi-Fi i sprawdzian zapasu zasięgu: jeśli łącze działa dobrze przy niskiej mocy, przy maksymalnej będzie pewne. Baterii prawie nie oszczędza. Zmiana jest bezpieczna: przez chwilę oba urządzenia nadają z nową mocą, a przy <strong>obniżaniu</strong> dongle mierzy sygnał w obu kierunkach i zapisuje moc tylko wtedy, gdy jest on nie słabszy niż −75 dBm (zapas); inaczej od razu wraca poprzednia moc. Bez łącza po 30 s głowica sama wraca do poprzedniej. Gdyby zapisana niska moc później przestała wystarczać (np. zamknięta szafka), głowica i dongle po ok. 10–20 s słabego łącza albo jego braku same przechodzą <strong>awaryjnie na moc maksymalną</strong> (do uśpienia lub restartu głowicy albo ponownego zapisu mocy) — pole „Obecnie” to pokaże. W ostateczności: jeśli głowica śpi, obudź ją (przycisk 1 s, zielona, puść), potem <strong>przytrzymaj przycisk ok. 3 s</strong> — głowica zapisze moc maksymalną (dioda potem miga na niebiesko do 30 s i mignie na czerwono — to normalne: przy okazji włącza się parowanie, para zostaje; przy kanale radiowym innym niż 13 łącze wraca dopiero po końcu tego trybu, do 30 s). W trakcie parowania zmiana mocy jest odrzucana — powtórz po jego końcu. Każde udane parowanie oraz wgranie firmware przez tę stronę też przywracają moc maksymalną.</p>
+    <p class="small">Jedno ustawienie dla <strong>obu urządzeń naraz</strong> — głowica i dongle nadają z tą samą mocą. Zwykle zostaw <strong>maksymalną</strong> (domyślnie). Niższa moc to mniej zakłóceń dla pobliskiego Wi-Fi i sprawdzian zapasu zasięgu: jeśli łącze działa dobrze przy niskiej mocy, przy maksymalnej będzie pewne. Baterii prawie nie oszczędza. Zmiana jest bezpieczna: przez chwilę oba urządzenia nadają z nową mocą, a przy <strong>obniżaniu</strong> dongle mierzy sygnał w obu kierunkach i zapisuje moc tylko wtedy, gdy jest on nie słabszy niż −75 dBm (zapas); inaczej od razu wraca poprzednia moc. Bez łącza po 30 s głowica sama wraca do poprzedniej. Gdyby zapisana niska moc później przestała wystarczać (np. zamknięta szafka), głowica i dongle po ok. 10–20 s słabego łącza albo jego braku same przechodzą <strong>awaryjnie na moc maksymalną</strong> (do uśpienia lub restartu głowicy albo ponownego zapisu mocy) — pole „Obecnie” to pokaże. W ostateczności: jeśli głowica śpi, obudź ją (przycisk 1 s, zielona, puść), potem <strong>przytrzymaj przycisk ok. 3 s</strong> (po 1 s żółta — trzymaj dalej do niebieskiej) — głowica zapisze moc maksymalną (dioda potem miga na niebiesko do 30 s i mignie na czerwono — to normalne: przy okazji włącza się parowanie, para zostaje; przy kanale radiowym innym niż 13 łącze wraca dopiero po końcu tego trybu, do 30 s). W trakcie parowania zmiana mocy jest odrzucana — powtórz po jego końcu. Każde udane parowanie oraz wgranie firmware przez tę stronę też przywracają moc maksymalną.</p>
   </details>
   <div class="row">
     <label for="pwr-sel">Moc</label>
@@ -511,6 +522,7 @@
 
 <div class="panel">
   <h2>Komendy dongla — co robią</h2>
+  <p class="small">Przycisk, diody i parowanie bez komputera: zakładka <a href="#" data-goto="tab-manual">4. Instrukcja</a>.</p>
   <div class="table-wrap">
   <table>
     <thead><tr><th>Komenda</th><th>Co pokazuje / robi</th><th>Kiedy się przydaje</th></tr></thead>
@@ -524,7 +536,7 @@
       <tr><td><code>stat</code></td><td>Pełne statystyki: wersja i czas pracy dongla, para, łącze, bateria, temperatury, czas czuwania i moc nadawania, liczba wpisów historii, ustawienia portu danych, przesłane bajty, powtórzenia i błędy radiowe (w tym osobna linia „odebrane BUSY od glowicy” — ile razy głowica odpowiedziała „brak miejsca”, zwykle przy wolnej prędkości portu), ostatnie parowanie.</td><td>Gdy coś nie działa — skopiuj wynik i prześlij.</td></tr>
       <tr><td><code>raport</code></td><td><code>stat</code> i zaraz po nim <code>log</code> w jednym wydruku.</td><td>Zgłaszanie problemu — skopiuj cały wynik i prześlij.</td></tr>
       <tr><td><code>temp</code></td><td>Temperatura dongla i głowicy: teraz oraz min i max od włączenia dongla (dla głowicy — albo od sparowania z inną głowicą).</td><td>Głowica w słońcu, w szafce albo na mrozie.</td></tr>
-      <tr><td><code>log</code></td><td>Historia zdarzeń i problemów (do 64 wpisów, najnowsze na dole): przerwy łącza, restarty głowicy i ich przyczyny, spadki napięcia, bateria krytyczna, temperatura poza normą, słaby sygnał, błędy odbioru z licznika, dane utracone w radiu, porzucone i spóźnione zapytania, inna wersja protokołu radiowego u głowicy. Czas jako „ile temu”. Powtórzenie tego samego zdarzenia najpóźniej 10 min po poprzednim dopisuje się do tego samego wpisu (×N). Zaśnięcia i obudzenia głowicy (czas czuwania) łączą się bez limitu czasu, jeśli w międzyczasie nie było innych zdarzeń; sen z przegrzania nie łączy się ze zwykłym snem. Wpis „Glowica zasnela” (z powodem: czuwanie, bateria, przegrzanie) pojawia się po potwierdzeniu snu przez głowicę; gdy łącze zerwie się po samym „zasypiam” bez potwierdzenia, jest to „Utrata lacza … raczej brak zasiegu”. Wpis „Glowica obudzona” podaje powód rozpoznanego snu (czuwanie, bateria, przegrzanie); powód także cichego snu bez zapowiedzi (spadek napięcia, restarty z błędem) widać w <code>bat</code> i <code>stat</code> jako „ostatni sen” oraz we wpisie „Restart głowicy (przyczyna: wybudzenie z uśpienia; ostatni sen: …)”.</td><td>Gdy odczyty czasem nie wychodzą — sprawdź, co się działo i kiedy.</td></tr>
+      <tr><td><code>log</code></td><td>Historia zdarzeń i problemów (do 64 wpisów, najnowsze na dole): przerwy łącza, restarty głowicy i ich przyczyny, spadki napięcia, bateria krytyczna, temperatura poza normą, słaby sygnał, błędy odbioru z licznika, dane utracone w radiu, porzucone i spóźnione zapytania, inna wersja protokołu radiowego u głowicy. Czas jako „ile temu”. Powtórzenie tego samego zdarzenia najpóźniej 10 min po poprzednim dopisuje się do tego samego wpisu (×N). Zaśnięcia i obudzenia głowicy (czas czuwania) łączą się bez limitu czasu, jeśli w międzyczasie nie było innych zdarzeń; sen z przegrzania nie łączy się ze zwykłym snem. Wpis „Glowica zasnela” (z powodem: czuwanie, bateria, przegrzanie) pojawia się po potwierdzeniu snu przez głowicę; gdy łącze zerwie się po samym „zasypiam” bez potwierdzenia, jest to „Utrata lacza … raczej brak zasiegu”. Wpis „Glowica obudzona” podaje powód rozpoznanego snu (czuwanie, bateria, przegrzanie); powód także cichego snu bez zapowiedzi (spadek napięcia, restarty z błędem) widać w <code>bat</code> i <code>stat</code> jako „ostatni sen” oraz we wpisie „Restart głowicy (przyczyna: wybudzenie z uśpienia; ostatni sen: …)”. Wyłączenie głowicy przyciskiem wygląda w historii tak samo jak sen z braku odczytu („brak odczytu”, przy „nigdy” — „limit 30 min”).</td><td>Gdy odczyty czasem nie wychodzą — sprawdź, co się działo i kiedy.</td></tr>
       <tr><td><code>log czysc</code></td><td>Czyści historię.</td><td>Po instalacji albo po usunięciu problemu, żeby widzieć tylko nowe zdarzenia.</td></tr>
       <tr><td><code>czuwanie</code></td><td>Czas czuwania głowicy i za ile zaśnie. <code>czuwanie 5m</code>, <code>czuwanie 30s</code> — zmiana (od 20 s do 30 min), <code>czuwanie nigdy</code> — głowica nie usypia (tylko z kablem USB z komputera; na akumulatorze najwyżej 30 min). Potwierdzenie pojawia się, gdy głowica zapisze ustawienie; śpiąca głowica dostanie je po obudzeniu.</td><td>Dłuższa praca na akumulatorze albo głowica na stałym zasilaniu.</td></tr>
       <tr><td><code>moc</code></td><td>Moc nadawania głowicy i dongla (jedno ustawienie dla obu). <code>moc max</code> — 20 dBm (domyślnie), <code>moc sred</code> — 14 dBm, <code>moc nisk</code> — 8 dBm, <code>moc min</code> — 2 dBm. Zmiana na próbę: przy obniżaniu moc zostaje tylko, gdy sygnał w obu kierunkach jest nie słabszy niż −75 dBm; inaczej wraca poprzednia. Działa tylko przy łączu z głowicą.</td><td>Mniej zakłóceń dla Wi-Fi obok, sprawdzenie zapasu zasięgu.</td></tr>
@@ -554,24 +566,10 @@
 <section class="tab" id="sec-help" role="tabpanel" aria-labelledby="tab-help">
 
 <section class="info">
-  <h2>Parowanie bez komputera (przyciskami)</h2>
-  <div class="panel">
-    <ol class="steps" style="margin:0">
-      <li>Połóż głowicę obok dongla.</li>
-      <li>Przytrzymaj przycisk <strong>PAIR</strong> dongla (na płytkach bez PAIR: BOOT). Po 3 s diody TX i RX zaświecą na stałe — <strong>puść</strong>. Diody zaczną migać naprzemiennie.<br>
-          <span class="small">BOOT wciśnięty przy podłączaniu USB włącza tryb wgrywania — naciskaj go, gdy dongle już pracuje.</span></li>
-      <li>W ciągu 30 s przytrzymaj przycisk głowicy, aż dioda zaświeci na <strong>niebiesko</strong> (ok. 3 s; zielona po 1 s = głowica tylko obudzona — trzymaj dalej) — <strong>puść</strong>.</li>
-      <li>Sukces: dioda głowicy świeci 2 s na zielono, obie diody dongla 2 s.</li>
-    </ol>
-    <p class="small" style="margin:10px 0 0">Parowanie zaczyna się dopiero po <strong>puszczeniu</strong> przycisku trzymanego 3–10 s. Krótkie naciśnięcie nic nie robi, a od 10 do 20 s to kasowanie pary — na głowicy dopiero po potwierdzeniu: po puszczeniu czerwona miga bardzo szybko i w ciągu 5 s trzeba krótko (0,1–1 s) nacisnąć przycisk jeszcze raz. Bez tego albo przy dłuższym naciśnięciu para zostaje (takie naciśnięcie nie uruchamia też parowania). Przycisk trzymany dłużej niż 20 s niczego nie robi (zabezpieczenie przed zaciętym przyciskiem) — wtedy po prostu puść. Do kasowania śpiącą głowicę najpierw obudź przyciskiem (ok. 1 s) i puść: przytrzymanie, które ją budzi, nie skasuje pary.</p>
-  </div>
-</section>
-
-<section class="info">
   <h2>Gdy coś nie działa</h2>
   <details>
     <summary>Parowanie: „nikt nie odpowiedział w 30 s”</summary>
-    <p>Głowica nie weszła w tryb parowania albo jest za daleko. Połóż ją obok dongla i powtórz: przytrzymaj przycisk głowicy, aż dioda zaświeci na <strong>niebiesko</strong> (ok. 3 s; zielona po 1 s = głowica tylko obudzona — trzymaj dalej), i dopiero wtedy puść. W <em>Pełnych statystykach</em> linia „Ostatnie parowanie” pokazuje, czy ramki głowicy w ogóle dochodziły (0 = głowica nie była w trybie parowania; „za słabe” = zbliż urządzenia). Jeśli jedno z urządzeń ma starszy firmware (sprzed 25.11.2026), parowanie nie uda się na żadnym kanale — zainstaluj oba.</p>
+    <p>Głowica nie weszła w tryb parowania albo jest za daleko. Połóż ją obok dongla i powtórz: przytrzymaj przycisk głowicy, aż dioda zaświeci na <strong>niebiesko</strong> (ok. 3 s; po 1 s zielona = głowica tylko obudzona, żółta = była włączona — w obu przypadkach trzymaj dalej), i dopiero wtedy puść. W <em>Pełnych statystykach</em> linia „Ostatnie parowanie” pokazuje, czy ramki głowicy w ogóle dochodziły (0 = głowica nie była w trybie parowania; „za słabe” = zbliż urządzenia). Jeśli jedno z urządzeń ma starszy firmware (sprzed 25.11.2026), parowanie nie uda się na żadnym kanale — zainstaluj oba.</p>
   </details>
   <details>
     <summary>Parowanie: „dwa urządzenia naraz”</summary>
@@ -579,7 +577,7 @@
   </details>
   <details>
     <summary>Para jest, ale „Łącze z głowicą: brak”</summary>
-    <p>Najczęściej głowica po prostu <strong>śpi</strong> (czas czuwania) — dioda jest wtedy zgaszona. Obudź ją: przytrzymaj przycisk ok. 1 s, aż zaświeci na zielono. Jeśli nie reaguje: głowica rozładowana albo poza zasięgiem. Jeśli głowica błyska na żółto (para jest, brak łącza), a dongle jest blisko, parowanie mogło się udać tylko po jednej stronie: sparuj jeszcze raz. Nowe parowanie zawsze zastępuje starą parę.</p>
+    <p>Najczęściej głowica po prostu <strong>śpi</strong> (czas czuwania) — dioda jest wtedy zgaszona. Jeśli dioda zgaszona, obudź ją: przytrzymaj przycisk ok. 1 s, aż zaświeci na zielono. Jeśli nie reaguje: głowica rozładowana albo poza zasięgiem. Diody i przycisk: zakładka <a href="#" data-goto="tab-manual">4. Instrukcja</a>. Jeśli głowica błyska na żółto (para jest, brak łącza), a dongle jest blisko, parowanie mogło się udać tylko po jednej stronie: sparuj jeszcze raz. Nowe parowanie zawsze zastępuje starą parę.</p>
   </details>
   <details>
     <summary>Strona mówi „to port danych” albo „port zajęty”</summary>
@@ -624,26 +622,75 @@
   </details>
 </section>
 
+</section>
+
+<!-- ============================================================ INSTRUKCJA -->
+<section class="tab" id="sec-manual" role="tabpanel" aria-labelledby="tab-manual">
+
+<section class="info">
+  <h2>Pierwsze uruchomienie</h2>
+  <div class="panel">
+    <ol class="steps" style="margin:0">
+      <li>Zainstaluj firmware w głowicy i w donglu (zakładka <a href="#" data-goto="tab-install">Instalacja</a>) — zawsze oba z tej samej wersji.</li>
+      <li>Sparuj urządzenia: z komputera (zakładka <a href="#" data-goto="tab-term">Parowanie i diagnostyka</a>) albo przyciskami (niżej).</li>
+      <li>Połóż głowicę na liczniku, dongle podłącz do komputera.</li>
+      <li>W programie odczytowym wybierz <strong>port danych</strong> dongla i ustaw parametry licznika jak przy zwykłej optogłowicy.</li>
+      <li>Przed odczytem sprawdź, czy głowica jest włączona (dioda co 2 s krótko błyska). Jeśli śpi (dioda zgaszona), przytrzymaj przycisk ok. 1 s, aż zaświeci na zielono. Włączonej nie naciskaj — przytrzymanie 1–3 s by ją wyłączyło.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="info">
+  <h2>Przycisk głowicy</h2>
+  <div class="panel">
+    <div class="table-wrap"><table>
+      <thead><tr><th>Co chcesz zrobić</th><th>Jak</th><th>Dioda przy puszczaniu</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Włączyć</strong> uśpioną</td><td>przytrzymaj ok. 1 s i puść</td><td><span class="led g" aria-hidden="true"></span>zielona</td></tr>
+        <tr><td><strong>Wyłączyć</strong> (uśpić) włączoną</td><td>przytrzymaj 1–3 s i puść</td><td><span class="led y" aria-hidden="true"></span>żółta</td></tr>
+        <tr><td><strong>Sparować</strong></td><td>przytrzymaj 3–10 s i puść (dongle też w trybie parowania)</td><td><span class="led b" aria-hidden="true"></span>niebieska</td></tr>
+        <tr><td><strong>Skasować parę</strong></td><td>przytrzymaj 10–20 s, puść, potem w ciągu 5 s naciśnij krótko</td><td><span class="led r" aria-hidden="true"></span>czerwona</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small" style="margin:10px 0 0">Wyłączanie działa także w trakcie odczytu: program dostanie wtedy timeout albo urwaną odpowiedź, a przy bardzo małej prędkości (np. 300 bd) do licznika może dojść urwana ramka — najlepiej wyłączać po zakończonym odczycie. Działa też przy czasie czuwania „nigdy”. Nie działa z kablem USB od komputera, w czasie parowania i próby zmiany mocy, w oknie potwierdzenia kasowania pary ani gdy przycisk puścisz w czasie 2 s sygnału wyniku parowania. Przytrzymanie, które właśnie włączyło głowicę, nie wyłączy jej — puść i naciśnij jeszcze raz. Bez wyłączania głowica i tak zaśnie sama po czasie czuwania (domyślnie 1 min bez odczytu).</p>
+  </div>
+</section>
+
+<section class="info">
+  <h2>Parowanie bez komputera (przyciskami)</h2>
+  <div class="panel">
+    <ol class="steps" style="margin:0">
+      <li>Połóż głowicę obok dongla.</li>
+      <li>Przytrzymaj przycisk <strong>PAIR</strong> dongla (na płytkach bez PAIR: BOOT). Po 3 s diody TX i RX zaświecą na stałe — <strong>puść</strong>. Diody zaczną migać naprzemiennie.<br>
+          <span class="small">BOOT wciśnięty przy podłączaniu USB włącza tryb wgrywania — naciskaj go, gdy dongle już pracuje.</span></li>
+      <li>W ciągu 30 s przytrzymaj przycisk głowicy, aż dioda zaświeci na <strong>niebiesko</strong> (ok. 3 s; po 1 s zielona (była uśpiona) albo żółta (była włączona) — trzymaj dalej) — <strong>puść</strong>.</li>
+      <li>Sukces: dioda głowicy świeci 2 s na zielono, obie diody dongla 2 s.</li>
+    </ol>
+    <p class="small" style="margin:10px 0 0">Parowanie zaczyna się dopiero po <strong>puszczeniu</strong> przycisku trzymanego 3–10 s. Naciśnięcie krótsze niż 1 s nic nie robi; puszczenie po 1–3 s (żółta dioda) <strong>usypia</strong> włączoną głowicę, więc do parowania trzymaj dalej do niebieskiej. Od 10 do 20 s to kasowanie pary — na głowicy dopiero po potwierdzeniu: po puszczeniu czerwona miga bardzo szybko i w ciągu 5 s trzeba krótko (0,1–1 s) nacisnąć przycisk jeszcze raz. Bez tego albo przy dłuższym naciśnięciu para zostaje (takie naciśnięcie nie uruchamia też parowania). Przycisk trzymany dłużej niż 20 s niczego nie robi (zabezpieczenie przed zaciętym przyciskiem) — wtedy po prostu puść. Do kasowania śpiącą głowicę najpierw obudź przyciskiem (ok. 1 s) i puść: przytrzymanie, które ją budzi, nie skasuje pary.</p>
+  </div>
+</section>
+
 <section class="info">
   <h2>Co znaczą diody</h2>
   <details open>
     <summary>Głowica — dioda RGB</summary>
     <div class="table-wrap"><table>
-      <tr><td>krótki zielony błysk co 2 s</td><td>para i łącze z donglem działa</td></tr>
-      <tr><td>krótki żółty błysk co 2 s</td><td>para jest, ale brak łącza (dongle wyłączony / daleko, albo para tylko po tej stronie)</td></tr>
-      <tr><td>krótki czerwony błysk co 2 s</td><td>brak pary</td></tr>
-      <tr><td>miga szybko (kolor jak wyżej)</td><td>przesyłanie danych licznika</td></tr>
-      <tr><td>niebieska ciągle (przycisk trzymany)</td><td>puść = parowanie</td></tr>
-      <tr><td>niebieska miga</td><td>tryb parowania</td></tr>
-      <tr><td>zielona ciągle 2 s</td><td>sparowano</td></tr>
-      <tr><td>czerwona miga 2 s</td><td>parowanie nieudane</td></tr>
-      <tr><td>czerwona ciągle (przycisk ≥ 10 s)</td><td>puść = prośba o potwierdzenie kasowania pary</td></tr>
-      <tr><td>czerwona miga bardzo szybko (5 s)</td><td>krótko naciśnij = kasowanie pary; bez naciśnięcia para zostaje</td></tr>
-      <tr><td>czerwona ciągle 2 s (po potwierdzeniu)</td><td>para skasowana</td></tr>
-      <tr><td>3 pomarańczowe (żółte) mignięcia, potem nic</td><td>głowica zasypia (brak odczytu przez czas czuwania)</td></tr>
-      <tr><td>5 czerwonych mignięć, potem nic</td><td>akumulator poniżej 3,3 V (tylko na samym akumulatorze, bez kabla USB z komputerem) — ochrona ogniwa, głowica zasypia; naładuj</td></tr>
-      <tr><td>5 magentowych mignięć (czerwony + niebieski), potem nic</td><td>układ ≥ 85 °C — ochrona przed przegrzaniem; poczekaj, aż ostygnie, obudź przyciskiem 1 s</td></tr>
-      <tr><td>zielona po przytrzymaniu przycisku 1 s</td><td>głowica obudzona — można puścić</td></tr>
+      <tr><td><span class="led g blink" aria-hidden="true"></span>krótki zielony błysk co 2 s</td><td>para i łącze z donglem działa</td></tr>
+      <tr><td><span class="led y blink" aria-hidden="true"></span>krótki żółty błysk co 2 s</td><td>para jest, ale brak łącza (dongle wyłączony / daleko, albo para tylko po tej stronie)</td></tr>
+      <tr><td><span class="led r blink" aria-hidden="true"></span>krótki czerwony błysk co 2 s</td><td>brak pary</td></tr>
+      <tr><td><span class="led" aria-hidden="true" style="border-color:transparent"></span>miga szybko (kolor jak wyżej)</td><td>przesyłanie danych licznika</td></tr>
+      <tr><td><span class="led b" aria-hidden="true"></span>niebieska ciągle (przycisk trzymany)</td><td>puść = parowanie</td></tr>
+      <tr><td><span class="led b blink" aria-hidden="true"></span>niebieska miga</td><td>tryb parowania</td></tr>
+      <tr><td><span class="led g" aria-hidden="true"></span>zielona ciągle 2 s</td><td>sparowano</td></tr>
+      <tr><td><span class="led r blink" aria-hidden="true"></span>czerwona miga 2 s</td><td>parowanie nieudane</td></tr>
+      <tr><td><span class="led r" aria-hidden="true"></span>czerwona ciągle (przycisk ≥ 10 s)</td><td>puść = prośba o potwierdzenie kasowania pary</td></tr>
+      <tr><td><span class="led r blink" aria-hidden="true"></span>czerwona miga bardzo szybko (5 s)</td><td>krótko naciśnij = kasowanie pary; bez naciśnięcia para zostaje</td></tr>
+      <tr><td><span class="led r" aria-hidden="true"></span>czerwona ciągle 2 s (po potwierdzeniu)</td><td>para skasowana</td></tr>
+      <tr><td><span class="led y" aria-hidden="true"></span>żółta ciągle (przycisk trzymany 1–3 s)</td><td>puść = uśpienie (wyłączenie) głowicy</td></tr>
+      <tr><td><span class="led y blink" aria-hidden="true"></span>3 pomarańczowe (żółte) mignięcia, potem nic</td><td>głowica zasypia (brak odczytu przez czas czuwania albo wyłączenie przyciskiem)</td></tr>
+      <tr><td><span class="led r blink" aria-hidden="true"></span>5 czerwonych mignięć, potem nic</td><td>akumulator poniżej 3,3 V (tylko na samym akumulatorze, bez kabla USB z komputerem) — ochrona ogniwa, głowica zasypia; naładuj</td></tr>
+      <tr><td><span class="led m blink" aria-hidden="true"></span>5 magentowych mignięć (czerwony + niebieski), potem nic</td><td>układ ≥ 85 °C — ochrona przed przegrzaniem; poczekaj, aż ostygnie, obudź przyciskiem 1 s</td></tr>
+      <tr><td><span class="led g" aria-hidden="true"></span>zielona po przytrzymaniu przycisku 1 s</td><td>głowica obudzona — można puścić</td></tr>
     </table></div>
   </details>
   <details>
@@ -673,10 +720,11 @@
   </details>
   <details>
     <summary>Głowica śpi — jak ją obudzić</summary>
+    <p>Włączoną głowicę można też uśpić od razu: przytrzymaj przycisk 1–3 s (żółta) i puść.</p>
     <p>Gdy przez czas czuwania (domyślnie 1 min, zmiana w zakładce Parowanie i diagnostyka → Ustawienia głowicy → Czas czuwania) program nie odczytuje licznika, głowica mignie 3 razy na pomarańczowo i zaśnie. <strong>Obudzenie: przytrzymaj przycisk głowicy ok. 1 s</strong>, aż dioda zaświeci na zielono, i puść. Krótkie dotknięcie nie budzi (ochrona przed przypadkowym wciśnięciem). Łącze wraca po kilku sekundach. Do parowania: trzymaj dalej — po ok. 3 s dioda zaświeci na niebiesko, wtedy puść.</p>
     <p class="small">Głowica nie zasypia, dopóki program odczytowy wysyła zapytania, zmienia parametry portu albo odbiera dane licznika (sam nasłuch, bez niczego od programu, najwyżej 5 min od otwarcia portu, ostatnich danych lub parametrów portu z programu albo obudzenia głowicy — potem otwórz port ponownie, a śpiącą głowicę obudź przyciskiem), oraz gdy ma kabel USB podłączony do komputera (sama ładowarka USB albo Qi nie blokuje usypiania). Otwarcie portu danych liczy się jak odczyt, ale sam otwarty port bez żadnego ruchu <strong>nie</strong> podtrzymuje głowicy — zaśnie po czasie czuwania, port otwarty czy zamknięty. Śledzenie sygnału na żywo podtrzymuje ją najwyżej 10 min. Dane nadawane przez sam licznik (np. SML co sekundę) przy zamkniętym porcie oraz otwarty port na uśpionym / zamkniętym laptopie zwykle się nie liczą. Gdy głowica śpi, dongle pokazuje „głowica śpi” zamiast błędu łącza, a historia (<code>log</code>) ma wpisy „Glowica zasnela” / „Glowica obudzona”.</p>
     <p class="small">Zapytanie wysłane do śpiącej głowicy kończy się w programie <strong>timeoutem</strong> — po obudzeniu powtórz odczyt (dongle sam odtworzy parametry portu). Program, który pyta licznik rzadziej niż czas czuwania (obojętne, czy trzyma port otwarty, czy zamyka go między odczytami), zastanie głowicę uśpioną — do automatycznych odczytów bez nikogo przy głowicy ustaw czas czuwania „nigdy” i stałe zasilanie kablem USB z komputera.</p>
-    <p class="small">Gdy łącze z donglem rwie się w trakcie odczytów (słaby sygnał; łącze znika do kilku sekund po ostatnim zapytaniu albo odbiorze danych), głowica czeka do 5 min zamiast czasu czuwania; gdy zniknie w dłuższej przerwie między odczytami, obowiązuje zwykły czas czuwania. Gdy łącza nie ma wcale dłużej niż ok. 1 min (dongle wyjęty, laptop zamknięty) — zasypia po zwykłym czasie czuwania. Przycisk zacięty (trzymany dłużej niż 20 s albo wciśnięty już przy włączeniu) nie blokuje snu: głowica i tak zasypia, po puszczeniu śpi dalej, budzi ją dopiero następne przytrzymanie 1 s. Naciśnięcie w trakcie pomarańczowych mignięć przed snem przerywa zasypianie.</p>
+    <p class="small">Gdy łącze z donglem rwie się w trakcie odczytów (słaby sygnał; łącze znika do kilku sekund po ostatnim zapytaniu albo odbiorze danych), głowica czeka do 5 min zamiast czasu czuwania; gdy zniknie w dłuższej przerwie między odczytami, obowiązuje zwykły czas czuwania. Gdy łącza nie ma wcale dłużej niż ok. 1 min (dongle wyjęty, laptop zamknięty) — zasypia po zwykłym czasie czuwania. Przycisk zacięty (trzymany dłużej niż 20 s albo wciśnięty już przy włączeniu) nie blokuje snu: głowica i tak zasypia, po puszczeniu śpi dalej, budzi ją dopiero następne przytrzymanie 1 s. Krótkie (poniżej 1 s) naciśnięcie w trakcie pomarańczowych mignięć przed snem przerywa zasypianie; przytrzymanie 1–3 s skończy się snem, a dłuższe to parowanie albo kasowanie pary.</p>
   </details>
   <details>
     <summary>Głowica przy słabym akumulatorze</summary>
@@ -1141,7 +1189,7 @@
       } else if (m[1] === "OK") { if (T.lcBad) tile("st-link", "dane wstrzymane", LCBAD_SUB, "bad"); else tile("st-link", "działa", "głowica w zasięgu", "ok"); }
       else if (T.paired === false) tile("st-link", "brak", "najpierw sparuj", "bad");
       else if (/glowica spi/.test(l)) tile("st-link", "głowica śpi", "obudź: przytrzymaj przycisk głowicy ok. 1 s (powód snu: kafelek „Czas czuwania”)", "mid");
-      else tile("st-link", "brak", "głowica śpi, jest wyłączona lub za daleko — obudź: przycisk głowicy 1 s", "mid");
+      else tile("st-link", "brak", "głowica śpi, jest wyłączona lub za daleko — jeśli dioda zgaszona, obudź: przycisk głowicy 1 s", "mid");
     }
     // Od firmware 2026-11-22 (stat): czas od ostatniej poprawnej ramki od głowicy - dopisek pod kafelkiem łącza
     // (prawdziwy czas ramki, więc działa także przy braku łącza). Linia idzie zaraz po "Lacze z glowica:".
@@ -1251,7 +1299,7 @@
       T.sleepPending = m[1];
       T.sleepEdited = false;
       if (/lacze brak/.test(l)) {
-        setSleepMsg("Brak łącza z głowicą (śpi albo jest poza zasięgiem). Czas czuwania " + m[1] + " dojdzie, gdy ją obudzisz: przytrzymaj przycisk głowicy ok. 1 s — potwierdzenie pojawi się tutaj.", "mid");
+        setSleepMsg("Brak łącza z głowicą (śpi albo jest poza zasięgiem). Czas czuwania " + m[1] + " dojdzie, gdy wróci łącze (śpiącą, z diodą zgaszoną, obudź: przycisk ok. 1 s) — potwierdzenie pojawi się tutaj.", "mid");
       }
     }
     // Moc: "  moc: <nazwa> (<n> dBm)[ - <stan>]" (bat, stat, moc) i wynik zmiany.
@@ -1292,10 +1340,10 @@
     } else if (/^Glowica ma starszy firmware \(bez wyboru mocy\)/.test(l)) {
       setPwrMsg("Głowica ma starszy firmware bez wyboru mocy — wgraj RAZEM głowicę i dongle (zakładka Instalacja).", "mid");
     } else if (/^Moc: brak lacza z glowica/.test(l)) {
-      setPwrMsg("Brak łącza z głowicą — obudź ją (przycisk ok. 1 s, zielona) i zapisz moc jeszcze raz. Zmiana mocy działa tylko przy łączu.", "mid");
+      setPwrMsg("Brak łącza z głowicą — jeśli dioda zgaszona, obudź ją (przycisk ok. 1 s, zielona), i zapisz moc jeszcze raz. Zmiana mocy działa tylko przy łączu.", "mid");
     } else if (/^Glowica nie odpowiedziala na zmiane mocy/.test(l)) {
       T.pwrEdited = false;
-      setPwrMsg("Głowica nie odpowiedziała — zmiana mocy ANULOWANA. Obudź głowicę (przycisk ok. 1 s, zielona) i zapisz moc jeszcze raz.", "mid");
+      setPwrMsg("Głowica nie odpowiedziała — zmiana mocy ANULOWANA. Jeśli dioda zgaszona, obudź głowicę (przycisk ok. 1 s, zielona); zapisz moc jeszcze raz.", "mid");
       if (!T.monActive) send("moc", false);
     } else if (/^Zla moc "/.test(l)) {
       setPwrMsg("Dongle nie przyjął ustawienia mocy.", "mid");
@@ -1311,7 +1359,7 @@
       setSleepMsg("Głowica zapisała czas czuwania: " + m[1] + ".", "ok");
       if (!T.monActive) send("czuwanie", false);   // kafelek z nowym ustawieniem
     } else if (/^Glowica nie potwierdzila czasu czuwania/.test(l)) {
-      setSleepMsg("Głowica nie odpowiada (śpi albo jest poza zasięgiem). Ustawienie dojdzie, gdy ją obudzisz: przytrzymaj przycisk głowicy ok. 1 s — potwierdzenie pojawi się tutaj.", "mid");
+      setSleepMsg("Głowica nie odpowiada (śpi albo jest poza zasięgiem). Ustawienie dojdzie, gdy wróci łącze (śpiącą, z diodą zgaszoną, obudź: przycisk ok. 1 s) — potwierdzenie pojawi się tutaj.", "mid");
     } else if (/^Glowica ma starszy firmware \(bez usypiania\)/.test(l)) {
       T.sleepPending = null;
       setSleepMsg("Głowica ma starszy firmware bez usypiania — wgraj RAZEM głowicę i dongle (zakładka Instalacja).", "mid");
@@ -1761,7 +1809,7 @@
     $("pair-count-desc").hidden = true;
     let msg;
     if (ok) msg = "Sparowano! Dioda głowicy świeci 2 s na zielono.";
-    else if (/nikt nie odpowiedzial/.test(text)) msg = "Głowica nie odpowiedziała w 30 s. Połóż ją obok dongla i spróbuj ponownie — przytrzymaj przycisk głowicy, aż dioda zaświeci na niebiesko (ok. 3 s; zielona po 1 s = tylko obudzenie — trzymaj dalej), i puść. Jeśli nadal się nie udaje, sprawdź, czy oba urządzenia mają ten sam firmware (zakładka Instalacja).";
+    else if (/nikt nie odpowiedzial/.test(text)) msg = "Głowica nie odpowiedziała w 30 s. Połóż ją obok dongla i spróbuj ponownie — przytrzymaj przycisk głowicy, aż dioda zaświeci na niebiesko (ok. 3 s; po 1 s zielona = tylko obudzenie, żółta = puszczenie by ją uśpiło — trzymaj dalej), i puść. Jeśli nadal się nie udaje, sprawdź, czy oba urządzenia mają ten sam firmware (zakładka Instalacja).";
     else if (/dwa urzadzenia/.test(text)) msg = "W pobliżu parowało się drugie urządzenie. Odsuń je i spróbuj ponownie.";
     else if (/przerwane/.test(text)) msg = "Parowanie przerwane.";
     else if (/brak wyniku/.test(text)) msg = "Dongle nie podał wyniku parowania. Sprawdź kafelek „Para” (odświeżany za chwilę); jeśli nadal brak pary, spróbuj ponownie.";
