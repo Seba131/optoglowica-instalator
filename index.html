@@ -141,7 +141,8 @@
     font: inherit; font-weight: 600;
     padding: 11px 18px; border-radius: 8px; width: 100%;
   }
-  button.btn.secondary { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+  button.btn.secondary, a.btn.secondary { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+  a.btn { display: inline-block; box-sizing: border-box; text-align: center; text-decoration: none; }
   button.btn.danger { background: transparent; color: var(--bad); border: 1px solid var(--bad); }
   button.btn.danger.solid { background: var(--bad); color: var(--card); }
   button.btn:disabled { opacity: .45; cursor: default; }
@@ -292,6 +293,7 @@
   <button role="tab" id="tab-term" aria-controls="sec-term" aria-selected="false">2. Parowanie i diagnostyka</button>
   <button role="tab" id="tab-help" aria-controls="sec-help" aria-selected="false">3. Pomoc</button>
   <button role="tab" id="tab-manual" aria-controls="sec-manual" aria-selected="false">4. Instrukcja</button>
+  <button role="tab" id="tab-bt" aria-controls="sec-bt" aria-selected="false">5. Opto BT</button>
 </nav>
 
 <!-- ============================================================ INSTALACJA -->
@@ -357,6 +359,10 @@
   <input type="checkbox" id="inst-show-all">
   Pokaż wszystkie porty przy instalacji (zaawansowane — tylko gdy urządzenia nie ma na liście, np. nietypowy sprzęt)
 </label>
+
+<div class="note">
+  <strong>Wariant Bluetooth (eksperymentalny):</strong> zakładka <a href="#" data-goto="tab-bt">5. Opto BT</a> to osobny firmware głowicy bez dongla. Wgranie go zastępuje wersję z tej zakładki — nie rób tego przez pomyłkę.
+</div>
 
 <div class="note">
   <strong>Po instalacji trzeba sparować urządzenia.</strong> Głowica i dongle łączą się <strong>tylko ze sobą nawzajem</strong> (para zapisana w pamięci, łącze szyfrowane). Instalacja z tej strony kasuje parę i ustawienia (czas czuwania, moc, kanał) — po wgraniu przejdź do zakładki <a href="#" data-goto="tab-term">2. Parowanie i diagnostyka</a> i kliknij <strong>Sparuj z głowicą</strong>.
@@ -735,6 +741,167 @@
 
 </section>
 
+<!-- ============================================================ OPTO BT -->
+<section class="tab" id="sec-bt" role="tabpanel" aria-labelledby="tab-bt">
+
+<div class="note">
+  <strong>Wariant eksperymentalny: łączność Bluetooth LE zamiast dongla.</strong> To osobny firmware głowicy — <strong>nie współpracuje z donglem</strong> i nie zastępuje wersji z zakładki <a href="#" data-goto="tab-install">1. Instalacja</a>. Głowica z firmware BT łączy się bezpośrednio z komputerem. Żeby wrócić do wersji z donglem, zainstaluj głowicę ponownie w zakładce 1 i sparuj z donglem.
+</div>
+
+<div class="req">
+  <strong>Stan wariantu (sprawdzone / niesprawdzone):</strong>
+  <ul>
+    <li><strong>Sprawdzone na sprzęcie (nasze testy, wyniki krótkich serii):</strong> odczyt przez Bluetooth LE telegramów SML 9600 8N1 z poprawną sumą CRC; zapytania Modbus RTU 19200 8E1 (odpowiedzi z wartościami i wyjątki Modbus, format znaku licznika nie jest do końca ustalony); wymiana ramek DLMS/HDLC 19200 8N1 (SNRM → UA, bez odczytu danych); parowanie i kasowanie pary przyciskiem; test pary portów com0com na jednym komputerze (dane w obie strony, poprawne ustawienia portu — samym programem testowym, bez głowicy). Telefon z nRF Connect odebrał telegramy SML.</li>
+    <li><strong>Niesprawdzone:</strong> usypianie i budzenie głowicy bez kabla USB, praca na akumulatorze, program-mostek łączący port COM z głowicą na prawdziwym liczniku, parowanie kreatorem Ustawień Windows, większość sygnałów diod i alarmów (patrz niżej), instalacja com0com na innych komputerach.</li>
+    <li><strong>Wymagania komputera:</strong> Windows 10/11 z Bluetooth LE i <strong>sprawnym radiem</strong>. Tani dongle USB na układzie CSR (VID 0A12 PID 0001) odbierał głowicę tuż obok z poziomem ok. −93 dBm i zrywał połączenie, a telefon z tego samego miejsca −46 dBm. Przy kłopotach z łączeniem spróbuj innego radia (laptop, inny dongle BT 5.x, karta z zewnętrznymi antenami); konkretne modele przypuszczalnie lepsze, ale <strong>nie testowaliśmy</strong> żadnego.</li>
+  </ul>
+</div>
+
+<div class="grid">
+
+  <div class="card">
+    <h2>Krok 1: firmware BT w głowicy</h2>
+    <div class="chip">XIAO ESP32-C6 · tylko głowica (dongle niepotrzebny)</div>
+    <div class="msg" style="display:block;border:2px solid var(--bad);background:var(--bad-soft);color:var(--bad);font-weight:600">
+      Nie klikaj, jeśli głowica ma dalej współpracować z donglem. Wgranie firmware BT <strong>kasuje parę i ustawienia</strong> głowicy; powrót wymaga ponownej instalacji z zakładki 1 i ponownego parowania z donglem.
+    </div>
+    <ol class="steps">
+      <li>Odłącz od komputera inne urządzenia z tego projektu i podłącz głowicę kablem USB-C z przewodami danych. Śpiąca głowica nie ma portu COM — obudź ją, przytrzymując przycisk ok. 1 s, i podłącz kabel.</li>
+      <li>Kliknij <strong>Zainstaluj firmware BT</strong> i wybierz port „USB JTAG/serial debug unit”. Przy pierwszej instalacji zaznacz „Erase device”. Na tym samym układzie działa też wersja z donglem, więc instalator nie ostrzeże przed pomyłką — decyzja jest Twoja.</li>
+      <li>Instalacja <strong>kasuje parę</strong> (BT i ESP-NOW) i ustawienia głowicy. Po instalacji odłącz i podłącz USB.</li>
+      <li>Nazwa głowicy w Bluetooth to <code>OptoBT-</code> i cztery znaki z jej adresu (np. OptoBT-1A2B).</li>
+    </ol>
+    <div class="actions">
+      <esp-web-install-button manifest="manifest-bt.json?v=0334f92">
+        <button slot="activate" class="btn">Zainstaluj firmware BT</button>
+        <span slot="unsupported" class="status">Ta przeglądarka nie obsługuje instalacji. Użyj Chrome lub Edge.</span>
+        <span slot="not-allowed" class="status">Strona musi być otwarta przez https.</span>
+      </esp-web-install-button>
+      <div class="status" id="bt-inst-status" aria-live="polite"></div>
+      <div class="version" data-manifest="manifest-bt.json">Wersja: …</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Krok 2: parowanie z Windows</h2>
+    <div class="chip">okno parowania trwa 60 s</div>
+    <ol class="steps">
+      <li>Przytrzymaj przycisk głowicy 3–10 s (żółta, potem <strong>niebieska</strong>) i <strong>puść</strong>. Niebieska dioda miga — okno parowania trwa 60 s.</li>
+      <li>W Windows: Ustawienia → Bluetooth i urządzenia → Dodaj urządzenie → Bluetooth → wybierz <code>OptoBT-…</code>.<br>
+          <span class="small">Parowanie poza oknem się nie udaje, a głowica po 15 s rozłącza niesparowanego klienta. Zakończone powodzeniem parowanie sprawdziliśmy specjalnym narzędziem; sam kreator Ustawień Windows nie był testowany.</span></li>
+      <li>Sukces: dioda świeci 2 s na zielono. Wpis „Sparowane” w Windows nie wystarcza — sprawdź odczytem (Krok 4).</li>
+      <li>Gdy Windows ma stare sparowanie, a głowica ma inną parę (po ponownej instalacji): usuń urządzenie w Windows, skasuj parę na głowicy (przycisk 10–20 s, puść, w ciągu 5 s krótko naciśnij) i sparuj od nowa.</li>
+    </ol>
+    <p class="small">Głowica pamięta <strong>jedną</strong> parę (HIPOTEZA: parowanie z telefonem może nadpisać parę z komputerem).</p>
+  </div>
+
+</div>
+
+<section class="info">
+  <h2>Krok 3: wirtualne porty COM (com0com)</h2>
+  <div class="panel">
+    <div class="msg" style="display:block;border:2px solid var(--mid);background:var(--mid-soft);color:var(--mid);font-weight:600;margin:0 0 10px">Na razie nie instaluj tego sterownika „na zapas”: sama para portów nic nie przesyła, a program-mostek nie jest jeszcze dostępny (patrz niżej). Do sprawdzenia głowicy wystarczy Krok 4.</div>
+    <p>Program do odczytu licznika zwykle potrzebuje portu COM. Bluetooth LE nie daje takiego portu, więc używa się pary wirtualnych portów <strong>com0com</strong>: jeden port otwiera program licznika, drugi program-mostek, który przekazuje dane do głowicy przez BLE.</p>
+    <div class="note" style="margin:10px 0">
+      <strong>Uwaga:</strong> com0com 2.0.0.0 jest starym sterownikiem jądra (wersja 2.0.0.0 wg pliku inf) na licencji GPL i <strong>nie ma współczesnego podpisu Microsoft</strong>. Instalacja wymaga praw administratora i na części komputerów kończy się błędem <code>0xE0000223</code> albo sterownik się nie ładuje (przyczyna nie jest ustalona; podejrzewamy Secure Boot, ale to przypuszczenie). Nawet po udanej instalacji sterownik mógł nie wystartować. Podpis sterownika pochodzi od zewnętrznego wydawcy, a nie od Microsoft (WHQL) — oryginalny plik ReadMe w paczce opisuje to inaczej. <strong>Nie włączaj trybu testowego Windows (bcdedit /set testsigning on) bez namysłu</strong> — obniża bezpieczeństwo komputera. Zrób punkt przywracania systemu. Instalujesz na własną odpowiedzialność.
+    </div>
+    <p><a class="btn" href="download/com0com-2.0.0.0-x64.zip" download>Pobierz com0com 2.0.0.0 (x64, ok. 100 kB)</a></p>
+    <p class="small">Archiwum zawiera oryginalne pliki sterownika bez zmian (SHA-256 pliku <code>com0com.sys</code>: <code>317406309fda1c3b…f8827</code>). Pliki są oryginalne (tylko wersja x64) i dodaliśmy jeden plik <code>CZYTAJ-TO.txt</code>. com0com jest na licencji GPL; strona projektu: <a href="http://com0com.sourceforge.net/" target="_blank" rel="noopener">com0com.sourceforge.net</a>, kopia źródeł: <a href="https://github.com/paulyc/com0com" target="_blank" rel="noopener">github.com/paulyc/com0com</a>.</p>
+    <ol class="steps">
+      <li>Rozpakuj archiwum. Otwórz <strong>Wiersz polecenia jako administrator</strong> i przejdź do katalogu <code>com0com\x64</code>.</li>
+      <li>Zainstaluj parę portów: <code>setupc.exe install PortName=COM30 PortName=COM31</code> (wolne numery COM dobierz sam). Jeśli zobaczysz błąd <code>0xE0000223</code>, restart komputera i <code>pnputil /add-driver com0com.inf /install</code> bywa pomocny — nie mamy gwarancji, że zawsze.</li>
+      <li>Gdy para już istnieje jako <code>CNCA0</code> i <code>CNCB0</code> (bez numerów COM), nadaj im nazwy: <code>setupc.exe change CNCA0 PortName=COM30</code> i <code>setupc.exe change CNCB0 PortName=COM31</code>. Lista: <code>setupc.exe list</code>.</li>
+      <li>Sprawdź: Menedżer urządzeń → „Porty (COM i LPT)” albo „com0com” — oba urządzenia ze stanem OK, a w programie licznika na liście są COM30 i COM31.</li>
+      <li>Usunięcie pary: <code>setupc.exe remove 0</code> (administrator). Pełna dezinstalacja sterownika: <code>setupc.exe uninstall</code> (administrator), potem restart komputera.</li>
+    </ol>
+    <p class="small"><strong>Program-mostek</strong> (łączy drugi port pary z głowicą przez BLE i przekazuje prędkość, bity i parzystość z programu licznika do głowicy) jest <strong>w przygotowaniu i nie jest jeszcze dostępny do pobrania</strong>. Sama para portów nie przesyła niczego do głowicy.</p>
+  </div>
+</section>
+
+<section class="info">
+  <h2>Krok 4: sprawdzenie odczytu bez com0com</h2>
+  <div class="panel">
+    <p>Do sprawdzenia, czy głowica czyta licznik, nie potrzeba portu COM. Skrypt Pythona łączy się z głowicą przez BLE (najpierw sparuj w Windows, Krok 2) i czyta licznik:</p>
+    <p><a class="btn secondary" href="download/bleak_licznik.py" download>Pobierz bleak_licznik.py</a></p>
+    <ol class="steps">
+      <li>Zainstaluj Pythona 3.10 lub nowszego i biblioteki: <code>pip install bleak</code>.</li>
+      <li>Połóż głowicę na liczniku. Obudzona głowica bez połączenia zasypia po 60 s — uruchom skrypt zaraz po obudzeniu. W katalogu ze skryptem: <code>python bleak_licznik.py sml 30</code> — nasłuch telegramów SML (9600 8N1) przez 30 s; skrypt zlicza telegramy z poprawną sumą CRC.</li>
+      <li>Inne tryby: <code>modbus [adres] [n]</code> (19200, domyślnie 8E1), <code>dlms [n]</code> (SNRM → UA, 19200 8N1), <code>surowy [baud] [sek]</code> (tylko liczy bajty).</li>
+    </ol>
+    <p class="small">Skrypt tylko czyta i pyta, nic nie zmienia poza formatem UART głowicy. Telegramy SML zaczynają się od bajtów <code>1B 1B 1B 1B 01 01 01 01</code>. Do szybkiego sprawdzenia wystarczy też telefon z aplikacją nRF Connect: połącz się z głowicą, włącz powiadomienia na charakterystyce <code>…0003…</code> usługi <code>6e400001-b5a3-f393-e0a9-e50e24dcca9e</code> i obserwuj dane.</p>
+  </div>
+</section>
+
+<section class="info">
+  <h2>Przycisk i diody głowicy BT</h2>
+  <div class="panel">
+    <div class="table-wrap"><table>
+      <thead><tr><th>Co chcesz zrobić</th><th>Jak</th><th>Dioda przy puszczaniu</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Obudzić</strong> uśpioną</td><td>przytrzymaj ok. 1 s i puść</td><td><span class="led g" aria-hidden="true"></span>zielona</td></tr>
+        <tr><td><strong>Uśpić</strong> włączoną</td><td>przytrzymaj 1–3 s i puść (przy kablu USB komputera i w oknie parowania pominięte)</td><td><span class="led y" aria-hidden="true"></span>żółta</td></tr>
+        <tr><td><strong>Sparować</strong> (okno 60 s)</td><td>przytrzymaj 3–10 s i puść</td><td><span class="led b" aria-hidden="true"></span>niebieska</td></tr>
+        <tr><td><strong>Skasować parę</strong></td><td>przytrzymaj 10–20 s, puść, potem w ciągu 5 s naciśnij krótko</td><td><span class="led r" aria-hidden="true"></span>czerwona</td></tr>
+      </tbody>
+    </table></div>
+    <div class="table-wrap" style="margin-top:14px"><table>
+      <thead><tr><th>Dioda</th><th>Znaczenie</th></tr></thead>
+      <tbody>
+        <tr><td><span class="led g blink" aria-hidden="true"></span>krótki zielony błysk co 2 s</td><td>komputer jest połączony, sparowany i ma włączone powiadomienia danych (to robi skrypt albo program-mostek)</td></tr>
+        <tr><td><span class="led y blink" aria-hidden="true"></span>krótki <strong>żółty</strong> błysk co 2 s</td><td><strong>brak działającego łącza z komputerem</strong> (czerwień i zieleń świecą razem i dają żółty). Świeci też, gdy komputer jest połączony, ale jeszcze nie sparowany albo nie włączył powiadomień. Najczęściej: brak pary po jednej ze stron albo zbyt słabe radio komputera</td></tr>
+        <tr><td><span class="led g blink" aria-hidden="true"></span>zielona miga szybko</td><td>ruch danych licznika</td></tr>
+        <tr><td><span class="led b blink" aria-hidden="true"></span>niebieska miga</td><td>okno parowania</td></tr>
+        <tr><td><span class="led g" aria-hidden="true"></span>zielona ciągle 2 s</td><td>sparowano</td></tr>
+        <tr><td><span class="led r blink" aria-hidden="true"></span>czerwona miga 2 s</td><td>parowanie nieudane</td></tr>
+        <tr><td><span class="led r blink" aria-hidden="true"></span>czerwona miga bardzo szybko (5 s)</td><td>prośba o potwierdzenie kasowania pary: krótko naciśnij; bez naciśnięcia para zostaje</td></tr>
+        <tr><td><span class="led r" aria-hidden="true"></span>czerwona ciągle 2 s</td><td>para skasowana</td></tr>
+        <tr><td><span class="led r blink" aria-hidden="true"></span>podwójny czerwony błysk co 2 s</td><td>bateria krytyczna (poniżej ok. 3,45 V)</td></tr>
+        <tr><td><span class="led y blink" aria-hidden="true"></span>3 żółte mignięcia, potem nic</td><td>głowica zasypia (czas czuwania albo przycisk)</td></tr>
+        <tr><td><span class="led r blink" aria-hidden="true"></span>5 czerwonych mignięć, potem nic</td><td>akumulator poniżej 3,3 V — ochrona ogniwa; naładuj</td></tr>
+        <tr><td><span class="led m blink" aria-hidden="true"></span>5 magentowych mignięć, potem nic</td><td>układ ≥ 85 °C — ochrona przed przegrzaniem; po ostygnięciu obudź przyciskiem</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small" style="margin:10px 0 0">Opis diod pochodzi z kodu firmware; na sprzęcie sprawdzono tylko żółty błysk i zielone miganie przy ruchu danych (to drugie przed późniejszą poprawką). Pozostałe sygnały i alarmy nie były oglądane.</p>
+  </div>
+</section>
+
+<section class="info">
+  <h2>Funkcje i ustawienia</h2>
+  <div class="panel">
+    <ul style="margin:0 0 10px;padding-left:20px">
+      <li><strong>Format portu (prędkość, bity, parzystość, stop):</strong> ustawiany z komputera komendą <code>!FMT</code>. Skrypt z Kroku 4 robi to sam dla wybranego trybu; mostek ma przekazywać ustawienia programu licznika.</li>
+      <li><strong>Czas czuwania:</strong> stały, <strong>nie do ustawienia</strong> w tej wersji. Bez połączenia z komputerem głowica zasypia po 60 s, a gdy komputer jest połączony, ale nic nie zapisuje (sam nasłuch), po 5 min. Podłączona do USB komputera nie zasypia. Obudzenie: przycisk ok. 1 s.</li>
+      <li><strong>Moc nadawania, kanał, wybór anteny:</strong> w tym wariancie ich nie ma (to ustawienia wersji z donglem).</li>
+      <li><strong>Dostęp do danych:</strong> wymaga szyfrowanego, sparowanego łącza. Niesparowany klient po 15 s zostaje rozłączony.</li>
+    </ul>
+    <details>
+      <summary>Komendy diagnostyczne (dla programujących)</summary>
+      <p>Usługa BLE <code>6e400001-b5a3-f393-e0a9-e50e24dcca9e</code> (jak Nordic UART): zapis <code>…0002…</code> = dane do licznika, powiadomienia <code>…0003…</code> = dane z licznika, zapis <code>…0004…</code> = komendy tekstowe, powiadomienia <code>…0005…</code> = odpowiedzi. Komendy (zakończone znakiem nowej linii, wymagają sparowania):</p>
+      <div class="table-wrap"><table>
+        <tr><td><code>!INFO</code></td><td>informacje o głowicy</td></tr>
+        <tr><td><code>!COUNT</code> / <code>!RESET</code></td><td>liczniki bajtów, ich wyzerowanie</td></tr>
+        <tr><td><code>!FMT 9600 8 N 1</code></td><td>format UART: prędkość 300–1000000, bity 5–8, parzystość N / E / O, stop 1 lub 2</td></tr>
+        <tr><td><code>!ECHO 1</code> / <code>!ECHO 0</code></td><td>tryb echa (test łącza)</td></tr>
+        <tr><td><code>!STREAM n</code></td><td>test przepustowości (n bajtów)</td></tr>
+      </table></div>
+    </details>
+  </div>
+</section>
+
+<section class="info">
+  <h2>Gdy nie działa</h2>
+  <div class="panel">
+    <ul style="margin:0;padding-left:20px">
+      <li><strong>Windows zgłasza „No Bluetooth adapter found” (skrypt) albo nie widzi głowicy:</strong> włącz Bluetooth (Ustawienia) i sprawdź w Menedżerze urządzeń, że radio nie ma stanu „nieznane”; dongle USB wyjmij i włóż ponownie, najlepiej do portu z tyłu obudowy.</li>
+      <li><strong>Skrypt: <code>Not connected</code> albo „Brak charakterystyk” / <code>Unreachable</code>:</strong> sprawdź poziom sygnału (np. telefonem z nRF Connect albo skanerem BLE). Bardzo słaby poziom z bliska (u nas −93 dBm) wskazywał na słabe radio komputera; dobry odbiór z telefonu to ok. −46 dBm. Spróbuj innego radia. Potem usuń stare sparowanie w Windows i na głowicy i sparuj od nowa.</li>
+      <li><strong>Żółty błysk co 2 s:</strong> brak połączonego komputera (patrz tabela diod).</li>
+      <li><strong>Głowica nie ma portu COM:</strong> pewnie śpi — obudź przyciskiem ok. 1 s i podłącz kabel; z kablem z komputera nie zaśnie.</li>
+    </ul>
+  </div>
+</section>
+
+</section>
+
 <footer>
   <div><strong>Bezprzewodowa optogłowica</strong> · autor: <strong>Sebastian Piwowarski</strong></div>
   <div>Instalacja przez <a href="https://esphome.github.io/esp-web-tools/">ESP Web Tools</a>. Wgrywanie kasuje poprzednią zawartość pamięci urządzenia (także parę). Terminal działa przez Web Serial (Chrome, Edge).</div>
@@ -846,6 +1013,7 @@
   const instStatus = {
     "manifest-opto.json": document.getElementById("opto-inst-status"),
     "manifest-dongle.json": document.getElementById("dongle-inst-status"),
+    "manifest-bt.json": document.getElementById("bt-inst-status"),
   };
   let instLast = null;   // manifest ostatnio klikniętego przycisku instalacji
   document.addEventListener("click", (e) => {
