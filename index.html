@@ -751,7 +751,7 @@
 <div class="req">
   <strong>Stan wariantu (sprawdzone / niesprawdzone):</strong>
   <ul>
-    <li><strong>Sprawdzone na sprzęcie (nasze testy, wyniki krótkich serii):</strong> odczyt przez Bluetooth LE telegramów SML 9600 8N1 z poprawną sumą CRC; zapytania Modbus RTU 19200 8E1 (odpowiedzi z wartościami i wyjątki Modbus, format znaku licznika nie jest do końca ustalony); wymiana ramek DLMS/HDLC 19200 8N1 (SNRM → UA, bez odczytu danych); parowanie i kasowanie pary przyciskiem; test pary portów com0com na jednym komputerze (dane w obie strony, poprawne ustawienia portu — samym programem testowym, bez głowicy). Telefon z nRF Connect odebrał telegramy SML.</li>
+    <li><strong>Sprawdzone na sprzęcie (nasze testy, wyniki krótkich serii):</strong> odczyt przez Bluetooth LE telegramów SML 9600 8N1 z poprawną sumą CRC; zapytania Modbus RTU 19200 8E1 (odpowiedzi z wartościami i wyjątki Modbus, format znaku licznika nie jest do końca ustalony); wymiana ramek DLMS/HDLC 19200 8N1 (SNRM → UA, bez odczytu danych); parowanie i kasowanie pary przyciskiem; test pary portów com0com na jednym komputerze (dane w obie strony, poprawne ustawienia portu — samym programem testowym, bez głowicy). Telefon z nRF Connect odebrał telegramy SML. Testy odczytu robiliśmy na wcześniejszych buildach tego samego kodu; opublikowany obraz (wersja poniżej) wgraliśmy na głowicę i sprawdziliśmy tylko, że startuje i ogłasza się jako OptoBT-…, odczytu licznika tym obrazem nie powtarzaliśmy.</li>
     <li><strong>Niesprawdzone:</strong> usypianie i budzenie głowicy bez kabla USB, praca na akumulatorze, program-mostek łączący port COM z głowicą na prawdziwym liczniku, parowanie kreatorem Ustawień Windows, większość sygnałów diod i alarmów (patrz niżej), instalacja com0com na innych komputerach.</li>
     <li><strong>Wymagania komputera:</strong> Windows 10/11 z Bluetooth LE i <strong>sprawnym radiem</strong>. Tani dongle USB na układzie CSR (VID 0A12 PID 0001) odbierał głowicę tuż obok z poziomem ok. −93 dBm i zrywał połączenie, a telefon z tego samego miejsca −46 dBm. Przy kłopotach z łączeniem spróbuj innego radia (laptop, inny dongle BT 5.x, karta z zewnętrznymi antenami); konkretne modele przypuszczalnie lepsze, ale <strong>nie testowaliśmy</strong> żadnego.</li>
   </ul>
@@ -788,7 +788,7 @@
     <ol class="steps">
       <li>Przytrzymaj przycisk głowicy 3–10 s (żółta, potem <strong>niebieska</strong>) i <strong>puść</strong>. Niebieska dioda miga — okno parowania trwa 60 s.</li>
       <li>W Windows: Ustawienia → Bluetooth i urządzenia → Dodaj urządzenie → Bluetooth → wybierz <code>OptoBT-…</code>.<br>
-          <span class="small">Parowanie poza oknem się nie udaje, a głowica po 15 s rozłącza niesparowanego klienta. Zakończone powodzeniem parowanie sprawdziliśmy specjalnym narzędziem; sam kreator Ustawień Windows nie był testowany.</span></li>
+          <span class="small">Parowanie poza oknem się nie udaje, a głowica rozłącza niesparowanego klienta po 15 s od połączenia, jeśli nie ma otwartego okna parowania. Zakończone powodzeniem parowanie sprawdziliśmy specjalnym narzędziem; sam kreator Ustawień Windows nie był testowany.</span></li>
       <li>Sukces: dioda świeci 2 s na zielono. Wpis „Sparowane” w Windows nie wystarcza — sprawdź odczytem (Krok 4).</li>
       <li>Gdy Windows ma stare sparowanie, a głowica ma inną parę (po ponownej instalacji): usuń urządzenie w Windows, skasuj parę na głowicy (przycisk 10–20 s, puść, w ciągu 5 s krótko naciśnij) i sparuj od nowa.</li>
     </ol>
@@ -872,7 +872,7 @@
       <li><strong>Format portu (prędkość, bity, parzystość, stop):</strong> ustawiany z komputera komendą <code>!FMT</code>. Skrypt z Kroku 4 robi to sam dla wybranego trybu; mostek ma przekazywać ustawienia programu licznika.</li>
       <li><strong>Czas czuwania:</strong> stały, <strong>nie do ustawienia</strong> w tej wersji. Bez połączenia z komputerem głowica zasypia po 60 s, a gdy komputer jest połączony, ale nic nie zapisuje (sam nasłuch), po 5 min. Podłączona do USB komputera nie zasypia. Obudzenie: przycisk ok. 1 s.</li>
       <li><strong>Moc nadawania, kanał, wybór anteny:</strong> w tym wariancie ich nie ma (to ustawienia wersji z donglem).</li>
-      <li><strong>Dostęp do danych:</strong> wymaga szyfrowanego, sparowanego łącza. Niesparowany klient po 15 s zostaje rozłączony.</li>
+      <li><strong>Dostęp do danych:</strong> wymaga szyfrowanego, sparowanego łącza. Niesparowany klient zostaje rozłączony po 15 s od połączenia, jeśli nie ma otwartego okna parowania.</li>
     </ul>
     <details>
       <summary>Komendy diagnostyczne (dla programujących)</summary>
@@ -893,7 +893,7 @@
   <div class="panel">
     <ul style="margin:0;padding-left:20px">
       <li><strong>Windows zgłasza „No Bluetooth adapter found” (skrypt) albo nie widzi głowicy:</strong> włącz Bluetooth (Ustawienia) i sprawdź w Menedżerze urządzeń, że radio nie ma stanu „nieznane”; dongle USB wyjmij i włóż ponownie, najlepiej do portu z tyłu obudowy.</li>
-      <li><strong>Skrypt: <code>Not connected</code> albo „Brak charakterystyk” / <code>Unreachable</code>:</strong> sprawdź poziom sygnału (np. telefonem z nRF Connect albo skanerem BLE). Bardzo słaby poziom z bliska (u nas −93 dBm) wskazywał na słabe radio komputera; dobry odbiór z telefonu to ok. −46 dBm. Spróbuj innego radia. Potem usuń stare sparowanie w Windows i na głowicy i sparuj od nowa.</li>
+      <li><strong>Skrypt: <code>Not connected</code> albo brak usług danych / <code>Unreachable</code>:</strong> sprawdź poziom sygnału (np. telefonem z nRF Connect albo skanerem BLE). Bardzo słaby poziom z bliska (u nas −93 dBm) wskazywał na słabe radio komputera; dobry odbiór z telefonu to ok. −46 dBm. Spróbuj innego radia. Potem usuń stare sparowanie w Windows i na głowicy i sparuj od nowa.</li>
       <li><strong>Żółty błysk co 2 s:</strong> brak połączonego komputera (patrz tabela diod).</li>
       <li><strong>Głowica nie ma portu COM:</strong> pewnie śpi — obudź przyciskiem ok. 1 s i podłącz kabel; z kablem z komputera nie zaśnie.</li>
     </ul>
