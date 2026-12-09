@@ -318,10 +318,10 @@
       <li><strong>Odłącz dongle od komputera</strong>, potem podłącz głowicę kablem USB-C. Śpiąca głowica nie ma portu COM — jeśli dioda nie błyska, najpierw <strong>obudź ją: przytrzymaj przycisk ok. 1 s</strong> (zielona), potem od razu podłącz kabel (przed upływem czasu czuwania — domyślnie 1 min, najkrócej 20 s); z kablem z komputera już nie zaśnie.</li>
       <li>Kliknij <strong>Zainstaluj optogłowicę</strong> i wybierz port głowicy „USB JTAG/serial debug unit”. Lista pokazuje tylko takie porty — dongle w zwykłej pracy jest ukryty (instalator wysłałby przez niego dane do licznika). Wybór dongla zamiast głowicy jest bezpieczny: instalator przerwie z błędem, nic nie wgra.</li>
       <li>Potwierdź instalację i poczekaj do końca (ok. 1 min). Opcja „Erase device” kasuje całą pamięć przed wgraniem — przy pierwszej instalacji zaznacz ją. Para, czas czuwania i moc nadawania głowicy kasują się przy każdej instalacji ze strony (z tą opcją i bez niej) — potem sparuj od nowa.</li>
-      <li>Odłącz i podłącz USB. Dioda głowicy co 2 s krótko błyska — głowica działa (czerwony błysk = jeszcze bez pary). Na akumulatorze, bez kabla do komputera i bez odczytu, głowica zasypia po 1 min (dioda gaśnie) — obudzisz ją, przytrzymując przycisk ok. 1 s.</li>
+      <li>Odłącz i podłącz USB. Dioda głowicy co 2 s krótko błyska — głowica działa (sam czerwony błysk = jeszcze bez pary; zielony i zaraz po nim czerwony = para jest, ale brak łącza). Na akumulatorze, bez kabla do komputera i bez odczytu, głowica zasypia po 1 min (dioda gaśnie) — obudzisz ją, przytrzymując przycisk ok. 1 s.</li>
     </ol>
     <div class="actions">
-      <esp-web-install-button manifest="manifest-opto.json?v=c6d4b05">
+      <esp-web-install-button manifest="manifest-opto.json?v=923d346">
         <button slot="activate" class="btn">Zainstaluj optogłowicę</button>
         <span slot="unsupported" class="status">Ta przeglądarka nie obsługuje instalacji. Użyj Chrome lub Edge.</span>
         <span slot="not-allowed" class="status">Strona musi być otwarta przez https.</span>
@@ -343,7 +343,7 @@
     <div class="actions">
       <button class="btn secondary" id="dongle-prep">Krok 1: przełącz dongle w tryb wgrywania</button>
       <div class="status" id="dongle-prep-status" aria-live="polite"></div>
-      <esp-web-install-button manifest="manifest-dongle.json?v=c6d4b05">
+      <esp-web-install-button manifest="manifest-dongle.json?v=923d346">
         <button slot="activate" class="btn">Krok 2: zainstaluj dongle</button>
         <span slot="unsupported" class="status">Ta przeglądarka nie obsługuje instalacji. Użyj Chrome lub Edge.</span>
         <span slot="not-allowed" class="status">Strona musi być otwarta przez https.</span>
@@ -583,7 +583,7 @@
   </details>
   <details>
     <summary>Para jest, ale „Łącze z głowicą: brak”</summary>
-    <p>Najczęściej głowica po prostu <strong>śpi</strong> (czas czuwania) — dioda jest wtedy zgaszona. Jeśli dioda zgaszona, obudź ją: przytrzymaj przycisk ok. 1 s, aż zaświeci na zielono. Jeśli nie reaguje: głowica rozładowana albo poza zasięgiem. Diody i przycisk: zakładka <a href="#" data-goto="tab-manual">4. Instrukcja</a>. Jeśli głowica błyska na żółto (para jest, brak łącza), a dongle jest blisko, parowanie mogło się udać tylko po jednej stronie: sparuj jeszcze raz. Nowe parowanie zawsze zastępuje starą parę.</p>
+    <p>Najczęściej głowica po prostu <strong>śpi</strong> (czas czuwania) — dioda jest wtedy zgaszona. Jeśli dioda zgaszona, obudź ją: przytrzymaj przycisk ok. 1 s, aż zaświeci na zielono. Jeśli nie reaguje: głowica rozładowana albo poza zasięgiem. Diody i przycisk: zakładka <a href="#" data-goto="tab-manual">4. Instrukcja</a>. Jeśli głowica błyska zielono, a zaraz po tym czerwono (para jest, brak łącza), a dongle jest blisko, parowanie mogło się udać tylko po jednej stronie: sparuj jeszcze raz. Nowe parowanie zawsze zastępuje starą parę.</p>
   </details>
   <details>
     <summary>Strona mówi „to port danych” albo „port zajęty”</summary>
@@ -682,9 +682,9 @@
     <summary>Głowica — dioda RGB</summary>
     <div class="table-wrap"><table>
       <tr><td><span class="led g blink" aria-hidden="true"></span>krótki zielony błysk co 2 s</td><td>para i łącze z donglem działa</td></tr>
-      <tr><td><span class="led y blink" aria-hidden="true"></span>krótki żółty błysk co 2 s</td><td>para jest, ale brak łącza (dongle wyłączony / daleko, albo para tylko po tej stronie)</td></tr>
+      <tr><td><span class="led g blink" aria-hidden="true"></span><span class="led r blink" aria-hidden="true"></span>zielony błysk, a zaraz po nim czerwony (co 2 s, kolejno, nie naraz)</td><td>para jest, ale brak łącza (dongle wyłączony / daleko, albo para tylko po tej stronie). Zielony krok jest przygaszony (ok. 50%), żeby oszczędzać akumulator. Wzór obejrzany dotąd tylko na głowicy Bluetooth; na WiFi wynika z kodu</td></tr>
       <tr><td><span class="led r blink" aria-hidden="true"></span>krótki czerwony błysk co 2 s</td><td>brak pary</td></tr>
-      <tr><td><span class="led" aria-hidden="true" style="border-color:transparent"></span>miga szybko (kolor jak wyżej)</td><td>przesyłanie danych licznika</td></tr>
+      <tr><td><span class="led" aria-hidden="true" style="border-color:transparent"></span>miga szybko (zielona przy łączu, czerwona bez łącza lub bez pary)</td><td>przesyłanie danych licznika</td></tr>
       <tr><td><span class="led b" aria-hidden="true"></span>niebieska ciągle (przycisk trzymany)</td><td>puść = parowanie</td></tr>
       <tr><td><span class="led b blink" aria-hidden="true"></span>niebieska miga</td><td>tryb parowania</td></tr>
       <tr><td><span class="led g" aria-hidden="true"></span>zielona ciągle 2 s</td><td>sparowano</td></tr>
@@ -751,7 +751,7 @@
 <div class="req">
   <strong>Stan wariantu (sprawdzone / niesprawdzone):</strong>
   <ul>
-    <li><strong>Sprawdzone na sprzęcie (nasze testy, wyniki krótkich serii):</strong> odczyt przez Bluetooth LE telegramów SML 9600 8N1 z poprawną sumą CRC; zapytania Modbus RTU 19200 8E1 (odpowiedzi z wartościami i wyjątki Modbus, format znaku licznika nie jest do końca ustalony); wymiana ramek DLMS/HDLC 19200 8N1 (SNRM → UA, bez odczytu danych); parowanie i kasowanie pary przyciskiem; test pary portów com0com na jednym komputerze (dane w obie strony, poprawne ustawienia portu — samym programem testowym, bez głowicy). Telefon z nRF Connect odebrał telegramy SML. Testy odczytu robiliśmy na wcześniejszych buildach tego samego kodu; opublikowany obraz (wersja poniżej) wgraliśmy na głowicę i sprawdziliśmy tylko, że startuje i ogłasza się jako OptoBT-…, odczytu licznika tym obrazem nie powtarzaliśmy.</li>
+    <li><strong>Sprawdzone na sprzęcie (nasze testy, wyniki krótkich serii):</strong> odczyt przez Bluetooth LE telegramów SML 9600 8N1 z poprawną sumą CRC; zapytania Modbus RTU 19200 8E1 (odpowiedzi z wartościami i wyjątki Modbus, format znaku licznika nie jest do końca ustalony); wymiana ramek DLMS/HDLC 19200 8N1 (SNRM → UA, bez odczytu danych); parowanie i kasowanie pary przyciskiem (relacja z logu portu, bez logu w repozytorium); test pary portów com0com na jednym komputerze (dane w obie strony, poprawne ustawienia portu — samym programem testowym, bez głowicy). Telefon z nRF Connect odebrał telegramy SML. Testy odczytu robiliśmy na wcześniejszych buildach tego samego kodu; opublikowany obraz (wersja poniżej) jest zbudowany z tego samego kodu źródłowego co ostatni build, który wgraliśmy na głowicę i obejrzeliśmy (start, nazwa OptoBT-…, diody); samego opublikowanego pliku na sprzęcie osobno nie wgrywaliśmy i odczytu licznika nim nie powtarzaliśmy.</li>
     <li><strong>Niesprawdzone:</strong> usypianie i budzenie głowicy bez kabla USB, praca na akumulatorze, program-mostek łączący port COM z głowicą na prawdziwym liczniku, parowanie kreatorem Ustawień Windows, większość sygnałów diod i alarmów (patrz niżej), instalacja com0com na innych komputerach.</li>
     <li><strong>Wymagania komputera:</strong> Windows 10/11 z Bluetooth LE i <strong>sprawnym radiem</strong>. Tani dongle USB na układzie CSR (VID 0A12 PID 0001) odbierał głowicę tuż obok z poziomem ok. −93 dBm i zrywał połączenie, a telefon z tego samego miejsca −46 dBm. Przy kłopotach z łączeniem spróbuj innego radia (laptop, inny dongle BT 5.x, karta z zewnętrznymi antenami); konkretne modele przypuszczalnie lepsze, ale <strong>nie testowaliśmy</strong> żadnego.</li>
   </ul>
@@ -772,7 +772,7 @@
       <li>Nazwa głowicy w Bluetooth to <code>OptoBT-</code> i cztery znaki z jej adresu (np. OptoBT-1A2B).</li>
     </ol>
     <div class="actions">
-      <esp-web-install-button manifest="manifest-bt.json?v=0334f92">
+      <esp-web-install-button manifest="manifest-bt.json?v=923d346">
         <button slot="activate" class="btn">Zainstaluj firmware BT</button>
         <span slot="unsupported" class="status">Ta przeglądarka nie obsługuje instalacji. Użyj Chrome lub Edge.</span>
         <span slot="not-allowed" class="status">Strona musi być otwarta przez https.</span>
@@ -848,7 +848,7 @@
       <thead><tr><th>Dioda</th><th>Znaczenie</th></tr></thead>
       <tbody>
         <tr><td><span class="led g blink" aria-hidden="true"></span>krótki zielony błysk co 2 s</td><td>komputer jest połączony, sparowany i ma włączone powiadomienia danych (to robi skrypt albo program-mostek)</td></tr>
-        <tr><td><span class="led y blink" aria-hidden="true"></span>krótki <strong>żółty</strong> błysk co 2 s</td><td><strong>brak działającego łącza z komputerem</strong> (czerwień i zieleń świecą razem i dają żółty). Świeci też, gdy komputer jest połączony, ale jeszcze nie sparowany albo nie włączył powiadomień. Najczęściej: brak pary po jednej ze stron albo zbyt słabe radio komputera</td></tr>
+        <tr><td><span class="led g blink" aria-hidden="true"></span><span class="led r blink" aria-hidden="true"></span>zielony błysk, a zaraz po nim <strong>czerwony</strong> (co 2 s, kolejno)</td><td><strong>brak działającego łącza z komputerem</strong> (zielony krok jest przygaszony do ok. 50%). Świeci też, gdy komputer jest połączony, ale jeszcze nie sparowany albo nie włączył powiadomień. Najczęściej: brak pary po jednej ze stron albo zbyt słabe radio komputera</td></tr>
         <tr><td><span class="led g blink" aria-hidden="true"></span>zielona miga szybko</td><td>ruch danych licznika</td></tr>
         <tr><td><span class="led b blink" aria-hidden="true"></span>niebieska miga</td><td>okno parowania</td></tr>
         <tr><td><span class="led g" aria-hidden="true"></span>zielona ciągle 2 s</td><td>sparowano</td></tr>
@@ -861,7 +861,7 @@
         <tr><td><span class="led m blink" aria-hidden="true"></span>5 magentowych mignięć, potem nic</td><td>układ ≥ 85 °C — ochrona przed przegrzaniem; po ostygnięciu obudź przyciskiem</td></tr>
       </tbody>
     </table></div>
-    <p class="small" style="margin:10px 0 0">Opis diod pochodzi z kodu firmware; na sprzęcie sprawdzono tylko żółty błysk i zielone miganie przy ruchu danych (to drugie przed późniejszą poprawką). Pozostałe sygnały i alarmy nie były oglądane.</p>
+    <p class="small" style="margin:10px 0 0">Opis diod pochodzi z kodu firmware; na sprzęcie sprawdzono tylko wzór „brak łącza” (zielony i zaraz po nim czerwony błysk) oraz — jeszcze na wcześniejszej wersji kodu — zielone miganie przy ruchu danych (po poprawce nieoglądane). Pozostałe sygnały i alarmy nie były oglądane.</p>
   </div>
 </section>
 
@@ -894,7 +894,7 @@
     <ul style="margin:0;padding-left:20px">
       <li><strong>Windows zgłasza „No Bluetooth adapter found” (skrypt) albo nie widzi głowicy:</strong> włącz Bluetooth (Ustawienia) i sprawdź w Menedżerze urządzeń, że radio nie ma stanu „nieznane”; dongle USB wyjmij i włóż ponownie, najlepiej do portu z tyłu obudowy.</li>
       <li><strong>Skrypt: <code>Not connected</code> albo brak usług danych / <code>Unreachable</code>:</strong> sprawdź poziom sygnału (np. telefonem z nRF Connect albo skanerem BLE). Bardzo słaby poziom z bliska (u nas −93 dBm) wskazywał na słabe radio komputera; dobry odbiór z telefonu to ok. −46 dBm. Spróbuj innego radia. Potem usuń stare sparowanie w Windows i na głowicy i sparuj od nowa.</li>
-      <li><strong>Żółty błysk co 2 s:</strong> brak połączonego komputera (patrz tabela diod).</li>
+      <li><strong>Zielony błysk i zaraz po nim czerwony (co 2 s):</strong> brak połączonego komputera (patrz tabela diod).</li>
       <li><strong>Głowica nie ma portu COM:</strong> pewnie śpi — obudź przyciskiem ok. 1 s i podłącz kabel; z kablem z komputera nie zaśnie.</li>
     </ul>
   </div>
