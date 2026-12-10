@@ -751,8 +751,8 @@
 <div class="req">
   <strong>Stan wariantu (sprawdzone / niesprawdzone):</strong>
   <ul>
-    <li><strong>Sprawdzone na sprzęcie (nasze testy, wyniki krótkich serii):</strong> odczyt przez Bluetooth LE telegramów SML 9600 8N1 z poprawną sumą CRC; zapytania Modbus RTU 19200 8E1 (odpowiedzi z wartościami i wyjątki Modbus, format znaku licznika nie jest do końca ustalony); wymiana ramek DLMS/HDLC 19200 8N1 (SNRM → UA, bez odczytu danych); parowanie i kasowanie pary przyciskiem (relacja z logu portu, bez logu w repozytorium); test pary portów com0com na jednym komputerze (dane w obie strony, poprawne ustawienia portu — samym programem testowym, bez głowicy). Telefon z nRF Connect odebrał telegramy SML. Testy odczytu robiliśmy na wcześniejszych buildach tego samego kodu; opublikowany obraz (wersja poniżej) jest zbudowany z tego samego kodu źródłowego co ostatni build, który wgraliśmy na głowicę i obejrzeliśmy (start, nazwa OptoBT-…, diody); samego opublikowanego pliku na sprzęcie osobno nie wgrywaliśmy i odczytu licznika nim nie powtarzaliśmy.</li>
-    <li><strong>Niesprawdzone:</strong> usypianie i budzenie głowicy bez kabla USB, praca na akumulatorze, program-mostek łączący port COM z głowicą na prawdziwym liczniku, parowanie kreatorem Ustawień Windows, większość sygnałów diod i alarmów (patrz niżej), instalacja com0com na innych komputerach.</li>
+    <li><strong>Sprawdzone na sprzęcie (jeden komputer, jedna głowica, krótkie testy):</strong> odczyt licznika zwykłymi programami przez port COM (com0com + program-mostek) w trybach SML, Modbus i DLMS; parowanie i kasowanie pary przyciskiem. Trzy tryby sprawdziliśmy na wcześniejszej wersji programu-mostka; z firmware i mostkiem w wersji z tej strony odczyt też działał (krótki test).</li>
+    <li><strong>Niesprawdzone:</strong> usypianie i budzenie głowicy bez kabla USB, praca na akumulatorze, ponowne łączenie mostka po uśpieniu głowicy, instalacja na innym komputerze, skrypt <code>Sparuj.cmd</code>, start mostka po restarcie Windows, parowanie kreatorem Ustawień Windows, większość sygnałów diod i alarmów (patrz niżej).</li>
     <li><strong>Wymagania komputera:</strong> Windows 10/11 z Bluetooth LE i <strong>sprawnym radiem</strong>. Tani dongle USB na układzie CSR (VID 0A12 PID 0001) odbierał głowicę tuż obok z poziomem ok. −93 dBm i zrywał połączenie, a telefon z tego samego miejsca −46 dBm. Przy kłopotach z łączeniem spróbuj innego radia (laptop, inny dongle BT 5.x, karta z zewnętrznymi antenami); konkretne modele przypuszczalnie lepsze, ale <strong>nie testowaliśmy</strong> żadnego.</li>
   </ul>
 </div>
@@ -772,7 +772,7 @@
       <li>Nazwa głowicy w Bluetooth to <code>OptoBT-</code> i cztery znaki z jej adresu (np. OptoBT-1A2B).</li>
     </ol>
     <div class="actions">
-      <esp-web-install-button manifest="manifest-bt.json?v=923d346">
+      <esp-web-install-button manifest="manifest-bt.json?v=204fd20">
         <button slot="activate" class="btn">Zainstaluj firmware BT</button>
         <span slot="unsupported" class="status">Ta przeglądarka nie obsługuje instalacji. Użyj Chrome lub Edge.</span>
         <span slot="not-allowed" class="status">Strona musi być otwarta przez https.</span>
@@ -785,11 +785,12 @@
   <div class="card">
     <h2>Krok 2: parowanie z Windows</h2>
     <div class="chip">okno parowania trwa 60 s</div>
+    <p class="small">Najprościej: plik <code>Sparuj.cmd</code> z paczki programu-mostka (Krok 4) — wyświetla te same wskazówki i paruje sam. Ręcznie:</p>
     <ol class="steps">
       <li>Przytrzymaj przycisk głowicy 3–10 s (żółta, potem <strong>niebieska</strong>) i <strong>puść</strong>. Niebieska dioda miga — okno parowania trwa 60 s.</li>
       <li>W Windows: Ustawienia → Bluetooth i urządzenia → Dodaj urządzenie → Bluetooth → wybierz <code>OptoBT-…</code>.<br>
           <span class="small">Parowanie poza oknem się nie udaje, a głowica rozłącza niesparowanego klienta po 15 s od połączenia, jeśli nie ma otwartego okna parowania. Zakończone powodzeniem parowanie sprawdziliśmy specjalnym narzędziem; sam kreator Ustawień Windows nie był testowany.</span></li>
-      <li>Sukces: dioda świeci 2 s na zielono. Wpis „Sparowane” w Windows nie wystarcza — sprawdź odczytem (Krok 4).</li>
+      <li>Sukces: dioda świeci 2 s na zielono. Wpis „Sparowane” w Windows nie wystarcza — sprawdź odczytem.</li>
       <li>Gdy Windows ma stare sparowanie, a głowica ma inną parę (po ponownej instalacji): usuń urządzenie w Windows, skasuj parę na głowicy (przycisk 10–20 s, puść, w ciągu 5 s krótko naciśnij) i sparuj od nowa.</li>
     </ol>
     <p class="small">Głowica pamięta <strong>jedną</strong> parę (HIPOTEZA: parowanie z telefonem może nadpisać parę z komputerem).</p>
@@ -800,8 +801,7 @@
 <section class="info">
   <h2>Krok 3: wirtualne porty COM (com0com)</h2>
   <div class="panel">
-    <div class="msg" style="display:block;border:2px solid var(--mid);background:var(--mid-soft);color:var(--mid);font-weight:600;margin:0 0 10px">Na razie nie instaluj tego sterownika „na zapas”: sama para portów nic nie przesyła, a program-mostek nie jest jeszcze dostępny (patrz niżej). Do sprawdzenia głowicy wystarczy Krok 4.</div>
-    <p>Program do odczytu licznika zwykle potrzebuje portu COM. Bluetooth LE nie daje takiego portu, więc używa się pary wirtualnych portów <strong>com0com</strong>: jeden port otwiera program licznika, drugi program-mostek, który przekazuje dane do głowicy przez BLE.</p>
+    <p>Program do odczytu licznika potrzebuje portu COM. Bluetooth LE nie daje takiego portu, więc używa się pary wirtualnych portów <strong>com0com</strong>: jeden port otwiera program licznika, drugi program-mostek (Krok 4), który przekazuje dane do głowicy.</p>
     <div class="note" style="margin:10px 0">
       <strong>Uwaga:</strong> com0com 2.0.0.0 jest starym sterownikiem jądra (wersja 2.0.0.0 wg pliku inf) na licencji GPL i <strong>nie ma współczesnego podpisu Microsoft</strong>. Instalacja wymaga praw administratora i na części komputerów kończy się błędem <code>0xE0000223</code> albo sterownik się nie ładuje (przyczyna nie jest ustalona; podejrzewamy Secure Boot, ale to przypuszczenie). Nawet po udanej instalacji sterownik mógł nie wystartować. Podpis sterownika pochodzi od zewnętrznego wydawcy, a nie od Microsoft (WHQL) — oryginalny plik ReadMe w paczce opisuje to inaczej. <strong>Nie włączaj trybu testowego Windows (bcdedit /set testsigning on) bez namysłu</strong> — obniża bezpieczeństwo komputera. Zrób punkt przywracania systemu. Instalujesz na własną odpowiedzialność.
     </div>
@@ -809,17 +809,50 @@
     <p class="small">Archiwum zawiera oryginalne pliki sterownika bez zmian (SHA-256 pliku <code>com0com.sys</code>: <code>317406309fda1c3b…f8827</code>). Pliki są oryginalne (tylko wersja x64) i dodaliśmy jeden plik <code>CZYTAJ-TO.txt</code>. com0com jest na licencji GPL; strona projektu: <a href="http://com0com.sourceforge.net/" target="_blank" rel="noopener">com0com.sourceforge.net</a>, kopia źródeł: <a href="https://github.com/paulyc/com0com" target="_blank" rel="noopener">github.com/paulyc/com0com</a>.</p>
     <ol class="steps">
       <li>Rozpakuj archiwum. Otwórz <strong>Wiersz polecenia jako administrator</strong> i przejdź do katalogu <code>com0com\x64</code>.</li>
-      <li>Zainstaluj parę portów: <code>setupc.exe install PortName=COM30 PortName=COM31</code> (wolne numery COM dobierz sam). Jeśli zobaczysz błąd <code>0xE0000223</code>, restart komputera i <code>pnputil /add-driver com0com.inf /install</code> bywa pomocny — nie mamy gwarancji, że zawsze.</li>
-      <li>Gdy para już istnieje jako <code>CNCA0</code> i <code>CNCB0</code> (bez numerów COM), nadaj im nazwy: <code>setupc.exe change CNCA0 PortName=COM30</code> i <code>setupc.exe change CNCB0 PortName=COM31</code>. Lista: <code>setupc.exe list</code>.</li>
-      <li>Sprawdź: Menedżer urządzeń → „Porty (COM i LPT)” albo „com0com” — oba urządzenia ze stanem OK, a w programie licznika na liście są COM30 i COM31.</li>
+      <li>Zainstaluj parę portów: <code>setupc.exe install PortName=COM40 PortName=COM41</code>. Jeśli te numery są zajęte, wybierz inne wolne. Polecenie może trwać kilka minut.</li>
+      <li>Jeśli zobaczysz błąd <code>0xE0000223</code>: uruchom ponownie komputer, potem (jako administrator, w tym samym katalogu) <code>pnputil /add-driver com0com.inf /install</code>. Potem sprawdź <code>setupc.exe list</code>; jeśli pary nie ma, powtórz polecenie z poprzedniego punktu. U nas to pomogło, gwarancji nie ma.</li>
+      <li>Gdy para już istnieje jako <code>CNCA0</code> i <code>CNCB0</code> albo pod zajętymi numerami, zmień nazwy: <code>setupc.exe change CNCA0 PortName=COM40</code> i <code>setupc.exe change CNCB0 PortName=COM41</code>. Lista: <code>setupc.exe list</code>.</li>
+      <li>Sprawdź w Menedżerze urządzeń, czy oba porty mają stan OK.</li>
       <li>Usunięcie pary: <code>setupc.exe remove 0</code> (administrator). Pełna dezinstalacja sterownika: <code>setupc.exe uninstall</code> (administrator), potem restart komputera.</li>
     </ol>
-    <p class="small"><strong>Program-mostek</strong> (łączy drugi port pary z głowicą przez BLE i przekazuje prędkość, bity i parzystość z programu licznika do głowicy) jest <strong>w przygotowaniu i nie jest jeszcze dostępny do pobrania</strong>. Sama para portów nie przesyła niczego do głowicy.</p>
   </div>
 </section>
 
 <section class="info">
-  <h2>Krok 4: sprawdzenie odczytu bez com0com</h2>
+  <h2>Krok 4: program-mostek (Windows)</h2>
+  <div class="panel">
+    <p>Mostek łączy drugi port pary z głowicą przez Bluetooth. Sam znajduje parę com0com, sam łączy się z głowicą i startuje razem z Windows. Nie wymaga instalowania .NET.</p>
+    <p><a class="btn" href="download/opto-bt-mostek-win-x64.zip" download>Pobierz program-mostek (Windows 64-bit, ok. 40 MB)</a></p>
+    <p><strong>Instalacja (raz):</strong></p>
+    <ol class="steps">
+      <li>Najpierw Krok 1 (firmware BT w głowicy) i Krok 3 (com0com).</li>
+      <li>Rozpakuj <strong>całe</strong> archiwum do zwykłego folderu (nie uruchamiaj plików z wnętrza ZIP).</li>
+      <li>Uruchom <code>Zainstaluj.cmd</code> (dwuklik, bez administratora). Programy nie są podpisane cyfrowo, więc Windows może ostrzec przed uruchomieniem („Więcej informacji” → „Uruchom mimo to”). Uruchamiaj tylko plik pobrany z tej strony.</li>
+      <li>Uruchom <code>Sparuj.cmd</code> i postępuj według napisów (niebieska dioda na głowicy).</li>
+    </ol>
+    <p><strong>Codzienne użycie:</strong></p>
+    <ol class="steps">
+      <li>Obudź głowicę przyciskiem (ok. 1 s) i przyłóż do licznika.</li>
+      <li>W programie licznika wybierz <strong>pierwszy port pary</strong> (w przykładzie <strong>COM40</strong>). Drugi (COM41) zajmuje mostek. Który port wybrać, jest też napisane w oknie „Mostek Opto BT” na pasku zadań.</li>
+      <li>Prędkość i parzystość mostek przekazuje z programu licznika do głowicy; liczby bitów stopu zwykle nie trzeba poprawiać.</li>
+    </ol>
+    <p><strong>Gdy nie działa</strong> — otwórz okno „Mostek Opto BT” i przeczytaj ostatni komunikat:</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Komunikat</th><th>Co zrobić</th></tr></thead>
+      <tbody>
+        <tr><td>Czekam na glowice</td><td>obudź głowicę przyciskiem; sprawdź, czy nie jest za daleko albo połączona z innym urządzeniem</td></tr>
+        <tr><td>Windows nie ma sparowania</td><td>uruchom <code>Sparuj.cmd</code></td></tr>
+        <tr><td>Nie znaleziono pary portow com0com</td><td>wykonaj Krok 3</td></tr>
+        <tr><td>Glowica nie odpowiada / Brak serwisu NUS / Kilka nieudanych polaczen</td><td>poczekaj chwilę; jeśli komunikat wraca, sprawdź, czy głowica ma firmware BT (Krok 1), i uruchom <code>Sparuj.cmd</code> jeszcze raz</td></tr>
+        <tr><td>Program licznika nie odbiera danych</td><td>normalne, gdy program ma zamknięty port, a licznik sam nadaje</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small" style="margin:10px 0 0">Odinstalowanie: <code>Odinstaluj.cmd</code>. Gdy program licznika tylko słucha i niczego nie wysyła, głowica może po kilku minutach zasnąć. Program, który zostawia port otwarty, może nie pozwalać jej zasnąć — rozłączaj się po odczycie.</p>
+  </div>
+</section>
+
+<section class="info">
+  <h2>Dodatkowo: sprawdzenie odczytu bez com0com (skrypt Pythona)</h2>
   <div class="panel">
     <p>Do sprawdzenia, czy głowica czyta licznik, nie potrzeba portu COM. Skrypt Pythona łączy się z głowicą przez BLE (najpierw sparuj w Windows, Krok 2) i czyta licznik:</p>
     <p><a class="btn secondary" href="download/bleak_licznik.py" download>Pobierz bleak_licznik.py</a></p>
@@ -869,7 +902,7 @@
   <h2>Funkcje i ustawienia</h2>
   <div class="panel">
     <ul style="margin:0 0 10px;padding-left:20px">
-      <li><strong>Format portu (prędkość, bity, parzystość, stop):</strong> ustawiany z komputera komendą <code>!FMT</code>. Skrypt z Kroku 4 robi to sam dla wybranego trybu; mostek ma przekazywać ustawienia programu licznika.</li>
+      <li><strong>Format portu (prędkość, bity, parzystość, stop):</strong> ustawiany z komputera komendą <code>!FMT</code>. Program-mostek przekazuje ustawienia z programu licznika, a skrypt Pythona ustawia je sam dla wybranego trybu. Głowica zawsze odbiera z 1 bitem stopu; drugi bit dodaje tylko przy nadawaniu.</li>
       <li><strong>Czas czuwania:</strong> stały, <strong>nie do ustawienia</strong> w tej wersji. Bez połączenia z komputerem głowica zasypia po 60 s, a gdy komputer jest połączony, ale nic nie zapisuje (sam nasłuch), po 5 min. Podłączona do USB komputera nie zasypia. Obudzenie: przycisk ok. 1 s.</li>
       <li><strong>Moc nadawania, kanał, wybór anteny:</strong> w tym wariancie ich nie ma (to ustawienia wersji z donglem).</li>
       <li><strong>Dostęp do danych:</strong> wymaga szyfrowanego, sparowanego łącza. Niesparowany klient zostaje rozłączony po 15 s od połączenia, jeśli nie ma otwartego okna parowania.</li>
