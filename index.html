@@ -879,7 +879,14 @@
 <section class="info">
   <h2>Ustawienia głowicy przez Bluetooth (z tej strony)</h2>
   <div class="panel">
-    <p>Antenę, moc i czas czuwania ustawisz tutaj, bez kabla USB. Wymaga Chrome lub Edge.</p>
+    <p>Antenę, moc i czas czuwania ustawisz tutaj, bez kabla USB. Wymaga Chrome, Edge albo Brave (po włączeniu Bluetooth).</p>
+    <p><strong>Przeglądarka Brave</strong> ma Bluetooth domyślnie wyłączony. Włącz go raz:</p>
+    <ol class="steps">
+      <li>Wpisz (albo skopiuj) w pasku adresu: <code>brave://flags/#brave-web-bluetooth-api</code> i naciśnij Enter.</li>
+      <li>Przy podświetlonej pozycji wybierz <strong>Enabled</strong>.</li>
+      <li>Kliknij <strong>Relaunch</strong> (ponowne uruchomienie Brave) i wróć na tę stronę.</li>
+    </ol>
+    <p>Ustawianie głowicy:</p>
     <ol class="steps">
       <li>Głowica musi być już <strong>sparowana z tym komputerem</strong> (Krok 4).</li>
       <li><strong>Zamknij okno „Mostek Opto BT”</strong> — głowica obsługuje tylko jedno połączenie naraz.</li>
@@ -2284,8 +2291,10 @@
     const isStatus = (line) => typeof line === "string" && line.startsWith("STAN ");
 
     async function connect() {
+      const braveHelp = "W Brave Bluetooth jest wyłączony. Wpisz w pasku adresu brave://flags/#brave-web-bluetooth-api, " +
+        "wybierz Enabled i kliknij Relaunch.";
       if (!navigator.bluetooth) {
-        msg("Ta przeglądarka nie obsługuje Bluetooth. Użyj Chrome lub Edge na komputerze.", "bad");
+        msg(navigator.brave ? braveHelp : "Ta przeglądarka nie obsługuje Bluetooth. Użyj Chrome lub Edge na komputerze.", "bad");
         return;
       }
       msg("");
@@ -2293,8 +2302,11 @@
       try {
         chosen = await navigator.bluetooth.requestDevice({ filters: [{ namePrefix: "OptoBT-" }], optionalServices: [uuid(1)] });
       } catch (e) {
-        if (e.name !== "NotFoundError") msg("Nie udało się otworzyć listy urządzeń: " + e.message, "bad");
-        return;   // NotFoundError = zamknięta lista bez wyboru
+        // Wyłączony Web Bluetooth (Brave) też daje NotFoundError - rozpoznawany po treści.
+        if (/globally disabled/i.test(e.message)) {
+          msg(navigator.brave ? braveHelp : "Bluetooth jest wyłączony w tej przeglądarce. Użyj Chrome lub Edge.", "bad");
+        } else if (e.name !== "NotFoundError") msg("Nie udało się otworzyć listy urządzeń: " + e.message, "bad");
+        return;   // pozostałe NotFoundError = zamknięta lista bez wyboru
       }
       const my = ++session;
       device = chosen;
