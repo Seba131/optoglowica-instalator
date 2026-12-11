@@ -321,7 +321,7 @@
       <li>Odłącz i podłącz USB. Dioda głowicy co 2 s krótko błyska — głowica działa (sam czerwony błysk = jeszcze bez pary; zielony i zaraz po nim czerwony = para jest, ale brak łącza). Na akumulatorze, bez kabla do komputera i bez odczytu, głowica zasypia po 1 min (dioda gaśnie) — obudzisz ją, przytrzymując przycisk ok. 1 s.</li>
     </ol>
     <div class="actions">
-      <esp-web-install-button manifest="manifest-opto.json?v=923d346">
+      <esp-web-install-button manifest="manifest-opto.json?v=bcc6f7d">
         <button slot="activate" class="btn">Zainstaluj optogłowicę</button>
         <span slot="unsupported" class="status">Ta przeglądarka nie obsługuje instalacji. Użyj Chrome lub Edge.</span>
         <span slot="not-allowed" class="status">Strona musi być otwarta przez https.</span>
@@ -343,7 +343,7 @@
     <div class="actions">
       <button class="btn secondary" id="dongle-prep">Krok 1: przełącz dongle w tryb wgrywania</button>
       <div class="status" id="dongle-prep-status" aria-live="polite"></div>
-      <esp-web-install-button manifest="manifest-dongle.json?v=923d346">
+      <esp-web-install-button manifest="manifest-dongle.json?v=bcc6f7d">
         <button slot="activate" class="btn">Krok 2: zainstaluj dongle</button>
         <span slot="unsupported" class="status">Ta przeglądarka nie obsługuje instalacji. Użyj Chrome lub Edge.</span>
         <span slot="not-allowed" class="status">Strona musi być otwarta przez https.</span>
@@ -755,8 +755,8 @@
 <div class="req">
   <strong>Stan wariantu (sprawdzone / niesprawdzone):</strong>
   <ul>
-    <li><strong>Nowe w wersji z 11.12.2026:</strong> wybór anteny, mocy nadawania i czasu czuwania — z okna mostka i z tej strony. Na sprzęcie sprawdzone komendami mostka (także powrót na antenę wewnętrzną i zapamiętanie po restarcie). Antenę zewnętrzną sprawdziliśmy <strong>tylko bez podłączonej anteny</strong>, a panel ustawień na tej stronie tylko na symulacji.</li>
-    <li><strong>Odczyt liczników na obecnej wersji (11.12.2026):</strong> działa przez port COM (krótki test; nie zapisaliśmy, które tryby).</li>
+    <li><strong>Nowe w wersji z 11.12.2026:</strong> historia zdarzeń głowicy (komenda <code>log</code> w oknie mostka) oraz wybór anteny, mocy nadawania i czasu czuwania — z okna mostka i z tej strony. Na sprzęcie sprawdzone komendami mostka (także powrót na antenę wewnętrzną i zapamiętanie po restarcie). Antenę zewnętrzną sprawdziliśmy <strong>tylko bez podłączonej anteny</strong>. Panel ustawień na tej stronie działa z prawdziwą głowicą (krótki test).</li>
+    <li><strong>Sprawdzone na obecnej wersji (11.12.2026, krótki test):</strong> odczyt SML przez port COM (90 telegramów w 90 s, bez błędów) oraz komendy <code>stan</code>, <code>log</code> i <code>log czysc</code>. Modbus i DLMS na tej wersji nie powtórzone.</li>
     <li><strong>Sprawdzone na sprzęcie na wersji z 10.12.2026 (jeden komputer, jedna głowica, krótkie testy), na obecnej nie powtórzone:</strong> odczyt w trybach SML, Modbus i DLMS; parowanie przyciskiem (skryptem <code>Sparuj.cmd</code>); odrzucenie parowania bez przycisku; transmisja testowa w obie strony i na 300 bodach (ta na jeszcze wcześniejszej).</li>
     <li><strong>Niesprawdzone:</strong> usypianie i budzenie głowicy bez kabla USB, praca na akumulatorze, praca ciągła przez wiele godzin, ponowne łączenie mostka po uśpieniu głowicy, instalacja na innym komputerze, start mostka po restarcie Windows, parowanie kreatorem Ustawień Windows, większość sygnałów diod i alarmów (patrz niżej).</li>
     <li><strong>Wymagania komputera:</strong> Windows 10/11 z Bluetooth 4.2 lub nowszym (starsze adaptery nie sparują się z głowicą) i <strong>sprawnym radiem</strong>. Tani dongle USB na układzie CSR (VID 0A12 PID 0001) odbierał głowicę tuż obok z poziomem ok. −93 dBm i zrywał połączenie, a telefon z tego samego miejsca −46 dBm. Przy kłopotach z łączeniem spróbuj innego radia (laptop, inny dongle BT 5.x, karta z zewnętrznymi antenami); konkretne modele przypuszczalnie lepsze, ale <strong>nie testowaliśmy</strong> żadnego.</li>
@@ -778,7 +778,7 @@
       <li>Nazwa głowicy w Bluetooth to <code>OptoBT-</code> i cztery znaki z jej adresu (np. OptoBT-1A2B).</li>
     </ol>
     <div class="actions">
-      <esp-web-install-button manifest="manifest-bt.json?v=76bde7f">
+      <esp-web-install-button manifest="manifest-bt.json?v=9e5ee08">
         <button slot="activate" class="btn">Zainstaluj firmware BT</button>
         <span slot="unsupported" class="status">Ta przeglądarka nie obsługuje instalacji. Użyj Chrome lub Edge.</span>
         <span slot="not-allowed" class="status">Strona musi być otwarta przez https.</span>
@@ -825,12 +825,12 @@
     </ol>
     <p><strong>Codzienne użycie:</strong></p>
     <ol class="steps">
-      <li>Obudź głowicę przyciskiem (ok. 1 s) i przyłóż do licznika.</li>
+      <li>Jeśli dioda głowicy nie błyska, obudź ją przyciskiem (ok. 1 s; włączoną takie przytrzymanie usypia). Przyłóż ją do licznika.</li>
       <li>Poczekaj, aż w oknie mostka pojawi się <strong>„Most dziala”</strong> (zwykle kilka–kilkanaście sekund).</li>
       <li>W programie licznika wybierz <strong>pierwszy port pary</strong> (w przykładzie <strong>COM40</strong>). Drugi (COM41) zajmuje mostek. Który port wybrać, jest też napisane w oknie „Mostek Opto BT” na pasku zadań.</li>
       <li>Prędkość i parzystość mostek przekazuje z programu licznika do głowicy; liczby bitów stopu zwykle nie trzeba poprawiać.</li>
     </ol>
-    <p><strong>Ustawienia głowicy w oknie mostka:</strong> wpisz <code>pomoc</code> i naciśnij Enter (<code>stan</code>, <code>antena wew</code> / <code>zew</code>, <code>moc</code>, <code>czuwanie</code>). Masz starszy mostek? Pobierz paczkę ponownie, zamknij jego okno i uruchom <code>Zainstaluj.cmd</code>.</p>
+    <p><strong>Ustawienia głowicy w oknie mostka:</strong> wpisz <code>pomoc</code> i naciśnij Enter (<code>stan</code>, <code>antena wew</code> / <code>zew</code>, <code>moc</code>, <code>czuwanie</code>). Komenda <code>log</code> pokazuje historię zdarzeń i problemów głowicy, <code>log czysc</code> ją czyści (nie wpisuj w trakcie odczytu licznika). Masz starszy mostek? Pobierz paczkę ponownie, zamknij jego okno i uruchom <code>Zainstaluj.cmd</code>.</p>
     <p><strong>Gdy nie działa</strong> — otwórz okno „Mostek Opto BT” i przeczytaj ostatni komunikat:</p>
     <div class="table-wrap"><table>
       <thead><tr><th>Komunikat</th><th>Co zrobić</th></tr></thead>
@@ -872,7 +872,7 @@
       <li>Połóż głowicę na liczniku. Obudzona głowica bez połączenia zasypia po 60 s — uruchom skrypt zaraz po obudzeniu. W katalogu ze skryptem: <code>python bleak_licznik.py sml 30</code> — nasłuch telegramów SML (9600 8N1) przez 30 s; skrypt zlicza telegramy z poprawną sumą CRC.</li>
       <li>Inne tryby: <code>modbus [adres] [n]</code> (19200, domyślnie 8E1), <code>dlms [n]</code> (SNRM → UA, 19200 8N1), <code>surowy [baud] [sek]</code> (tylko liczy bajty).</li>
     </ol>
-    <p class="small">Skrypt tylko czyta i pyta, nic nie zmienia poza formatem UART głowicy. Telegramy SML zaczynają się od bajtów <code>1B 1B 1B 1B 01 01 01 01</code>. Do szybkiego sprawdzenia wystarczy też telefon z aplikacją nRF Connect: połącz się z głowicą, włącz powiadomienia na charakterystyce <code>…0003…</code> usługi <code>6e400001-b5a3-f393-e0a9-e50e24dcca9e</code> i obserwuj dane.</p>
+    <p class="small">Skrypt tylko czyta i pyta, nic nie zmienia poza formatem UART głowicy. Telegramy SML zaczynają się od bajtów <code>1B 1B 1B 1B 01 01 01 01</code>.</p>
   </div>
 </section>
 
@@ -890,7 +890,7 @@
     <ol class="steps">
       <li>Głowica musi być już <strong>sparowana z tym komputerem</strong> (Krok 4).</li>
       <li><strong>Zamknij okno „Mostek Opto BT”</strong> — głowica obsługuje tylko jedno połączenie naraz.</li>
-      <li>Obudź głowicę przyciskiem (ok. 1 s), kliknij <strong>Połącz z głowicą</strong> i wybierz z listy <code>OptoBT-…</code>.</li>
+      <li>Jeśli dioda głowicy nie błyska, obudź ją przyciskiem (ok. 1 s; włączoną takie przytrzymanie usypia). Kliknij <strong>Połącz z głowicą</strong> i wybierz z listy <code>OptoBT-…</code>.</li>
       <li>Wybierz ustawienie i kliknij <strong>Zapisz</strong> obok niego. Głowica pamięta je po wyłączeniu.</li>
       <li>Kliknij <strong>Rozłącz</strong> i uruchom z powrotem mostek (<code>Zainstaluj.cmd</code> z rozpakowanej paczki), żeby czytać licznik.</li>
     </ol>
@@ -2305,10 +2305,13 @@
         // Wyłączony Web Bluetooth (Brave) też daje NotFoundError - rozpoznawany po treści.
         if (/globally disabled/i.test(e.message)) {
           msg(navigator.brave ? braveHelp : "Bluetooth jest wyłączony w tej przeglądarce. Użyj Chrome lub Edge.", "bad");
-        } else if (e.name !== "NotFoundError") msg("Nie udało się otworzyć listy urządzeń: " + e.message, "bad");
+        } else if (e.name !== "NotFoundError" || /adapter/i.test(e.message)) {
+          msg("Nie udało się otworzyć listy urządzeń: " + e.message, "bad");
+        }
         return;   // pozostałe NotFoundError = zamknięta lista bez wyboru
       }
       const my = ++session;
+      silent = 0;
       device = chosen;
       device.addEventListener("gattserverdisconnected", onLost);
       setState("busy");

@@ -1,6 +1,6 @@
 {
   "name": "Optogłowica Bluetooth LE (XIAO ESP32-C6) - eksperymentalna",
-  "version": "76bde7f (2026-12-11)",
+  "version": "9e5ee08 (2026-12-11)",
   "new_install_prompt_erase": true,
   "new_install_improv_wait_time": 0,
   "builds": [
@@ -8,7 +8,7 @@
       "chipFamily": "ESP32-C6",
       "parts": [
         {
-          "path": "firmware/opto-bt-c6.bin?v=76bde7f",
+          "path": "firmware/opto-bt-c6.bin?v=9e5ee08",
           "offset": 0
         }
       ]
