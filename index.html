@@ -755,7 +755,9 @@
 <div class="req">
   <strong>Stan wariantu (sprawdzone / niesprawdzone):</strong>
   <ul>
-    <li><strong>Sprawdzone na sprzęcie (jeden komputer, jedna głowica, krótkie testy):</strong> odczyt licznika zwykłymi programami przez port COM (com0com + program-mostek) w trybach SML, Modbus i DLMS; parowanie przyciskiem (skryptem <code>Sparuj.cmd</code>); odrzucenie parowania bez przycisku; transmisja testowa w obie strony i na 300 bodach bez restartu głowicy. Odczyty, parowanie i odrzucenie bez przycisku sprawdziliśmy na wersji z tej strony; transmisję testową — na wcześniejszej.</li>
+    <li><strong>Nowe w wersji z 11.12.2026:</strong> wybór anteny, mocy nadawania i czasu czuwania — z okna mostka i z tej strony. Na sprzęcie sprawdzone komendami mostka (także powrót na antenę wewnętrzną i zapamiętanie po restarcie). Antenę zewnętrzną sprawdziliśmy <strong>tylko bez podłączonej anteny</strong>, a panel ustawień na tej stronie tylko na symulacji.</li>
+    <li><strong>Odczyt liczników na obecnej wersji (11.12.2026):</strong> działa przez port COM (krótki test; nie zapisaliśmy, które tryby).</li>
+    <li><strong>Sprawdzone na sprzęcie na wersji z 10.12.2026 (jeden komputer, jedna głowica, krótkie testy), na obecnej nie powtórzone:</strong> odczyt w trybach SML, Modbus i DLMS; parowanie przyciskiem (skryptem <code>Sparuj.cmd</code>); odrzucenie parowania bez przycisku; transmisja testowa w obie strony i na 300 bodach (ta na jeszcze wcześniejszej).</li>
     <li><strong>Niesprawdzone:</strong> usypianie i budzenie głowicy bez kabla USB, praca na akumulatorze, praca ciągła przez wiele godzin, ponowne łączenie mostka po uśpieniu głowicy, instalacja na innym komputerze, start mostka po restarcie Windows, parowanie kreatorem Ustawień Windows, większość sygnałów diod i alarmów (patrz niżej).</li>
     <li><strong>Wymagania komputera:</strong> Windows 10/11 z Bluetooth 4.2 lub nowszym (starsze adaptery nie sparują się z głowicą) i <strong>sprawnym radiem</strong>. Tani dongle USB na układzie CSR (VID 0A12 PID 0001) odbierał głowicę tuż obok z poziomem ok. −93 dBm i zrywał połączenie, a telefon z tego samego miejsca −46 dBm. Przy kłopotach z łączeniem spróbuj innego radia (laptop, inny dongle BT 5.x, karta z zewnętrznymi antenami); konkretne modele przypuszczalnie lepsze, ale <strong>nie testowaliśmy</strong> żadnego.</li>
   </ul>
@@ -776,7 +778,7 @@
       <li>Nazwa głowicy w Bluetooth to <code>OptoBT-</code> i cztery znaki z jej adresu (np. OptoBT-1A2B).</li>
     </ol>
     <div class="actions">
-      <esp-web-install-button manifest="manifest-bt.json?v=00a758b">
+      <esp-web-install-button manifest="manifest-bt.json?v=76bde7f">
         <button slot="activate" class="btn">Zainstaluj firmware BT</button>
         <span slot="unsupported" class="status">Ta przeglądarka nie obsługuje instalacji. Użyj Chrome lub Edge.</span>
         <span slot="not-allowed" class="status">Strona musi być otwarta przez https.</span>
@@ -828,6 +830,7 @@
       <li>W programie licznika wybierz <strong>pierwszy port pary</strong> (w przykładzie <strong>COM40</strong>). Drugi (COM41) zajmuje mostek. Który port wybrać, jest też napisane w oknie „Mostek Opto BT” na pasku zadań.</li>
       <li>Prędkość i parzystość mostek przekazuje z programu licznika do głowicy; liczby bitów stopu zwykle nie trzeba poprawiać.</li>
     </ol>
+    <p><strong>Ustawienia głowicy w oknie mostka:</strong> wpisz <code>pomoc</code> i naciśnij Enter (<code>stan</code>, <code>antena wew</code> / <code>zew</code>, <code>moc</code>, <code>czuwanie</code>). Masz starszy mostek? Pobierz paczkę ponownie, zamknij jego okno i uruchom <code>Zainstaluj.cmd</code>.</p>
     <p><strong>Gdy nie działa</strong> — otwórz okno „Mostek Opto BT” i przeczytaj ostatni komunikat:</p>
     <div class="table-wrap"><table>
       <thead><tr><th>Komunikat</th><th>Co zrobić</th></tr></thead>
@@ -874,6 +877,74 @@
 </section>
 
 <section class="info">
+  <h2>Ustawienia głowicy przez Bluetooth (z tej strony)</h2>
+  <div class="panel">
+    <p>Antenę, moc i czas czuwania ustawisz tutaj, bez kabla USB. Wymaga Chrome lub Edge.</p>
+    <ol class="steps">
+      <li>Głowica musi być już <strong>sparowana z tym komputerem</strong> (Krok 4).</li>
+      <li><strong>Zamknij okno „Mostek Opto BT”</strong> — głowica obsługuje tylko jedno połączenie naraz.</li>
+      <li>Obudź głowicę przyciskiem (ok. 1 s), kliknij <strong>Połącz z głowicą</strong> i wybierz z listy <code>OptoBT-…</code>.</li>
+      <li>Wybierz ustawienie i kliknij <strong>Zapisz</strong> obok niego. Głowica pamięta je po wyłączeniu.</li>
+      <li>Kliknij <strong>Rozłącz</strong> i uruchom z powrotem mostek (<code>Zainstaluj.cmd</code> z rozpakowanej paczki), żeby czytać licznik.</li>
+    </ol>
+    <div class="conn">
+      <button class="btn" id="bs-connect">Połącz z głowicą</button>
+      <button class="btn secondary" id="bs-refresh" hidden>Odśwież</button>
+      <button class="btn secondary" id="bs-disconnect" hidden>Rozłącz</button>
+      <span class="pill" id="bs-pill" role="status">rozłączona</span>
+    </div>
+    <div class="msg" id="bs-msg" role="status" aria-live="polite"></div>
+    <div class="msg mid" id="bs-warn" role="status"><strong>Powrót na antenę wewnętrzną z braku połączenia.</strong> Ustawiona jest zewnętrzna, ale przez nią nie udało się połączyć. Sprawdź antenę i złącze albo zapisz antenę wewnętrzną.</div>
+
+    <p class="small" style="margin:14px 0 6px">Wartości odświeżają się same co 10 s.</p>
+    <div class="tiles">
+      <div class="tile" id="bs-t-ant"><div class="k">Antena teraz</div><div class="v">—</div><div class="s"></div></div>
+      <div class="tile" id="bs-t-rssi"><div class="k">Sygnał</div><div class="v">—</div><div class="s"></div></div>
+      <div class="tile" id="bs-t-bat"><div class="k">Bateria</div><div class="v">—</div><div class="s"></div></div>
+      <div class="tile" id="bs-t-temp"><div class="k">Temperatura</div><div class="v">—</div><div class="s"></div></div>
+      <div class="tile" id="bs-t-pwr"><div class="k">Moc nadawania</div><div class="v">—</div><div class="s"></div></div>
+      <div class="tile" id="bs-t-idle"><div class="k">Czas czuwania</div><div class="v">—</div><div class="s"></div></div>
+    </div>
+
+    <div class="row">
+      <label for="bs-ant">Antena</label>
+      <select id="bs-ant">
+        <option value="wew">wewnętrzna (domyślnie)</option>
+        <option value="zew">zewnętrzna (złącze U.FL)</option>
+      </select>
+      <button class="btn inline" id="bs-ant-save" disabled aria-label="Zapisz wybór anteny">Zapisz</button>
+    </div>
+    <p class="small" style="margin:6px 0 0">Zewnętrznej używaj tylko z podłączoną anteną 2,4 GHz. Gdy nie ma przez nią połączenia, głowica co 20 s próbuje na zmianę zewnętrznej i wewnętrznej, więc się nie odetnie. Blisko komputera połączenie może działać nawet bez anteny — patrz na siłę sygnału.</p>
+    <div class="row">
+      <label for="bs-pwr">Moc</label>
+      <select id="bs-pwr">
+        <option value="20">maksymalna — 20 dBm</option>
+        <option value="15">średnia — 15 dBm</option>
+        <option value="9">niska — 9 dBm (domyślnie)</option>
+        <option value="3">minimalna — 3 dBm</option>
+      </select>
+      <button class="btn inline" id="bs-pwr-save" disabled aria-label="Zapisz moc nadawania">Zapisz</button>
+    </div>
+    <p class="small" style="margin:6px 0 0">Zwykle zostaw domyślną. Wyższą ustaw przy słabym zasięgu. Przy słabej baterii głowica sama nadaje najwyżej z 9 dBm.</p>
+    <div class="row">
+      <label for="bs-idle">Czas czuwania</label>
+      <select id="bs-idle">
+        <option value="0">domyślnie (1 min bez połączenia, 5 min z połączeniem)</option>
+        <option value="1">1 min</option>
+        <option value="2">2 min</option>
+        <option value="5">5 min</option>
+        <option value="10">10 min</option>
+        <option value="15">15 min</option>
+        <option value="20">20 min</option>
+        <option value="30">30 min</option>
+      </select>
+      <button class="btn inline" id="bs-idle-save" disabled aria-label="Zapisz czas czuwania">Zapisz</button>
+    </div>
+    <p class="small" style="margin:6px 0 0">Po tym czasie bez odczytu głowica zasypia. Dłuższy czas szybciej zużywa akumulator. Ustawienie 1 min wymaga mostka z 11.12.2026 lub nowszego.</p>
+  </div>
+</section>
+
+<section class="info">
   <h2>Przycisk i diody głowicy BT</h2>
   <div class="panel">
     <div class="table-wrap"><table>
@@ -911,8 +982,8 @@
   <div class="panel">
     <ul style="margin:0 0 10px;padding-left:20px">
       <li><strong>Format portu (prędkość, bity, parzystość, stop):</strong> ustawiany z komputera komendą <code>!FMT</code>. Program-mostek przekazuje ustawienia z programu licznika, a skrypt Pythona ustawia je sam dla wybranego trybu. Głowica zawsze odbiera z 1 bitem stopu; drugi bit dodaje tylko przy nadawaniu.</li>
-      <li><strong>Czas czuwania:</strong> stały, <strong>nie do ustawienia</strong> w tej wersji. Bez połączenia z komputerem głowica zasypia po 60 s, a gdy komputer jest połączony, ale nic nie zapisuje (sam nasłuch), po 5 min. Podłączona do USB komputera nie zasypia. Obudzenie: przycisk ok. 1 s.</li>
-      <li><strong>Moc nadawania, kanał, wybór anteny:</strong> w tym wariancie ich nie ma (to ustawienia wersji z donglem).</li>
+      <li><strong>Czas czuwania:</strong> domyślnie bez połączenia z komputerem głowica zasypia po 60 s, a gdy komputer jest połączony, ale nic nie zapisuje (sam nasłuch), po 5 min. Można ustawić od 1 do 30 min. Podłączona do USB komputera nie zasypia. Obudzenie: przycisk ok. 1 s.</li>
+      <li><strong>Antena, moc nadawania, czas czuwania:</strong> ustawiane z tej strony (wyżej) albo komendami w oknie mostka — wpisz <code>pomoc</code> i naciśnij Enter.</li>
       <li><strong>Dostęp do danych:</strong> wymaga szyfrowanego, sparowanego łącza. Niesparowany klient zostaje rozłączony po 15 s od połączenia, jeśli nie ma otwartego okna parowania.</li>
     </ul>
     <details>
@@ -920,6 +991,10 @@
       <p>Usługa BLE <code>6e400001-b5a3-f393-e0a9-e50e24dcca9e</code> (jak Nordic UART): zapis <code>…0002…</code> = dane do licznika, powiadomienia <code>…0003…</code> = dane z licznika, zapis <code>…0004…</code> = komendy tekstowe, powiadomienia <code>…0005…</code> = odpowiedzi. Komendy (zakończone znakiem nowej linii, wymagają sparowania):</p>
       <div class="table-wrap"><table>
         <tr><td><code>!INFO</code></td><td>informacje o głowicy</td></tr>
+        <tr><td><code>!STAN</code></td><td>antena, moc, czuwanie, sygnał, bateria, temperatura</td></tr>
+        <tr><td><code>!SET ant 0</code> / <code>1</code></td><td>antena wewnętrzna / zewnętrzna</td></tr>
+        <tr><td><code>!SET moc 9</code></td><td>moc nadawania: 3, 9, 15 albo 20 dBm</td></tr>
+        <tr><td><code>!SET czuwanie 5</code></td><td>czas czuwania 1–30 min, 0 = domyślny</td></tr>
         <tr><td><code>!COUNT</code> / <code>!RESET</code></td><td>liczniki bajtów, ich wyzerowanie</td></tr>
         <tr><td><code>!FMT 9600 8 N 1</code></td><td>format UART: prędkość 300–1000000, bity 5–8, parzystość N / E / O, stop 1 lub 2</td></tr>
         <tr><td><code>!ECHO 1</code> / <code>!ECHO 0</code></td><td>tryb echa (test łącza)</td></tr>
@@ -2080,6 +2155,256 @@
   window.addEventListener("beforeunload", () => { if (T.port) T.port.close().catch(() => {}); });
   resetTiles();
   setEnabled(false);
+</script>
+<script>
+  // Ustawienia głowicy Opto BT przez Web Bluetooth (komendy !STAN i !SET, firmware bt/firmware).
+  (() => {
+    const uuid = (n) => `6e40000${n}-b5a3-f393-e0a9-e50e24dcca9e`;
+    const $ = (id) => document.getElementById(id);
+    const IDLE_OFF_MS = 5 * 60 * 1000;   // otwarta karta nie może trzymać głowicy bez snu
+    const REFRESH_MS = 10000;
+    const saveButtons = ["bs-ant-save", "bs-pwr-save", "bs-idle-save"].map($);
+
+    let session = 0;        // numer połączenia; po rozłączeniu stare operacje nic już nie robią
+    let device = null;
+    let ctl = null;
+    let waiting = null;     // funkcja czekająca na odpowiedź głowicy
+    let chain = Promise.resolve();
+    let timer = null;
+    let lastUser = 0;
+    let refreshing = false;
+    let saving = false;
+
+    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+    function withTimeout(promise, ms) {
+      let t;
+      const limit = new Promise((_, reject) => { t = setTimeout(() => reject(new Error("przekroczony czas")), ms); });
+      return Promise.race([promise, limit]).finally(() => clearTimeout(t));
+    }
+
+    function msg(text, kind) {
+      const m = $("bs-msg");
+      m.textContent = text;
+      m.className = "msg" + (text ? " show " + kind : "");
+    }
+    function setState(state) {          // "off", "busy", "on"
+      $("bs-connect").hidden = state !== "off";
+      $("bs-disconnect").hidden = state === "off";
+      $("bs-refresh").hidden = state !== "on";
+      const pill = $("bs-pill");
+      pill.textContent = state === "on" ? "połączona z " + (device && device.name || "głowicą")
+        : state === "busy" ? "łączenie…" : "rozłączona";
+      pill.className = "pill" + (state === "on" ? " ok" : state === "busy" ? " mid" : "");
+      saveButtons.forEach((b) => { b.disabled = state !== "on"; });
+      if (state !== "on") {
+        $("bs-warn").classList.remove("show");
+        for (const id of ["ant", "rssi", "bat", "temp", "pwr", "idle"]) tile(id, "—");
+      }
+    }
+    function tile(id, value, sub, kind) {
+      const t = $("bs-t-" + id);
+      t.querySelector(".v").textContent = value;
+      t.querySelector(".s").textContent = sub || "";
+      t.className = "tile" + (kind ? " " + kind : "");
+    }
+
+    function disconnect(text, kind) {
+      session++;
+      ctl = null;
+      clearInterval(timer);
+      if (waiting) waiting(null);
+      const d = device;
+      if (d && d.gatt.connected) d.gatt.disconnect();
+      saving = refreshing = false;
+      setState("off");
+      msg(text || "", kind || "mid");
+    }
+    function onLost(e) {
+      if (e.target !== device || $("bs-connect").hidden === false) return;
+      disconnect("Połączenie zerwane (głowica zasnęła albo jest za daleko). Obudź ją i kliknij Połącz. " +
+        "Po zmianie anteny na zewnętrzną odczekaj ok. 30 s.", "mid");
+    }
+    function onReply(e) {
+      for (const line of new TextDecoder().decode(e.target.value).split("\n")) {
+        if (line && line !== "ERR overflow" && waiting) waiting(line);
+      }
+    }
+
+    // Komendy po kolei, jedna naraz; odpowiedź przychodzi powiadomieniem. null = brak odpowiedzi.
+    function send(command) {
+      const my = session;
+      const run = async () => {
+        if (my !== session || !ctl) throw new Error("rozłączono");
+        let t;
+        const reply = new Promise((resolve) => {
+          waiting = (line) => { waiting = null; resolve(line); };
+          t = setTimeout(() => { waiting = null; resolve(null); }, 6000);
+        });
+        try {
+          await withTimeout(ctl.writeValueWithResponse(new TextEncoder().encode(command + "\n")), 5000);
+          return await reply;
+        } finally {
+          clearTimeout(t);
+          waiting = null;
+        }
+      };
+      const result = chain.then(run);
+      chain = result.catch(() => {});
+      return result;
+    }
+
+    function show(line, syncSelects) {
+      const f = Object.fromEntries(line.slice(5).trim().split(" ").map((p) => p.split("=")));
+      const name = (a) => (a === "zew" ? "zewnętrzna" : "wewnętrzna");
+      const fallback = f.ant === "zew" && f.teraz === "wew";
+      tile("ant", name(f.teraz), fallback ? "ustawiona zewnętrzna" : "", fallback ? "mid" : "");
+      $("bs-warn").classList.toggle("show", fallback);
+      const rssi = Number(f.rssi);
+      if (rssi) tile("rssi", rssi + " dBm", rssi >= -70 ? "dobry" : rssi >= -85 ? "słaby" : "bardzo słaby",
+        rssi >= -70 ? "ok" : rssi >= -85 ? "mid" : "bad");
+      else tile("rssi", "—", "brak pomiaru");
+      const mv = Number(f.vbat);
+      if (mv) tile("bat", (mv / 1000).toFixed(2).replace(".", ",") + " V", mv < 3450 ? "naładuj" : "",
+        mv >= 3700 ? "ok" : mv >= 3450 ? "mid" : "bad");
+      else tile("bat", "—", "brak pomiaru");
+      const temp = Number(f.temp);
+      tile("temp", temp > -100 ? temp + " °C" : "—");
+      tile("pwr", f.moc + " dBm", f.mocteraz !== f.moc ? "teraz " + f.mocteraz + " dBm" : "");
+      tile("idle", f.czuwanie === "0" ? "domyślny" : f.czuwanie + " min");
+      if (syncSelects) {
+        $("bs-ant").value = f.ant;
+        $("bs-pwr").value = f.moc;
+        const idle = $("bs-idle");
+        if (![...idle.options].some((o) => o.value === f.czuwanie)) {   // np. 7 min ustawione w mostku
+          idle.add(new Option(f.czuwanie + " min", f.czuwanie));
+        }
+        idle.value = f.czuwanie;
+      }
+    }
+    const isStatus = (line) => typeof line === "string" && line.startsWith("STAN ");
+
+    async function connect() {
+      if (!navigator.bluetooth) {
+        msg("Ta przeglądarka nie obsługuje Bluetooth. Użyj Chrome lub Edge na komputerze.", "bad");
+        return;
+      }
+      msg("");
+      let chosen;
+      try {
+        chosen = await navigator.bluetooth.requestDevice({ filters: [{ namePrefix: "OptoBT-" }], optionalServices: [uuid(1)] });
+      } catch (e) {
+        if (e.name !== "NotFoundError") msg("Nie udało się otworzyć listy urządzeń: " + e.message, "bad");
+        return;   // NotFoundError = zamknięta lista bez wyboru
+      }
+      const my = ++session;
+      device = chosen;
+      device.addEventListener("gattserverdisconnected", onLost);
+      setState("busy");
+      const alive = () => { if (my !== session) throw new Error("rozłączono"); };
+      try {
+        const pending = chosen.gatt.connect();
+        // Połączenie, które dochodzi po rezygnacji (Rozłącz albo limit czasu), trzeba zamknąć - inaczej karta
+        // trzymałaby głowicę, choć strona pokazuje "rozłączona".
+        pending.then(() => { if (my !== session && !$("bs-connect").hidden) chosen.gatt.disconnect(); }, () => {});
+        const server = await withTimeout(pending, 20000);
+        alive();
+        const service = await withTimeout(server.getPrimaryService(uuid(1)), 15000);
+        const data = await withTimeout(service.getCharacteristic(uuid(3)), 10000);
+        const control = await withTimeout(service.getCharacteristic(uuid(4)), 10000);
+        const events = await withTimeout(service.getCharacteristic(uuid(5)), 10000);
+        alive();
+        events.addEventListener("characteristicvaluechanged", onReply);
+        await withTimeout(events.startNotifications(), 20000);
+        await withTimeout(data.startNotifications(), 20000);   // bez tego głowica nie uznaje łącza za działające
+        alive();
+        ctl = control;
+        let status = null;
+        for (let i = 0; i < 4 && !status; i++) {
+          await sleep(1500);   // szyfrowanie po stronie głowicy
+          alive();
+          try { status = await send("!STAN"); } catch (e) { if (i === 3) throw e; }
+        }
+        alive();
+        if (status === "ERR") {
+          disconnect("Ta głowica ma starsze oprogramowanie bez ustawień. Zainstaluj firmware BT ponownie (Krok 1).", "bad");
+          return;
+        }
+        if (!isStatus(status)) throw new Error("głowica nie odpowiada");
+        setState("on");
+        show(status, true);
+        lastUser = Date.now();
+        timer = setInterval(refresh, REFRESH_MS);
+      } catch (e) {
+        if (my !== session) return;
+        disconnect("Nie udało się połączyć (" + e.message + "). Sprawdź, czy mostek jest zamknięty, głowica obudzona " +
+          "i sparowana z tym komputerem (Krok 4).", "bad");
+      }
+    }
+
+    let silent = 0;
+    async function refresh() {
+      if (Date.now() - lastUser > IDLE_OFF_MS) {
+        disconnect("Rozłączono po 5 minutach bez zmian, żeby nie rozładować głowicy.", "mid");
+        return;
+      }
+      if (refreshing || saving) return;
+      refreshing = true;
+      const my = session;
+      try {
+        const status = await send("!STAN");
+        if (my !== session) return;
+        if (isStatus(status)) { silent = 0; show(status, false); }
+        else if (++silent >= 2) disconnect("Głowica nie odpowiada. Obudź ją i połącz ponownie.", "bad");
+      } catch (e) {
+        if (my === session && ++silent >= 2) disconnect("Błąd połączenia: " + e.message, "bad");
+      } finally {
+        if (my === session) refreshing = false;
+      }
+    }
+
+    async function save(command, note) {
+      if (saving) return;
+      saving = true;
+      lastUser = Date.now();
+      const my = session;
+      saveButtons.forEach((b) => { b.disabled = true; });
+      msg("Zapisuję…", "mid");
+      try {
+        const reply = await send(command);
+        if (my !== session) return;
+        if (reply !== "OK SET") {
+          msg("Nie zapisano (" + (reply || "brak odpowiedzi") + "). Spróbuj ponownie.", "bad");
+          return;
+        }
+        msg("Zapisane w głowicy. " + (note || ""), "ok");
+        await sleep(700);   // głowica przełącza antenę / moc chwilę po odpowiedzi
+        if (my !== session) return;
+        const status = await send("!STAN");
+        if (my === session && isStatus(status)) show(status, true);
+      } catch (e) {
+        if (my === session) msg("Błąd zapisu: " + e.message, "bad");
+      } finally {
+        if (my === session) {
+          saving = false;
+          saveButtons.forEach((b) => { b.disabled = false; });
+        }
+      }
+    }
+
+    $("bs-connect").addEventListener("click", connect);
+    $("bs-refresh").addEventListener("click", () => {
+      lastUser = Date.now();   // użytkownik jest przy stronie: 5 minut liczone od nowa
+      refresh();
+    });
+    $("bs-disconnect").addEventListener("click", () => disconnect("Rozłączono. Możesz uruchomić mostek.", "ok"));
+    $("bs-ant-save").addEventListener("click", () => {
+      const ext = $("bs-ant").value === "zew";
+      save("!SET ant " + (ext ? 1 : 0), ext ? "Jeśli połączenie się zerwie, odczekaj ok. 30 s i połącz ponownie." : "");
+    });
+    $("bs-pwr-save").addEventListener("click", () => save("!SET moc " + $("bs-pwr").value));
+    $("bs-idle-save").addEventListener("click", () => save("!SET czuwanie " + $("bs-idle").value));
+    window.addEventListener("pagehide", () => { if (device && device.gatt.connected) device.gatt.disconnect(); });
+  })();
 </script>
 </body>
 </html>
