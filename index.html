@@ -309,6 +309,10 @@
   </ul>
 </div>
 
+<div class="note">
+  <strong>Nowe w wydaniu z 13.12.2026 (wersje nowsze niż 271e665) — zalecamy aktualizację:</strong> poprawki stabilności związane z samoczynnym cofaniem liczników czasu w układzie ESP32-C6 głowicy, które mogło ją restartować albo na chwilę zrywać łącze z donglem.
+</div>
+
 <div class="grid">
 
   <div class="card">
@@ -321,7 +325,7 @@
       <li>Odłącz i podłącz USB. Dioda głowicy co 2 s krótko błyska — głowica działa (sam czerwony błysk = jeszcze bez pary; zielony i zaraz po nim czerwony = para jest, ale brak łącza). Na akumulatorze, bez kabla do komputera i bez odczytu, głowica zasypia po 1 min (dioda gaśnie) — obudzisz ją, przytrzymując przycisk ok. 1 s.</li>
     </ol>
     <div class="actions">
-      <esp-web-install-button manifest="manifest-opto.json?v=271e665">
+      <esp-web-install-button manifest="manifest-opto.json?v=8888a1a">
         <button slot="activate" class="btn">Zainstaluj optogłowicę</button>
         <span slot="unsupported" class="status">Ta przeglądarka nie obsługuje instalacji. Użyj Chrome lub Edge.</span>
         <span slot="not-allowed" class="status">Strona musi być otwarta przez https.</span>
@@ -343,7 +347,7 @@
     <div class="actions">
       <button class="btn secondary" id="dongle-prep">Krok 1: przełącz dongle w tryb wgrywania</button>
       <div class="status" id="dongle-prep-status" aria-live="polite"></div>
-      <esp-web-install-button manifest="manifest-dongle.json?v=271e665">
+      <esp-web-install-button manifest="manifest-dongle.json?v=8888a1a">
         <button slot="activate" class="btn">Krok 2: zainstaluj dongle</button>
         <span slot="unsupported" class="status">Ta przeglądarka nie obsługuje instalacji. Użyj Chrome lub Edge.</span>
         <span slot="not-allowed" class="status">Strona musi być otwarta przez https.</span>
@@ -771,8 +775,8 @@
 <div class="req">
   <strong>Stan wariantu (sprawdzone / niesprawdzone):</strong>
   <ul>
-    <li><strong>Nowe w tym wydaniu:</strong> ochrona przed samoczynnym cofnięciem liczników czasu w układzie ESP32-C6 (mogło restartować głowicę), ustawiona antena wraca po parowaniu, usypianie dopiero po potwierdzeniu, a w nowej paczce mostka odrzucanie spóźnionych odpowiedzi licznika. Zainstaluj i firmware (Krok 1), i nową paczkę mostka (Krok 3), potem sparuj od nowa (Krok 4). Gdy program licznika ponowi zapytanie, zanim licznik zaczął odpowiadać na poprzednie, spóźniona odpowiedź nadal może trafić do nowego zapytania — ustaw w programie czas oczekiwania co najmniej 1 s.</li>
-    <li><strong>Sprawdzone 13.12.2026</strong> (ten sam kod firmware i mostka co w wydaniu, ale mostek zbudowany ze źródeł, nie z paczki; jedna głowica, jeden komputer): odczyt w trybach Modbus, DLMS i SML; godzina Modbus bez błędów (przed ostatnią poprawką mostka, po niej krótkie próby); odrzucanie spóźnionej odpowiedzi przy DLMS; ochrona liczników czasu (sztuczne przesunięcia w wersji testowej, bez restartu); usypianie po zamknięciu mostka, po 5 minutach bez programu i przyciskiem oraz obudzenie przyciskiem z samoczynnym ponownym połączeniem.</li>
+    <li><strong>Nowe w tym wydaniu:</strong> ochrona przed samoczynnym cofnięciem liczników czasu w układzie ESP32-C6 (mogło restartować głowicę), ustawiona antena wraca po parowaniu, zabezpieczenie przed przypadkowym uśpieniem po błędzie zegara, usunięte komendy testowe <code>!ECHO</code> i <code>!STREAM</code>, a w nowej paczce mostka odrzucanie spóźnionych odpowiedzi licznika. Zainstaluj i firmware (Krok 1), i nową paczkę mostka (Krok 3), potem sparuj od nowa (Krok 4). Gdy program licznika ponowi zapytanie, zanim licznik zaczął odpowiadać na poprzednie, spóźniona odpowiedź nadal może trafić do nowego zapytania — ustaw w programie czas oczekiwania co najmniej 1 s.</li>
+    <li><strong>Sprawdzone 13.12.2026</strong> (jedna głowica, jeden komputer; mostek zbudowany ze źródeł, nie z paczki). Na firmware z tego wydania: odczyt Modbus przez mostek (5 minut bez błędów). Na wersjach z tego samego dnia poprzedzających usunięcie komend testowych: odczyt DLMS i SML; godzina Modbus bez błędów (przed ostatnią poprawką mostka, po niej krótkie próby); odrzucanie spóźnionej odpowiedzi przy DLMS; ochrona liczników czasu (sztuczne przesunięcia w wersji testowej, bez restartu); usypianie po zamknięciu mostka, po 5 minutach bez programu i przyciskiem oraz obudzenie przyciskiem z samoczynnym ponownym połączeniem.</li>
     <li><strong>Sprawdzone na wcześniejszych wersjach roboczych z 12.12.2026</strong>, później nie powtórzone: 30 minut Modbus na akumulatorze bez błędów, parowanie skryptem <code>Sparuj.cmd</code>, powrót ustawionej anteny po parowaniu.</li>
     <li><strong>Sprawdzone na wersjach z 10 i 11.12.2026</strong>, później nie powtórzone: komendy <code>stan</code>, <code>log</code>, <code>antena</code>, <code>moc</code> i <code>czuwanie</code> w oknie mostka, panel ustawień na tej stronie, odrzucenie parowania bez przycisku. Antenę zewnętrzną sprawdziliśmy <strong>tylko bez podłączonej anteny</strong>.</li>
     <li><strong>Niesprawdzone:</strong> praca ciągła dłuższa niż godzina, licznik IEC 62056-21, instalacja na innym komputerze, start mostka po restarcie Windows, parowanie kreatorem Ustawień Windows, prąd w uśpieniu, większość sygnałów diod i alarmów (patrz niżej).</li>
@@ -795,7 +799,7 @@
       <li>Nazwa głowicy w Bluetooth to <code>OptoBT-</code> i cztery znaki z jej adresu (np. OptoBT-1A2B).</li>
     </ol>
     <div class="actions">
-      <esp-web-install-button manifest="manifest-bt.json?v=271e665">
+      <esp-web-install-button manifest="manifest-bt.json?v=8888a1a">
         <button slot="activate" class="btn">Zainstaluj firmware BT</button>
         <span slot="unsupported" class="status">Ta przeglądarka nie obsługuje instalacji. Użyj Chrome lub Edge.</span>
         <span slot="not-allowed" class="status">Strona musi być otwarta przez https.</span>
@@ -857,6 +861,8 @@
         <tr><td>Nie znaleziono pary portow com0com</td><td>wykonaj Krok 2</td></tr>
         <tr><td>Blad portu mostka</td><td>inny program zajął drugi port pary — zamknij go; mostek spróbuje ponownie sam</td></tr>
         <tr><td>Glowica nie odpowiada / Brak serwisu NUS / Kilka nieudanych polaczen</td><td>poczekaj chwilę; jeśli komunikat wraca, sprawdź, czy głowica ma firmware BT (Krok 1), i uruchom <code>Sparuj.cmd</code> jeszcze raz</td></tr>
+        <tr><td>Odrzucono spozniona odpowiedz…</td><td>normalne: odpowiedź licznika przyszła po czasie i mostek nie przepuścił jej do programu; jeśli zdarza się często, zwiększ w programie czas oczekiwania na odpowiedź</td></tr>
+        <tr><td>Znacznik zapytania nie wraca…</td><td>mostek działa dalej, tylko bez odrzucania spóźnionych odpowiedzi; uruchom ponownie głowicę (uśpij i obudź przyciskiem)</td></tr>
         <tr><td>Program licznika nie odbiera danych</td><td>normalne, gdy program ma zamknięty port, a licznik sam nadaje</td></tr>
       </tbody>
     </table></div>
@@ -1014,7 +1020,7 @@
       <summary>Komendy diagnostyczne (dla programujących)</summary>
       <p>Usługa BLE <code>6e400001-b5a3-f393-e0a9-e50e24dcca9e</code> (jak Nordic UART): zapis <code>…0002…</code> = dane do licznika, powiadomienia <code>…0003…</code> = dane z licznika, zapis <code>…0004…</code> = komendy tekstowe, powiadomienia <code>…0005…</code> = odpowiedzi. Komendy (zakończone znakiem nowej linii, wymagają sparowania):</p>
       <div class="table-wrap"><table>
-        <tr><td><code>!INFO</code></td><td>informacje o głowicy</td></tr>
+        <tr><td><code>!INFO</code></td><td>informacje o głowicy (m.in. liczba nieplanowanych restartów i naprawionych cofnięć zegara)</td></tr>
         <tr><td><code>!STAN</code></td><td>antena, moc, czuwanie, sygnał, bateria, temperatura</td></tr>
         <tr><td><code>!SET ant 0</code> / <code>1</code></td><td>antena wewnętrzna / zewnętrzna</td></tr>
         <tr><td><code>!SET moc 9</code></td><td>moc nadawania: 3, 9, 15 albo 20 dBm</td></tr>
@@ -1023,8 +1029,7 @@
         <tr><td><code>!LOG czysc</code></td><td>wyczyszczenie historii</td></tr>
         <tr><td><code>!COUNT</code> / <code>!RESET</code></td><td>liczniki bajtów, ich wyzerowanie</td></tr>
         <tr><td><code>!FMT 9600 8 N 1</code></td><td>format UART: prędkość 300–1000000, bity 5–8, parzystość N / E / O, stop 1 lub 2</td></tr>
-        <tr><td><code>!ECHO 1</code> / <code>!ECHO 0</code></td><td>tryb echa (test łącza)</td></tr>
-        <tr><td><code>!STREAM n</code></td><td>test przepustowości (n bajtów)</td></tr>
+        <tr><td><code>!Q</code></td><td>początek nowego zapytania (wysyła mostek); głowica odpowiada pustym pakietem na <code>…0003…</code></td></tr>
       </table></div>
     </details>
   </div>
