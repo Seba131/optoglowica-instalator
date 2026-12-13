@@ -310,7 +310,7 @@
 </div>
 
 <div class="note">
-  <strong>Nowe w wydaniu z 13.12.2026 (wersje nowsze niż 271e665) — zalecamy aktualizację:</strong> poprawki stabilności związane z samoczynnym cofaniem liczników czasu w układzie ESP32-C6 głowicy, które mogło ją restartować albo na chwilę zrywać łącze z donglem.
+  <strong>Zalecamy aktualizację (13.12.2026):</strong> kolejne wydania z tego dnia poprawiają stabilność w związku z samoczynnym cofaniem liczników czasu w układzie ESP32-C6 głowicy, które mogło ją restartować, na chwilę zrywać łącze z donglem albo zakłócać odmierzanie czasu do uśpienia.
 </div>
 
 <div class="grid">
@@ -325,7 +325,7 @@
       <li>Odłącz i podłącz USB. Dioda głowicy co 2 s krótko błyska — głowica działa (sam czerwony błysk = jeszcze bez pary; zielony i zaraz po nim czerwony = para jest, ale brak łącza). Na akumulatorze, bez kabla do komputera i bez odczytu, głowica zasypia po 1 min (dioda gaśnie) — obudzisz ją, przytrzymując przycisk ok. 1 s.</li>
     </ol>
     <div class="actions">
-      <esp-web-install-button manifest="manifest-opto.json?v=8888a1a">
+      <esp-web-install-button manifest="manifest-opto.json?v=cc26547">
         <button slot="activate" class="btn">Zainstaluj optogłowicę</button>
         <span slot="unsupported" class="status">Ta przeglądarka nie obsługuje instalacji. Użyj Chrome lub Edge.</span>
         <span slot="not-allowed" class="status">Strona musi być otwarta przez https.</span>
@@ -347,7 +347,7 @@
     <div class="actions">
       <button class="btn secondary" id="dongle-prep">Krok 1: przełącz dongle w tryb wgrywania</button>
       <div class="status" id="dongle-prep-status" aria-live="polite"></div>
-      <esp-web-install-button manifest="manifest-dongle.json?v=8888a1a">
+      <esp-web-install-button manifest="manifest-dongle.json?v=cc26547">
         <button slot="activate" class="btn">Krok 2: zainstaluj dongle</button>
         <span slot="unsupported" class="status">Ta przeglądarka nie obsługuje instalacji. Użyj Chrome lub Edge.</span>
         <span slot="not-allowed" class="status">Strona musi być otwarta przez https.</span>
@@ -775,7 +775,7 @@
 <div class="req">
   <strong>Stan wariantu (sprawdzone / niesprawdzone):</strong>
   <ul>
-    <li><strong>Nowe w tym wydaniu:</strong> ochrona przed samoczynnym cofnięciem liczników czasu w układzie ESP32-C6 (mogło restartować głowicę), ustawiona antena wraca po parowaniu, zabezpieczenie przed przypadkowym uśpieniem po błędzie zegara, usunięte komendy testowe <code>!ECHO</code> i <code>!STREAM</code>, a w nowej paczce mostka odrzucanie spóźnionych odpowiedzi licznika. Zainstaluj i firmware (Krok 1), i nową paczkę mostka (Krok 3), potem sparuj od nowa (Krok 4). Gdy program licznika ponowi zapytanie, zanim licznik zaczął odpowiadać na poprzednie, spóźniona odpowiedź nadal może trafić do nowego zapytania — ustaw w programie czas oczekiwania co najmniej 1 s.</li>
+    <li><strong>Nowe w wydaniach z 13.12.2026:</strong> czas do uśpienia i czas trzymania przycisku liczone zegarem, który się nie cofa, ochrona przed samoczynnym cofnięciem liczników czasu w układzie ESP32-C6 (mogło restartować głowicę), ustawiona antena wraca po parowaniu, zabezpieczenie przed przypadkowym uśpieniem po błędzie zegara, usunięte komendy testowe <code>!ECHO</code> i <code>!STREAM</code>, a w nowej paczce mostka odrzucanie spóźnionych odpowiedzi licznika. Zainstaluj i firmware (Krok 1), i nową paczkę mostka (Krok 3), potem sparuj od nowa (Krok 4). Gdy program licznika ponowi zapytanie, zanim licznik zaczął odpowiadać na poprzednie, spóźniona odpowiedź nadal może trafić do nowego zapytania — ustaw w programie czas oczekiwania co najmniej 1 s.</li>
     <li><strong>Sprawdzone 13.12.2026</strong> (jedna głowica, jeden komputer; mostek zbudowany ze źródeł, nie z paczki). Na firmware z tego wydania: odczyt Modbus przez mostek (5 minut bez błędów). Na wersjach z tego samego dnia poprzedzających usunięcie komend testowych: odczyt DLMS i SML; godzina Modbus bez błędów (przed ostatnią poprawką mostka, po niej krótkie próby); odrzucanie spóźnionej odpowiedzi przy DLMS; ochrona liczników czasu (sztuczne przesunięcia w wersji testowej, bez restartu); usypianie po zamknięciu mostka, po 5 minutach bez programu i przyciskiem oraz obudzenie przyciskiem z samoczynnym ponownym połączeniem.</li>
     <li><strong>Sprawdzone na wcześniejszych wersjach roboczych z 12.12.2026</strong>, później nie powtórzone: 30 minut Modbus na akumulatorze bez błędów, parowanie skryptem <code>Sparuj.cmd</code>, powrót ustawionej anteny po parowaniu.</li>
     <li><strong>Sprawdzone na wersjach z 10 i 11.12.2026</strong>, później nie powtórzone: komendy <code>stan</code>, <code>log</code>, <code>antena</code>, <code>moc</code> i <code>czuwanie</code> w oknie mostka, panel ustawień na tej stronie, odrzucenie parowania bez przycisku. Antenę zewnętrzną sprawdziliśmy <strong>tylko bez podłączonej anteny</strong>.</li>
@@ -799,7 +799,7 @@
       <li>Nazwa głowicy w Bluetooth to <code>OptoBT-</code> i cztery znaki z jej adresu (np. OptoBT-1A2B).</li>
     </ol>
     <div class="actions">
-      <esp-web-install-button manifest="manifest-bt.json?v=8888a1a">
+      <esp-web-install-button manifest="manifest-bt.json?v=cc26547">
         <button slot="activate" class="btn">Zainstaluj firmware BT</button>
         <span slot="unsupported" class="status">Ta przeglądarka nie obsługuje instalacji. Użyj Chrome lub Edge.</span>
         <span slot="not-allowed" class="status">Strona musi być otwarta przez https.</span>

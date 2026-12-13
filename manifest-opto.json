@@ -1,6 +1,6 @@
 {
   "name": "Optogłowica bezprzewodowa (XIAO ESP32-C6)",
-  "version": "8888a1a (2026-12-13)",
+  "version": "cc26547 (2026-12-13)",
   "new_install_prompt_erase": true,
   "new_install_improv_wait_time": 0,
   "builds": [
@@ -8,7 +8,7 @@
       "chipFamily": "ESP32-C6",
       "parts": [
         {
-          "path": "firmware/opto-c6.bin?v=8888a1a",
+          "path": "firmware/opto-c6.bin?v=cc26547",
           "offset": 0
         }
       ]
