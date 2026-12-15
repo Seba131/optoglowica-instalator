@@ -325,7 +325,7 @@
       <li>Odłącz i podłącz USB. Dioda głowicy co 2 s krótko błyska — głowica działa (sam czerwony błysk = jeszcze bez pary; zielony i zaraz po nim czerwony = para jest, ale brak łącza). Na akumulatorze, bez kabla do komputera i bez odczytu, głowica zasypia po 1 min (dioda gaśnie) — obudzisz ją, przytrzymując przycisk ok. 1 s.</li>
     </ol>
     <div class="actions">
-      <esp-web-install-button manifest="manifest-opto.json?v=cc26547">
+      <esp-web-install-button manifest="manifest-opto.json?v=5b050f8">
         <button slot="activate" class="btn">Zainstaluj optogłowicę</button>
         <span slot="unsupported" class="status">Ta przeglądarka nie obsługuje instalacji. Użyj Chrome lub Edge.</span>
         <span slot="not-allowed" class="status">Strona musi być otwarta przez https.</span>
@@ -347,7 +347,7 @@
     <div class="actions">
       <button class="btn secondary" id="dongle-prep">Krok 1: przełącz dongle w tryb wgrywania</button>
       <div class="status" id="dongle-prep-status" aria-live="polite"></div>
-      <esp-web-install-button manifest="manifest-dongle.json?v=cc26547">
+      <esp-web-install-button manifest="manifest-dongle.json?v=5b050f8">
         <button slot="activate" class="btn">Krok 2: zainstaluj dongle</button>
         <span slot="unsupported" class="status">Ta przeglądarka nie obsługuje instalacji. Użyj Chrome lub Edge.</span>
         <span slot="not-allowed" class="status">Strona musi być otwarta przez https.</span>
@@ -715,6 +715,7 @@
       <tr><td><span class="led r" aria-hidden="true"></span>czerwona ciągle 2 s (po potwierdzeniu)</td><td>para skasowana</td></tr>
       <tr><td><span class="led y" aria-hidden="true"></span>żółta ciągle (przycisk trzymany 1–3 s)</td><td>puść = uśpienie (wyłączenie) głowicy</td></tr>
       <tr><td><span class="led y blink" aria-hidden="true"></span>3 pomarańczowe (żółte) mignięcia, potem nic</td><td>głowica zasypia (brak odczytu przez czas czuwania albo wyłączenie przyciskiem)</td></tr>
+      <tr><td><span class="led r blink" aria-hidden="true"></span>podwójny czerwony błysk co 2 s</td><td>bateria krytyczna (poniżej ok. 3,45 V, alarm gaśnie dopiero powyżej ok. 3,55 V) — naładuj; poniżej 3,3 V głowica sama zaśnie. Ten sam sygnał co w Opto BT; dongle dodatkowo pokazuje to na diodzie LED_1</td></tr>
       <tr><td><span class="led r blink" aria-hidden="true"></span>5 czerwonych mignięć, potem nic</td><td>akumulator poniżej 3,3 V (tylko na samym akumulatorze, bez kabla USB z komputerem) — ochrona ogniwa, głowica zasypia; naładuj</td></tr>
       <tr><td><span class="led m blink" aria-hidden="true"></span>5 magentowych mignięć (czerwony + niebieski), potem nic</td><td>układ ≥ 85 °C — ochrona przed przegrzaniem; poczekaj, aż ostygnie, obudź przyciskiem 1 s</td></tr>
       <tr><td><span class="led g" aria-hidden="true"></span>zielona po przytrzymaniu przycisku 1 s</td><td>głowica obudzona — można puścić</td></tr>
@@ -1003,9 +1004,9 @@
         <tr><td><span class="led r blink" aria-hidden="true"></span>czerwona miga 2 s</td><td>parowanie nieudane</td></tr>
         <tr><td><span class="led r blink" aria-hidden="true"></span>czerwona miga bardzo szybko (5 s)</td><td>prośba o potwierdzenie kasowania pary: krótko naciśnij; bez naciśnięcia para zostaje</td></tr>
         <tr><td><span class="led r" aria-hidden="true"></span>czerwona ciągle 2 s</td><td>para skasowana</td></tr>
-        <tr><td><span class="led r blink" aria-hidden="true"></span>podwójny czerwony błysk co 2 s</td><td>bateria krytyczna (poniżej ok. 3,45 V)</td></tr>
+        <tr><td><span class="led r blink" aria-hidden="true"></span>podwójny czerwony błysk co 2 s</td><td>bateria krytyczna (poniżej ok. 3,45 V, alarm gaśnie dopiero powyżej ok. 3,55 V) — naładuj; poniżej 3,3 V głowica sama zaśnie</td></tr>
         <tr><td><span class="led y blink" aria-hidden="true"></span>3 żółte mignięcia, potem nic</td><td>głowica zasypia (czas czuwania albo przycisk)</td></tr>
-        <tr><td><span class="led r blink" aria-hidden="true"></span>5 czerwonych mignięć, potem nic</td><td>akumulator poniżej 3,3 V — ochrona ogniwa; naładuj</td></tr>
+        <tr><td><span class="led r blink" aria-hidden="true"></span>5 czerwonych mignięć, potem nic</td><td>akumulator poniżej 3,3 V (tylko na samym akumulatorze, bez kabla USB z komputerem) — ochrona ogniwa, głowica zasypia; naładuj</td></tr>
         <tr><td><span class="led m blink" aria-hidden="true"></span>5 magentowych mignięć, potem nic</td><td>układ ≥ 85 °C — ochrona przed przegrzaniem; po ostygnięciu obudź przyciskiem</td></tr>
       </tbody>
     </table></div>
