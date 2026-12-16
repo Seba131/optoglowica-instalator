@@ -325,7 +325,7 @@
       <li>Odłącz i podłącz USB. Dioda głowicy co 2 s krótko błyska — głowica działa (sam czerwony błysk = jeszcze bez pary; zielony i zaraz po nim czerwony = para jest, ale brak łącza). Na akumulatorze, bez kabla do komputera i bez odczytu, głowica zasypia po 1 min (dioda gaśnie) — obudzisz ją, przytrzymując przycisk ok. 1 s.</li>
     </ol>
     <div class="actions">
-      <esp-web-install-button manifest="manifest-opto.json?v=5b050f8">
+      <esp-web-install-button manifest="manifest-opto.json?v=3d2fe6a">
         <button slot="activate" class="btn">Zainstaluj optogłowicę</button>
         <span slot="unsupported" class="status">Ta przeglądarka nie obsługuje instalacji. Użyj Chrome lub Edge.</span>
         <span slot="not-allowed" class="status">Strona musi być otwarta przez https.</span>
@@ -347,7 +347,7 @@
     <div class="actions">
       <button class="btn secondary" id="dongle-prep">Krok 1: przełącz dongle w tryb wgrywania</button>
       <div class="status" id="dongle-prep-status" aria-live="polite"></div>
-      <esp-web-install-button manifest="manifest-dongle.json?v=5b050f8">
+      <esp-web-install-button manifest="manifest-dongle.json?v=3d2fe6a">
         <button slot="activate" class="btn">Krok 2: zainstaluj dongle</button>
         <span slot="unsupported" class="status">Ta przeglądarka nie obsługuje instalacji. Użyj Chrome lub Edge.</span>
         <span slot="not-allowed" class="status">Strona musi być otwarta przez https.</span>
@@ -715,6 +715,8 @@
       <tr><td><span class="led r" aria-hidden="true"></span>czerwona ciągle 2 s (po potwierdzeniu)</td><td>para skasowana</td></tr>
       <tr><td><span class="led y" aria-hidden="true"></span>żółta ciągle (przycisk trzymany 1–3 s)</td><td>puść = uśpienie (wyłączenie) głowicy</td></tr>
       <tr><td><span class="led y blink" aria-hidden="true"></span>3 pomarańczowe (żółte) mignięcia, potem nic</td><td>głowica zasypia (brak odczytu przez czas czuwania albo wyłączenie przyciskiem)</td></tr>
+      <tr><td><span class="led y blink" aria-hidden="true"></span>żółty błysk co 4 s (w połowie okresu)</td><td>bateria niska: 3,6–3,7 V (ok. 20–30%) — zaplanuj ładowanie. Tylko w spoczynku, nie w czasie ruchu danych; ten sam sygnał w Opto BT</td></tr>
+      <tr><td><span class="led y blink" aria-hidden="true"></span>żółty błysk co 2 s (w połowie okresu)</td><td>bateria słaba: poniżej 3,6 V — naładuj</td></tr>
       <tr><td><span class="led r blink" aria-hidden="true"></span>podwójny czerwony błysk co 2 s</td><td>bateria krytyczna (poniżej ok. 3,45 V, alarm gaśnie dopiero powyżej ok. 3,55 V) — naładuj; poniżej 3,3 V głowica sama zaśnie. Ten sam sygnał co w Opto BT; dongle dodatkowo pokazuje to na diodzie LED_1</td></tr>
       <tr><td><span class="led r blink" aria-hidden="true"></span>5 czerwonych mignięć, potem nic</td><td>akumulator poniżej 3,3 V (tylko na samym akumulatorze, bez kabla USB z komputerem) — ochrona ogniwa, głowica zasypia; naładuj</td></tr>
       <tr><td><span class="led m blink" aria-hidden="true"></span>5 magentowych mignięć (czerwony + niebieski), potem nic</td><td>układ ≥ 85 °C — ochrona przed przegrzaniem; poczekaj, aż ostygnie, obudź przyciskiem 1 s</td></tr>
@@ -777,12 +779,14 @@
 <div class="req">
   <strong>Stan wariantu (sprawdzone / niesprawdzone):</strong>
   <ul>
-    <li><strong>Nowe w wydaniach z 13.12.2026:</strong> czas do uśpienia i czas trzymania przycisku liczone zegarem, który się nie cofa, ochrona przed samoczynnym cofnięciem liczników czasu w układzie ESP32-C6 (mogło restartować głowicę), ustawiona antena wraca po parowaniu, zabezpieczenie przed przypadkowym uśpieniem po błędzie zegara, usunięte komendy testowe <code>!ECHO</code> i <code>!STREAM</code>, a w nowej paczce mostka odrzucanie spóźnionych odpowiedzi licznika. Zainstaluj i firmware (Krok 1), i nową paczkę mostka (Krok 3), potem sparuj od nowa (Krok 4). Gdy program licznika ponowi zapytanie, zanim licznik zaczął odpowiadać na poprzednie, spóźniona odpowiedź nadal może trafić do nowego zapytania — ustaw w programie czas oczekiwania co najmniej 1 s.</li>
-    <li><strong>Sprawdzone 14.12.2026</strong> (jedna głowica i komputer, <strong>bez licznika</strong>, mostek 047886a): parowanie, odrzucenie parowania bez przycisku, kasowanie pary, usypianie i budzenie przyciskiem, zasięg ok. 7 m przez dwie ściany i drzwi (moc 9 dBm) z samoczynnym powrotem, wyłączenie i włączenie Bluetooth w komputerze, komendy anteny i mocy w oknie mostka, panel ustawień na tej stronie (odczyt i zapis czasu czuwania). Nowsze paczki mostka mają poprawki; <strong>odczytu licznika paczką z 14.12 lub nowszą jeszcze nie sprawdziliśmy</strong>.</li>
+    <li><strong>Nowe w wydaniu z grudnia 2026 (po 13.12):</strong> poziomy baterii z żółtymi błyskami diody (patrz tabela niżej), znacznik nowego zapytania czeka co najmniej 150 ms od ostatniego zapisu do licznika (mniej przesunięć odpowiedzi), uśpienie z ponawianiem próby zamiast pętli do restartu watchdogiem. Zainstaluj firmware i nową paczkę mostka, potem sparuj od nowa.</li>
+    <li><strong>Nowe w wydaniach z 13.12.2026:</strong> czas do uśpienia i czas trzymania przycisku liczone zegarem, który się nie cofa, ochrona przed samoczynnym cofnięciem liczników czasu w układzie ESP32-C6 (mogło restartować głowicę), ustawiona antena wraca po parowaniu, zabezpieczenie przed przypadkowym uśpieniem po błędzie zegara, usunięte komendy testowe <code>!ECHO</code> i <code>!STREAM</code>, a w nowej paczce mostka odrzucanie spóźnionych odpowiedzi licznika. Zainstaluj i firmware (Krok 1), i nową paczkę mostka (Krok 3), potem sparuj od nowa (Krok 4). Gdy program licznika ponowi zapytanie, zanim licznik zaczął odpowiadać na poprzednie, spóźniona odpowiedź nadal może trafić do nowego zapytania — ustaw w programie czas oczekiwania co najmniej 2 s (zob. niżej o zatorach).</li>
+    <li><strong>Sprawdzone 14.12.2026</strong> (jedna głowica i komputer, <strong>bez licznika</strong>, mostek 047886a): parowanie, odrzucenie parowania bez przycisku, kasowanie pary, usypianie i budzenie przyciskiem, zasięg ok. 7 m przez dwie ściany i drzwi (moc 9 dBm) z samoczynnym powrotem, wyłączenie i włączenie Bluetooth w komputerze, komendy anteny i mocy w oknie mostka, panel ustawień na tej stronie (odczyt i zapis czasu czuwania). Odczyt licznika przez mostek sprawdziliśmy później (zob. niżej), mostkiem zbudowanym ze źródeł, a nie z gotowej paczki.</li>
+    <li><strong>Sprawdzone 15 i 16.12.2026</strong> (jeden komputer, dwie głowice, licznik Modbus 19200 8N2, mostek ze źródeł, logika taka jak w paczce): dwa testy po 3 godziny, łącznie ok. 270 tys. zapytań; 16.12: 92 758 poprawnych odpowiedzi, 7 braków odpowiedzi, 0 złych odpowiedzi; 15.12 (przed poprawką znacznika): 4 przesunięte odpowiedzi w jednym zdarzeniu. Dodatkowo 34 minuty na drugiej głowicy: 2 braki, 0 złych. Każdy z tych braków, dla którego mamy log mostka (test 16.12 i 34 minuty na drugiej głowicy), zbiegał się z <strong>zatorem zapisu przez Bluetooth po stronie komputera, ok. 1-1,5 s, mniej więcej raz na 26 minut</strong> (zapis zawisał, odpowiedź licznika wracała po timeoucie 1 s); w teście z 15.12 nie mieliśmy logu mostka. Przyczyna nieustalona; możliwe współdzielone radio WiFi i Bluetooth komputera albo stos Bluetooth w Windows — nie sprawdzaliśmy innego komputera ani adaptera. W teście na drugiej głowicy jedna spóźniona odpowiedź dotarła do komputera po następnym zapytaniu; test ją rozpoznał i pominął, bez przesunięcia kolejnych odpowiedzi. Sen i budzenie: ok. 20 cykli wersji WiFi i 8 cykli wersji Bluetooth bez restartu głowicy; ścieżki ponawiania po odrzuconym śnie nie widzieliśmy w działaniu.</li>
     <li><strong>Sprawdzone 13.12.2026</strong> (jedna głowica, jeden komputer; mostek zbudowany ze źródeł, nie z paczki). Na firmware z tego wydania: odczyt Modbus przez mostek (5 minut bez błędów). Na wersjach z tego samego dnia poprzedzających usunięcie komend testowych: odczyt DLMS i SML; godzina Modbus bez błędów (przed ostatnią poprawką mostka, po niej krótkie próby); odrzucanie spóźnionej odpowiedzi przy DLMS; ochrona liczników czasu (sztuczne przesunięcia w wersji testowej, bez restartu); usypianie po zamknięciu mostka, po 5 minutach bez programu i przyciskiem oraz obudzenie przyciskiem z samoczynnym ponownym połączeniem.</li>
     <li><strong>Sprawdzone na wcześniejszych wersjach roboczych z 12.12.2026</strong>, później nie powtórzone: 30 minut Modbus na akumulatorze bez błędów, powrót ustawionej anteny po parowaniu.</li>
     <li>Antenę zewnętrzną sprawdziliśmy <strong>tylko bez podłączonej anteny</strong>.</li>
-    <li><strong>Niesprawdzone:</strong> praca ciągła dłuższa niż godzina, licznik IEC 62056-21, instalacja na innym komputerze, start mostka po restarcie Windows, parowanie kreatorem Ustawień Windows, prąd w uśpieniu, większość sygnałów diod i alarmów (patrz niżej).</li>
+    <li><strong>Niesprawdzone:</strong> praca ciągła dłuższa niż 3 godziny (24-72 h nigdy nie sprawdzaliśmy), licznik IEC 62056-21, instalacja na innym komputerze, start mostka po restarcie Windows, parowanie kreatorem Ustawień Windows, prąd w uśpieniu, większość sygnałów diod i alarmów (patrz niżej).</li>
     <li><strong>Wymagania komputera:</strong> Windows 10/11 z Bluetooth 4.2 lub nowszym (starsze adaptery nie sparują się z głowicą) i <strong>sprawnym radiem</strong>. Tani dongle USB na układzie CSR (VID 0A12 PID 0001) odbierał głowicę tuż obok z poziomem ok. −93 dBm i zrywał połączenie, a telefon z tego samego miejsca −46 dBm. Przy kłopotach z łączeniem spróbuj innego radia (laptop, inny dongle BT 5.x, karta z zewnętrznymi antenami); konkretne modele przypuszczalnie lepsze, ale <strong>nie testowaliśmy</strong> żadnego.</li>
   </ul>
 </div>
@@ -802,7 +806,7 @@
       <li>Nazwa głowicy w Bluetooth to <code>OptoBT-</code> i cztery znaki z jej adresu (np. OptoBT-1A2B).</li>
     </ol>
     <div class="actions">
-      <esp-web-install-button manifest="manifest-bt.json?v=cc26547">
+      <esp-web-install-button manifest="manifest-bt.json?v=3d2fe6a">
         <button slot="activate" class="btn">Zainstaluj firmware BT</button>
         <span slot="unsupported" class="status">Ta przeglądarka nie obsługuje instalacji. Użyj Chrome lub Edge.</span>
         <span slot="not-allowed" class="status">Strona musi być otwarta przez https.</span>
@@ -840,7 +844,7 @@
   <div class="panel">
     <p>Mostek łączy drugi port pary z głowicą przez Bluetooth. Sam znajduje parę com0com, sam łączy się z głowicą i startuje razem z Windows. Nie wymaga instalowania .NET.</p>
     <p><a class="btn" href="download/opto-bt-mostek-win-x64.zip" download>Pobierz program-mostek (Windows 64-bit, ok. 40 MB)</a></p>
-    <p class="small">Wersja mostka do pobrania: <strong id="mostek-wersja">2026-12-14 11:27 21224e8</strong>. Swoją zobaczysz w oknie mostka przy starcie albo po komendzie <code>wersja</code> (mostek bez tej komendy jest starszy). Przy uruchomieniu mostek pyta tę stronę o najnowszy numer i pisze, gdy jest nowsza wersja — sam niczego nie pobiera ani nie instaluje. Żeby to wyłączyć, utwórz pusty plik <code>bez-sprawdzania.txt</code> w folderze <code>%LOCALAPPDATA%\OptoBtBridge</code>.</p>
+    <p class="small">Wersja mostka do pobrania: <strong id="mostek-wersja">2026-12-16 11:17 58f9000</strong>. Swoją zobaczysz w oknie mostka przy starcie albo po komendzie <code>wersja</code> (mostek bez tej komendy jest starszy). Przy uruchomieniu mostek pyta tę stronę o najnowszy numer i pisze, gdy jest nowsza wersja — sam niczego nie pobiera ani nie instaluje. Żeby to wyłączyć, utwórz pusty plik <code>bez-sprawdzania.txt</code> w folderze <code>%LOCALAPPDATA%\OptoBtBridge</code>.</p>
     <p><strong>Instalacja (raz):</strong></p>
     <ol class="steps">
       <li>Najpierw Krok 1 (firmware BT w głowicy) i Krok 2 (com0com).</li>
@@ -868,7 +872,9 @@
         <tr><td>Kilka nieudanych polaczen … przerwa 100 s</td><td>mostek daje głowicy zasnąć; poczekaj. Jeśli zasnęła, obudź ją — nowszy mostek zauważy to i połączy się od razu</td></tr>
         <tr><td>dane od programu czekaly … nie wyslane do licznika</td><td>połączenie było chwilowo zajęte (np. komenda <code>log</code>) i zapytanie się zestarzało — powtórz odczyt</td></tr>
         <tr><td>BLE: … (Bluetooth w komputerze wylaczony?)</td><td>włącz Bluetooth w Windows; mostek połączy się sam</td></tr>
-        <tr><td>Odrzucono spozniona odpowiedz…</td><td>normalne: odpowiedź licznika przyszła po czasie i mostek nie przepuścił jej do programu; jeśli zdarza się często, zwiększ w programie czas oczekiwania na odpowiedź</td></tr>
+        <tr><td>Odrzucono spozniona odpowiedz…</td><td>normalne: odpowiedź licznika przyszła po czasie i mostek nie przepuścił jej do programu; jeśli zdarza się często, zwiększ w programie czas oczekiwania na odpowiedź do co najmniej 2 s</td></tr>
+        <tr><td>UWAGA: zapis … trwal N ms / pierwsza odpowiedz po N ms</td><td>zator zapisu przez Bluetooth po stronie komputera (zdarza się ok. raz na 26 minut, 1-1,5 s); nie jest to awaria — ustaw w programie licznika czas oczekiwania co najmniej 2 s</td></tr>
+        <tr><td>UWAGA: znacznik !Q: odrzucono N B …</td><td>normalne: mostek odrzucił spóźnioną odpowiedź na poprzednie zapytanie, żeby nie trafiła do nowego</td></tr>
         <tr><td>Znacznik zapytania nie wraca…</td><td>mostek działa dalej, tylko bez odrzucania spóźnionych odpowiedzi; uruchom ponownie głowicę (uśpij i obudź przyciskiem)</td></tr>
         <tr><td>Program licznika nie odbiera danych</td><td>normalne, gdy program ma zamknięty port, a licznik sam nadaje</td></tr>
       </tbody>
@@ -1006,6 +1012,8 @@
         <tr><td><span class="led r" aria-hidden="true"></span>czerwona ciągle 2 s</td><td>para skasowana</td></tr>
         <tr><td><span class="led r blink" aria-hidden="true"></span>podwójny czerwony błysk co 2 s</td><td>bateria krytyczna (poniżej ok. 3,45 V, alarm gaśnie dopiero powyżej ok. 3,55 V) — naładuj; poniżej 3,3 V głowica sama zaśnie</td></tr>
         <tr><td><span class="led y blink" aria-hidden="true"></span>3 żółte mignięcia, potem nic</td><td>głowica zasypia (czas czuwania albo przycisk)</td></tr>
+        <tr><td><span class="led y blink" aria-hidden="true"></span>żółty błysk co 4 s (w połowie okresu)</td><td>bateria niska: 3,6–3,7 V (ok. 20–30%) — zaplanuj ładowanie. Tylko w spoczynku, nie w czasie ruchu danych</td></tr>
+        <tr><td><span class="led y blink" aria-hidden="true"></span>żółty błysk co 2 s (w połowie okresu)</td><td>bateria słaba: poniżej 3,6 V — naładuj</td></tr>
         <tr><td><span class="led r blink" aria-hidden="true"></span>5 czerwonych mignięć, potem nic</td><td>akumulator poniżej 3,3 V (tylko na samym akumulatorze, bez kabla USB z komputerem) — ochrona ogniwa, głowica zasypia; naładuj</td></tr>
         <tr><td><span class="led m blink" aria-hidden="true"></span>5 magentowych mignięć, potem nic</td><td>układ ≥ 85 °C — ochrona przed przegrzaniem; po ostygnięciu obudź przyciskiem</td></tr>
       </tbody>
