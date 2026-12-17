@@ -788,7 +788,7 @@
     <li><strong>Sprawdzone 13.12.2026</strong> (jedna głowica, jeden komputer; mostek zbudowany ze źródeł, nie z paczki). Na wydaniu cc26547: odczyt Modbus przez mostek (5 minut bez błędów). Na wersjach z tego samego dnia poprzedzających usunięcie komend testowych: odczyt DLMS i SML; godzina Modbus bez błędów (przed ostatnią poprawką mostka, po niej krótkie próby); odrzucanie spóźnionej odpowiedzi przy DLMS; ochrona liczników czasu (sztuczne przesunięcia w wersji testowej, bez restartu); usypianie po zamknięciu mostka, po 5 minutach bez programu i przyciskiem oraz obudzenie przyciskiem z samoczynnym ponownym połączeniem.</li>
     <li><strong>Sprawdzone na wcześniejszych wersjach roboczych z 12.12.2026</strong>, później nie powtórzone: 30 minut Modbus na akumulatorze bez błędów, powrót ustawionej anteny po parowaniu.</li>
     <li>Antenę zewnętrzną sprawdziliśmy <strong>tylko bez podłączonej anteny</strong>.</li>
-    <li><strong>Niesprawdzone:</strong> praca ciągła dłuższa niż 3 godziny (24-72 h nigdy nie sprawdzaliśmy), licznik IEC 62056-21, instalacja na innym komputerze, start mostka po restarcie Windows, parowanie kreatorem Ustawień Windows, prąd w uśpieniu, większość sygnałów diod i alarmów (patrz niżej).</li>
+    <li><strong>Niesprawdzone:</strong> wybór głowicy z listy przy dwóch włączonych głowicach i parowanie drugiej głowicy, praca ciągła dłuższa niż 3 godziny (24-72 h nigdy nie sprawdzaliśmy), licznik IEC 62056-21, instalacja na innym komputerze, start mostka po restarcie Windows, parowanie kreatorem Ustawień Windows, prąd w uśpieniu, większość sygnałów diod i alarmów (patrz niżej).</li>
     <li><strong>Wymagania komputera:</strong> Windows 10/11 z Bluetooth 4.2 lub nowszym (starsze adaptery nie sparują się z głowicą) i <strong>sprawnym radiem</strong>. Tani dongle USB na układzie CSR (VID 0A12 PID 0001) odbierał głowicę tuż obok z poziomem ok. −93 dBm i zrywał połączenie, a telefon z tego samego miejsca −46 dBm. Przy kłopotach z łączeniem spróbuj innego radia (laptop, inny dongle BT 5.x, karta z zewnętrznymi antenami); konkretne modele przypuszczalnie lepsze, ale <strong>nie testowaliśmy</strong> żadnego.</li>
   </ul>
 </div>
@@ -846,7 +846,7 @@
   <div class="panel">
     <p>Mostek łączy drugi port pary z głowicą przez Bluetooth. Sam znajduje parę com0com, sam łączy się z głowicą i startuje razem z Windows. Nie wymaga instalowania .NET.</p>
     <p><a class="btn" href="download/opto-bt-mostek-win-x64.zip" download>Pobierz program-mostek (Windows 64-bit, ok. 76 MB)</a></p>
-    <p class="small">Wersja mostka do pobrania: <strong id="mostek-wersja">2026-12-17 19:57 878c125</strong>. Swoją zobaczysz w oknie mostka przy starcie albo po komendzie <code>wersja</code> (mostek bez tej komendy jest starszy). Przy uruchomieniu mostek pyta tę stronę o najnowszy numer i pisze, gdy jest nowsza wersja — sam niczego nie pobiera ani nie instaluje. Żeby to wyłączyć, utwórz pusty plik <code>bez-sprawdzania.txt</code> w folderze <code>%LOCALAPPDATA%\OptoBtBridge</code>.</p>
+    <p class="small">Wersja mostka do pobrania: <strong id="mostek-wersja">2026-12-17 20:22 0053d2c</strong>. Swoją zobaczysz w oknie mostka przy starcie albo po komendzie <code>wersja</code> (mostek bez tej komendy jest starszy). Przy uruchomieniu mostek pyta tę stronę o najnowszy numer i pisze, gdy jest nowsza wersja — sam niczego nie pobiera ani nie instaluje. Żeby to wyłączyć, utwórz pusty plik <code>bez-sprawdzania.txt</code> w folderze <code>%LOCALAPPDATA%\OptoBtBridge</code>.</p>
     <p><strong>Instalacja (raz):</strong></p>
     <ol class="steps">
       <li>Najpierw Krok 1 (firmware BT w głowicy) i Krok 2 (com0com).</li>
@@ -866,7 +866,7 @@
     <div class="table-wrap"><table>
       <thead><tr><th>Komunikat</th><th>Co zrobić</th></tr></thead>
       <tbody>
-        <tr><td>Czekam na glowice</td><td>obudź głowicę przyciskiem; sprawdź, czy nie jest za daleko albo połączona z innym urządzeniem</td></tr>
+        <tr><td>Czekam na glowice</td><td>obudź głowicę przyciskiem; sprawdź, czy na liście „Głowica” u góry okna nie jest wybrana inna; sprawdź, czy nie jest za daleko albo połączona z innym urządzeniem</td></tr>
         <tr><td>Windows nie ma sparowania</td><td>uruchom <code>Sparuj.cmd</code></td></tr>
         <tr><td>Nie znaleziono pary portow com0com</td><td>wykonaj Krok 2</td></tr>
         <tr><td>Blad portu mostka</td><td>inny program zajął drugi port pary — zamknij go; mostek spróbuje ponownie sam</td></tr>
@@ -894,7 +894,7 @@
     <p>Najprościej: w oknie mostka kliknij <strong>Sparuj głowicę</strong> (albo uruchom <code>Sparuj.cmd</code> z paczki, Krok 3) i postępuj według napisów. <strong>Usuń parowanie</strong> usuwa sparowanie z komputera (głowica nie jest do tego potrzebna). <strong>Usuń parowanie</strong> bez nazwy usuwa z komputera parowania wszystkich głowic <code>OptoBT</code>; parowanie usuwa i dodaje tylko głowicę, którą znajdzie (gdy widzi dwie, niczego nie zmienia). Przy parowaniu: naciśnij klawisz — skrypt zamknie mostek i usunie stare sparowanie w Windows. Dopiero gdy o to poprosi, przytrzymaj przycisk głowicy 3–10 s (żółta, potem <strong>niebieska</strong>), puść i naciśnij klawisz. Okno parowania trwa 60 s. Po zamknięciu okienka w połowie mostek włączy się sam po kilku sekundach; stare parowanie mogło już zostać usunięte — wtedy uruchom parowanie jeszcze raz.</p>
     <ol class="steps">
       <li>Sukces: dioda głowicy świeci <strong>2 s na zielono</strong>. Czerwone miganie oznacza, że się nie udało — uruchom skrypt jeszcze raz. Sam napis „Sparowane” w Windows nie wystarcza.</li>
-      <li>Kilka głowic: na liście <strong>Głowica</strong> u góry okna mostka wybierz jedną — mostek łączy się tylko z nią, a przyciski parowania dotyczą tylko jej. „automatycznie” oznacza dowolną sparowaną z tym komputerem. Nowa głowica pojawia się na liście, gdy mostek ją usłyszy, szukając połączenia. Ze skryptu: <code>Sparuj.cmd OptoBT-1234</code>.</li>
+      <li>Kilka głowic: na liście <strong>Głowica</strong> u góry okna mostka wybierz jedną — mostek łączy się tylko z nią, a przyciski parowania dotyczą tylko jej. „automatycznie” oznacza dowolną sparowaną z tym komputerem. Nowa głowica pojawia się na liście, gdy mostek ją usłyszy, szukając połączenia. Gdy komputer ma sparowanych kilka głowic, przed parowaniem trzeba wybrać jedną z listy. Ze skryptu: <code>Sparuj.cmd OptoBT-1234</code>.</li>
       <li>Głowica przyjmuje nowe parowanie <strong>tylko po naciśnięciu przycisku</strong> i pamięta <strong>jeden</strong> komputer: udane parowanie z nowym usuwa poprzedni. Jeśli w pobliżu działa mostek na poprzednim komputerze, zakończ go na czas parowania (prawy przycisk na ikonie przy zegarze, „Zakoncz mostek”).</li>
       <li>Po aktualizacji firmware głowicy sparuj raz od nowa — usuwa to sparowania zapisane przez starszą wersję.</li>
     </ol>
