@@ -310,7 +310,7 @@
 </div>
 
 <div class="note">
-  <strong>Aktualne wydanie: 16.12.2026.</strong> Opto BT, ostatnia zmiana: poprawka dla spóźnionych odpowiedzi wolnego licznika po zatorze Bluetooth — zaktualizuj i firmware głowicy BT, i mostek. WiFi i dongle bez zmian. Od poprzedniego: poziomy baterii z żółtymi błyskami diody i ponawianie usypiania, gdy układ odrzuci zaśnięcie. Głowicę i dongle aktualizuj razem.
+  <strong>Aktualne wydanie: 17.12.2026.</strong> Opto BT: nowy program-mostek (ikona przy zegarze, okno z przyciskami ustawień i parowania) — pobierz paczkę i uruchom <code>Zainstaluj.cmd</code>. Firmware WiFi, dongla i BT bez zmian. Jeśli masz firmware BT inny niż <code>699ad16</code> (wydany 16.12 wieczorem) albo nie masz pewności, zainstaluj go ponownie i sparuj od nowa. Głowicę i dongle aktualizuj razem.
 </div>
 
 <div class="grid">
@@ -779,10 +779,11 @@
 <div class="req">
   <strong>Stan wariantu (sprawdzone / niesprawdzone):</strong>
   <ul>
+    <li><strong>Nowe w mostku z 17.12.2026</strong> (sam program na komputerze, firmware bez zmian): ikona przy zegarze zamiast okna na pasku zadań, okno z przyciskami ustawień oraz parowania i usuwania parowania, komunikaty skryptów po polsku, ponowne uruchomienie po awarii (po kilku z rzędu co minutę, z ostrzeżeniem). Sprawdzone na jednym komputerze i jednej głowicy: parowanie z przycisku w oknie, ponowne uruchomienie po wymuszonych awariach. Nie sprawdzone: skalowanie ekranu 125–150%, start po restarcie Windows, inny komputer.</li>
     <li><strong>Nowe w wydaniu z grudnia 2026 (po 13.12):</strong> poziomy baterii z żółtymi błyskami diody (patrz tabela niżej), znacznik nowego zapytania czeka co najmniej 150 ms od ostatniego zapisu do licznika (mniej przesunięć odpowiedzi), uśpienie z ponawianiem próby zamiast pętli do restartu watchdogiem. Zainstaluj firmware i nową paczkę mostka, potem sparuj od nowa.</li>
     <li><strong>Nowe w wydaniach z 13.12.2026:</strong> czas do uśpienia i czas trzymania przycisku liczone zegarem, który się nie cofa, ochrona przed samoczynnym cofnięciem liczników czasu w układzie ESP32-C6 (mogło restartować głowicę), ustawiona antena wraca po parowaniu, zabezpieczenie przed przypadkowym uśpieniem po błędzie zegara, usunięte komendy testowe <code>!ECHO</code> i <code>!STREAM</code>, a w nowej paczce mostka odrzucanie spóźnionych odpowiedzi licznika. Zainstaluj i firmware (Krok 1), i nową paczkę mostka (Krok 3), potem sparuj od nowa (Krok 4). <strong>Wymagane: czas oczekiwania na odpowiedź w programie licznika co najmniej 2 s</strong> (przy wolnym liczniku: czas jego najdłuższej odpowiedzi i jeszcze 2 s). Jeśli program ponowi zapytanie, zanim licznik zaczął odpowiadać na poprzednie, może dostać odpowiedź na poprzednie jako odpowiedź na nowe — z poprawną sumą kontrolną, więc tego nie zauważy. Tak stało się w teście 15.12; po poprawce tego nie widzieliśmy, ale przy wolnym liczniku nie możemy tego wykluczyć. (Ten wymóg i opis zastępuje druga poprawka z 16.12, niżej.)</li>
     <li><strong>Sprawdzone 14.12.2026</strong> (jedna głowica i komputer, <strong>bez licznika</strong>, mostek 047886a): parowanie, odrzucenie parowania bez przycisku, kasowanie pary, usypianie i budzenie przyciskiem, zasięg ok. 7 m przez dwie ściany i drzwi (moc 9 dBm) z samoczynnym powrotem, wyłączenie i włączenie Bluetooth w komputerze, komendy anteny i mocy w oknie mostka, panel ustawień na tej stronie (odczyt i zapis czasu czuwania). Odczyt licznika przez mostek sprawdziliśmy później (zob. niżej), mostkiem zbudowanym ze źródeł, a nie z gotowej paczki.</li>
-    <li><strong>Nowe w Opto BT (druga poprawka z 16.12.2026):</strong> w teście z udawanym licznikiem odpowiadającym po 400 ms i sztucznym zatorem 1,2 s firmware poprzedniego wydania dawał programowi cudzą odpowiedź (20 złych na 200 przy czasie oczekiwania 1 s). Teraz głowica rozpoznaje, że zapytanie utknęło w Bluetooth, czeka na odpowiedź licznika (najwyżej 2 s) i ją odrzuca. Wymaga <strong>nowego firmware głowicy i nowego mostka</strong>; po wgraniu firmware sparuj od nowa. Sprawdzone: w testach z zatorami 0 złych odpowiedzi (część zapytań bez odpowiedzi), na prawdziwym liczniku Modbus 19200 8N2 serie po 3000 odczytów bez błędu (mostek zbudowany ze źródeł). Dodatkowo godzinny test z udawanym licznikiem i testową wersją mostka (sztuczne zatory, licznik milczący lub gubiący odpowiedzi, przerywanie mostka w trakcie odczytu): 13 820 zapytań, 0 złych odpowiedzi, 0 restartów głowicy. Zalecany czas oczekiwania w programie: co najmniej 2 s. Licznik wolniejszy niż czas oczekiwania zachowuje się jak na kablu. SML, DLMS i IEC 62056-21 nie były sprawdzane z tą poprawką.</li>
+    <li><strong>Nowe w Opto BT (druga poprawka z 16.12.2026):</strong> w teście z udawanym licznikiem odpowiadającym po 400 ms i sztucznym zatorem 1,2 s firmware poprzedniego wydania dawał programowi cudzą odpowiedź (20 złych na 200 przy czasie oczekiwania 1 s). Teraz głowica rozpoznaje, że zapytanie utknęło w Bluetooth, czeka na odpowiedź licznika (najwyżej 2 s) i ją odrzuca. Wymaga <strong>nowego firmware głowicy i nowego mostka</strong>; po wgraniu firmware sparuj od nowa. Sprawdzone: w testach z zatorami 0 złych odpowiedzi (część zapytań bez odpowiedzi), na prawdziwym liczniku Modbus 19200 8N2 serie po 3000 odczytów bez błędu (mostek zbudowany ze źródeł). Dodatkowo godzinny test z udawanym licznikiem i testową wersją mostka (sztuczne zatory, licznik milczący lub gubiący odpowiedzi, przerywanie mostka w trakcie odczytu): 13 820 zapytań, 0 złych odpowiedzi, 0 restartów głowicy. Zalecany czas oczekiwania w programie: co najmniej 2 s. Licznik wolniejszy niż czas oczekiwania zachowuje się jak na kablu. Później na wydanym firmware z mostkiem z paczki (74bd71e) sprawdziliśmy DLMS 19200 (16.12, 98 z 98, krótki test) i SML z udawanym licznikiem (17.12, 10 minut, 597 telegramów, 0 błędów). IEC 62056-21 nie był sprawdzany.</li>
     <li><strong>Sprawdzone 15 i 16.12.2026 na poprzednich wersjach</strong> (jeden komputer, dwie głowice, licznik Modbus 19200 8N2, mostek zbudowany ze źródeł, nie z paczki): dwa testy po 3 godziny, łącznie ok. 270 tys. zapytań; 16.12 (kod firmware wydania 3d2fe6a, inna kompilacja): 92 758 poprawnych odpowiedzi, 7 braków odpowiedzi, 0 złych odpowiedzi; 15.12 (firmware cc26547, przed poprawką znacznika): 7 braków i 4 przesunięte odpowiedzi w jednym zdarzeniu. Dodatkowo 34 minuty na drugiej głowicy: 2 braki, 0 złych. Z 9 braków w testach z logiem mostka (16.12 i 34 minuty na drugiej głowicy) 8 zbiegało się z <strong>zatorem zapisu przez Bluetooth po stronie komputera, ok. 1-1,5 s</strong> (zapis zawisał, odpowiedź licznika wracała po timeoucie 1 s; takie braki zdarzały się średnio raz na 26 minut); w jednym odpowiedź przyszła po ok. 1,5 s bez zarejestrowanego zatoru zapisu i tego opóźnienia nie wyjaśniamy; w teście z 15.12 nie mieliśmy logu mostka. Przyczyna nieustalona; możliwe współdzielone radio WiFi i Bluetooth komputera albo stos Bluetooth w Windows — nie sprawdzaliśmy innego komputera ani adaptera. W teście na drugiej głowicy jedna spóźniona odpowiedź dotarła do komputera po upływie czasu oczekiwania, a przed następnym zapytaniem; mostek jej nie odrzucił. Program testowy rozpoznał ją i pominął; program, który nie czyści bufora przed zapytaniem, mógłby ją wziąć za nową. Sen i budzenie: ok. 20 cykli wersji WiFi i 8 cykli wersji Bluetooth bez restartu głowicy; ścieżki ponawiania po odrzuconym śnie nie widzieliśmy w działaniu. Na obrazach wydania 3d2fe6a: 10 minut Modbus przez mostek (7705 odpowiedzi, 0 błędów) oraz 4 cykle uśpienia i obudzenia wersji Bluetooth.</li>
     <li><strong>Sprawdzone 13.12.2026</strong> (jedna głowica, jeden komputer; mostek zbudowany ze źródeł, nie z paczki). Na wydaniu cc26547: odczyt Modbus przez mostek (5 minut bez błędów). Na wersjach z tego samego dnia poprzedzających usunięcie komend testowych: odczyt DLMS i SML; godzina Modbus bez błędów (przed ostatnią poprawką mostka, po niej krótkie próby); odrzucanie spóźnionej odpowiedzi przy DLMS; ochrona liczników czasu (sztuczne przesunięcia w wersji testowej, bez restartu); usypianie po zamknięciu mostka, po 5 minutach bez programu i przyciskiem oraz obudzenie przyciskiem z samoczynnym ponownym połączeniem.</li>
     <li><strong>Sprawdzone na wcześniejszych wersjach roboczych z 12.12.2026</strong>, później nie powtórzone: 30 minut Modbus na akumulatorze bez błędów, powrót ustawionej anteny po parowaniu.</li>
@@ -844,8 +845,8 @@
   <h2>Krok 3: program-mostek (Windows)</h2>
   <div class="panel">
     <p>Mostek łączy drugi port pary z głowicą przez Bluetooth. Sam znajduje parę com0com, sam łączy się z głowicą i startuje razem z Windows. Nie wymaga instalowania .NET.</p>
-    <p><a class="btn" href="download/opto-bt-mostek-win-x64.zip" download>Pobierz program-mostek (Windows 64-bit, ok. 40 MB)</a></p>
-    <p class="small">Wersja mostka do pobrania: <strong id="mostek-wersja">2026-12-16 18:25 74bd71e</strong>. Swoją zobaczysz w oknie mostka przy starcie albo po komendzie <code>wersja</code> (mostek bez tej komendy jest starszy). Przy uruchomieniu mostek pyta tę stronę o najnowszy numer i pisze, gdy jest nowsza wersja — sam niczego nie pobiera ani nie instaluje. Żeby to wyłączyć, utwórz pusty plik <code>bez-sprawdzania.txt</code> w folderze <code>%LOCALAPPDATA%\OptoBtBridge</code>.</p>
+    <p><a class="btn" href="download/opto-bt-mostek-win-x64.zip" download>Pobierz program-mostek (Windows 64-bit, ok. 76 MB)</a></p>
+    <p class="small">Wersja mostka do pobrania: <strong id="mostek-wersja">2026-12-17 17:59 d7b43ed</strong>. Swoją zobaczysz w oknie mostka przy starcie albo po komendzie <code>wersja</code> (mostek bez tej komendy jest starszy). Przy uruchomieniu mostek pyta tę stronę o najnowszy numer i pisze, gdy jest nowsza wersja — sam niczego nie pobiera ani nie instaluje. Żeby to wyłączyć, utwórz pusty plik <code>bez-sprawdzania.txt</code> w folderze <code>%LOCALAPPDATA%\OptoBtBridge</code>.</p>
     <p><strong>Instalacja (raz):</strong></p>
     <ol class="steps">
       <li>Najpierw Krok 1 (firmware BT w głowicy) i Krok 2 (com0com).</li>
@@ -856,12 +857,12 @@
     <p><strong>Codzienne użycie:</strong></p>
     <ol class="steps">
       <li>Jeśli dioda głowicy nie błyska, obudź ją przyciskiem (ok. 1 s; włączoną takie przytrzymanie usypia). Przyłóż ją do licznika.</li>
-      <li>Poczekaj, aż w oknie mostka pojawi się <strong>„Most dziala”</strong> (zwykle kilka–kilkanaście sekund). Jeśli program miał port otwarty wcześniej i nie ma danych, zamknij w nim port i otwórz ponownie.</li>
-      <li>W programie licznika wybierz <strong>pierwszy port pary</strong> (w przykładzie <strong>COM40</strong>). Drugi (COM41) zajmuje mostek. Który port wybrać, jest też napisane w oknie „Mostek Opto BT” na pasku zadań. <strong>Ustaw w programie czas oczekiwania na odpowiedź co najmniej 2 s</strong> — krótszy może spowodować przyjęcie odpowiedzi na poprzednie zapytanie (szczegóły niżej w „Stan wariantu”).</li>
+      <li>Otwórz okno mostka (kliknij jego ikonę przy zegarze, czasem pod strzałką ^: zielona kropka = połączony, szara = czeka) i poczekaj, aż pojawi się w nim <strong>„Most dziala”</strong> (zwykle kilka–kilkanaście sekund). Jeśli program miał port otwarty wcześniej i nie ma danych, zamknij w nim port i otwórz ponownie.</li>
+      <li>W programie licznika wybierz <strong>pierwszy port pary</strong> (w przykładzie <strong>COM40</strong>). Drugi (COM41) zajmuje mostek. Który port wybrać, jest też napisane w oknie mostka. <strong>Ustaw w programie czas oczekiwania na odpowiedź co najmniej 2 s</strong> — krótszy może spowodować przyjęcie odpowiedzi na poprzednie zapytanie (szczegóły wyżej w „Stan wariantu”).</li>
       <li>Prędkość i parzystość mostek przekazuje z programu licznika do głowicy; liczby bitów stopu zwykle nie trzeba poprawiać.</li>
     </ol>
-    <p><strong>Ustawienia głowicy w oknie mostka:</strong> wpisz <code>pomoc</code> i naciśnij Enter (<code>stan</code>, <code>antena wew</code> / <code>zew</code>, <code>moc</code>, <code>czuwanie</code>). Komenda <code>log</code> pokazuje historię zdarzeń i problemów głowicy, <code>log czysc</code> ją czyści (nie wpisuj w trakcie odczytu licznika). Masz starszy mostek? Pobierz paczkę ponownie, zamknij jego okno i uruchom <code>Zainstaluj.cmd</code>.</p>
-    <p><strong>Gdy nie działa</strong> — otwórz okno „Mostek Opto BT” i przeczytaj ostatni komunikat:</p>
+    <p><strong>Ustawienia głowicy w oknie mostka:</strong> kliknij przycisk i naciśnij Enter albo wpisz komendę; <code>pomoc</code> pokazuje listę (<code>stan</code>, <code>antena wew</code> / <code>zew</code>, <code>moc</code>, <code>czuwanie</code>). Komenda <code>log</code> pokazuje historię zdarzeń i problemów głowicy, <code>log czysc</code> ją czyści (nie wpisuj w trakcie odczytu licznika). Masz starszy mostek? Pobierz paczkę ponownie i uruchom <code>Zainstaluj.cmd</code>.</p>
+    <p><strong>Gdy nie działa</strong> — otwórz okno mostka (ikona z kropką przy zegarze) i przeczytaj ostatni komunikat:</p>
     <div class="table-wrap"><table>
       <thead><tr><th>Komunikat</th><th>Co zrobić</th></tr></thead>
       <tbody>
@@ -882,7 +883,7 @@
         <tr><td>Program licznika nie odbiera danych</td><td>normalne, gdy program ma zamknięty port, a licznik sam nadaje</td></tr>
       </tbody>
     </table></div>
-    <p class="small" style="margin:10px 0 0">Komunikaty są też w pliku <code>%LOCALAPPDATA%\OptoBtBridge\mostek.log</code>. Po awarii mostek uruchamia się ponownie sam; jeśli zamkniesz jego okno, uruchom <code>Zainstaluj.cmd</code> jeszcze raz albo zaloguj się do Windows od nowa.</p>
+    <p class="small" style="margin:10px 0 0">Komunikaty są też w pliku <code>%LOCALAPPDATA%\OptoBtBridge\mostek.log</code>. Po awarii mostek uruchamia się ponownie sam. Zamknięcie okna tylko je chowa; po „Zakoncz mostek” z menu ikony (prawy przycisk) uruchom <code>Zainstaluj.cmd</code> z rozpakowanej paczki albo zaloguj się do Windows od nowa.</p>
     <p class="small" style="margin:10px 0 0">Odinstalowanie: <code>Odinstaluj.cmd</code>. Gdy program licznika tylko słucha i niczego nie wysyła, głowica może po kilku minutach zasnąć. Program, który zostawia port otwarty, może nie pozwalać jej zasnąć — rozłączaj się po odczycie.</p>
   </div>
 </section>
@@ -890,11 +891,11 @@
 <section class="info">
   <h2>Krok 4: parowanie głowicy z komputerem</h2>
   <div class="panel">
-    <p>Najprościej: uruchom <code>Sparuj.cmd</code> z paczki programu-mostka (Krok 3) i postępuj według napisów. Skrypt najpierw usuwa stare sparowanie w Windows, potem prosi o przytrzymanie przycisku głowicy 3–10 s (żółta, potem <strong>niebieska</strong>) i puszczenie go. Okno parowania trwa 60 s.</p>
+    <p>Najprościej: w oknie mostka kliknij <strong>Sparuj głowicę</strong> (albo uruchom <code>Sparuj.cmd</code> z paczki, Krok 3) i postępuj według napisów. <strong>Usuń parowanie</strong> usuwa sparowanie z komputera (głowica nie jest do tego potrzebna). Bez podania nazwy głowicy oba usuwają z komputera parowania wszystkich głowic <code>OptoBT</code>. Skrypt parowania najpierw usuwa stare sparowanie w Windows, potem prosi o przytrzymanie przycisku głowicy 3–10 s (żółta, potem <strong>niebieska</strong>) i puszczenie go. Okno parowania trwa 60 s.</p>
     <ol class="steps">
       <li>Sukces: dioda głowicy świeci <strong>2 s na zielono</strong>. Czerwone miganie oznacza, że się nie udało — uruchom skrypt jeszcze raz. Sam napis „Sparowane” w Windows nie wystarcza.</li>
       <li>Gdy w pobliżu jest kilka głowic: <code>Sparuj.cmd OptoBT-1234</code> (nazwa Twojej).</li>
-      <li>Głowica przyjmuje nowe parowanie <strong>tylko po naciśnięciu przycisku</strong> i pamięta <strong>jeden</strong> komputer: udane parowanie z nowym usuwa poprzedni. Jeśli w pobliżu działa mostek na poprzednim komputerze, zamknij go na czas parowania.</li>
+      <li>Głowica przyjmuje nowe parowanie <strong>tylko po naciśnięciu przycisku</strong> i pamięta <strong>jeden</strong> komputer: udane parowanie z nowym usuwa poprzedni. Jeśli w pobliżu działa mostek na poprzednim komputerze, zakończ go na czas parowania (prawy przycisk na ikonie przy zegarze, „Zakoncz mostek”).</li>
       <li>Po aktualizacji firmware głowicy sparuj raz od nowa — usuwa to sparowania zapisane przez starszą wersję.</li>
     </ol>
     <p class="small" style="margin:10px 0 0">Bez skryptu: usuń stare urządzenie <code>OptoBT-…</code> w Windows, otwórz okno parowania przyciskiem, potem Ustawienia → Bluetooth i urządzenia → Dodaj urządzenie → Bluetooth. Sam kreator Ustawień Windows nie był testowany.</p>
@@ -904,7 +905,7 @@
 <section class="info">
   <h2>Dodatkowo: sprawdzenie odczytu bez com0com (skrypt Pythona)</h2>
   <div class="panel">
-    <p>Do sprawdzenia, czy głowica czyta licznik, nie potrzeba portu COM. Skrypt Pythona łączy się z głowicą przez BLE (najpierw sparuj w Windows, Krok 4; <strong>zamknij okno mostka</strong>, bo głowica obsługuje jedno połączenie naraz) i czyta licznik:</p>
+    <p>Do sprawdzenia, czy głowica czyta licznik, nie potrzeba portu COM. Skrypt Pythona łączy się z głowicą przez BLE (najpierw sparuj w Windows, Krok 4; <strong>zakończ mostek</strong> (prawy przycisk na ikonie przy zegarze), bo głowica obsługuje jedno połączenie naraz) i czyta licznik:</p>
     <p><a class="btn secondary" href="download/bleak_licznik.py" download>Pobierz bleak_licznik.py</a></p>
     <ol class="steps">
       <li>Zainstaluj Pythona 3.10 lub nowszego i biblioteki: <code>pip install bleak</code>.</li>
@@ -928,7 +929,7 @@
     <p>Ustawianie głowicy:</p>
     <ol class="steps">
       <li>Głowica musi być już <strong>sparowana z tym komputerem</strong> (Krok 4).</li>
-      <li><strong>Zamknij okno „Mostek Opto BT”</strong> — głowica obsługuje tylko jedno połączenie naraz.</li>
+      <li><strong>Zakończ mostek</strong> (prawy przycisk na ikonie przy zegarze, „Zakoncz mostek”) — głowica obsługuje tylko jedno połączenie naraz.</li>
       <li>Jeśli dioda głowicy nie błyska, obudź ją przyciskiem (ok. 1 s; włączoną takie przytrzymanie usypia). Kliknij <strong>Połącz z głowicą</strong> i wybierz z listy <code>OptoBT-…</code>.</li>
       <li>Wybierz ustawienie i kliknij <strong>Zapisz</strong> obok niego. Głowica pamięta je po wyłączeniu.</li>
       <li>Kliknij <strong>Rozłącz</strong> i uruchom z powrotem mostek (<code>Zainstaluj.cmd</code> z rozpakowanej paczki), żeby czytać licznik.</li>
@@ -2445,7 +2446,7 @@
         timer = setInterval(refresh, REFRESH_MS);
       } catch (e) {
         if (my !== session) return;
-        disconnect("Nie udało się połączyć (" + e.message + "). Sprawdź, czy mostek jest zamknięty, głowica obudzona " +
+        disconnect("Nie udało się połączyć (" + e.message + "). Sprawdź, czy mostek jest zakończony (menu ikony przy zegarze), głowica obudzona " +
           "i sparowana z tym komputerem (Krok 4).", "bad");
       }
     }
