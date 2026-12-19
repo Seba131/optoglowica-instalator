@@ -1,6 +1,7 @@
 """Opto BT: test odczytu licznika przez Bluetooth LE (klient bleak).
 Wymaga: Python 3.10+, `pip install bleak`, Windows 10/11 z Bluetooth LE i WCZESNIEJSZEGO sparowania Windows z glowica
-(glowica w trybie parowania: przycisk 3-10 s, niebieska dioda miga; potem Ustawienia -> Bluetooth i urzadzenia -> Dodaj urzadzenie).
+(w oknie mostka przycisk "Sparuj glowice", przycisk glowicy 3-10 s; potem ZAKONCZ mostek z menu ikony - glowica
+laczy sie tylko z jednym programem naraz).
 Firmware wymaga szyfrowanego laczenia: bez sparowania zapisy koncza sie bledem INSUFFICIENT_AUTHEN. Glowica po obudzeniu zasypia po 60 s
 bez polaczenia - paruj i uruchamiaj skrypt od razu po obudzeniu. Komendy !FMT, !INFO, !COUNT idą na charakterystyke CTL, odpowiedzi na EVT.
 
