@@ -259,7 +259,7 @@
 
   .led { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 8px; vertical-align: -1px; border: 1px solid rgba(0,0,0,.25); }
   .led.g { background: #22b455; }
-  .led.y { background: #f2b800; }
+  .led.y { background: #ff8000; }
   .led.r { background: #e0352b; }
   .led.b { background: #2f7bf0; }
   .led.m { background: #d63fc4; }
@@ -446,7 +446,7 @@
     </div>
     <ol id="pair-steps">
       <li>Połóż głowicę <strong>obok dongla</strong> (najlepiej do 1 m).</li>
-      <li><strong>Przytrzymaj przycisk głowicy.</strong> Po ok. 3 s dioda głowicy zaświeci na <strong>niebiesko</strong> — wtedy <strong>puść</strong>. Po 1 s zaświeci na zielono (spała — to tylko obudzenie) albo na żółto (była włączona) — <strong>nie puszczaj</strong>, trzymaj dalej do niebieskiej; puszczenie przy żółtej usypia głowicę.</li>
+      <li><strong>Przytrzymaj przycisk głowicy.</strong> Po ok. 3 s dioda głowicy zaświeci na <strong>niebiesko</strong> — wtedy <strong>puść</strong>. Po 1 s zaświeci na zielono (spała — to tylko obudzenie) albo na pomarańczowo (była włączona) — <strong>nie puszczaj</strong>, trzymaj dalej do niebieskiej; puszczenie przy pomarańczowej usypia głowicę.</li>
       <li>Dioda głowicy zacznie szybko migać. Po kilku sekundach pojawi się tutaj wynik.</li>
     </ol>
     <p class="small" style="margin:0" id="pair-warn">Nie trzymaj przycisku dłużej niż 10 s. Jeśli dioda głowicy zacznie migać bardzo szybko na czerwono, NIE naciskaj — po 5 s para zostanie (krótkie naciśnięcie w tym czasie skasowałoby parę).</p>
@@ -461,7 +461,7 @@
   <h2>Ustawienia głowicy</h2>
   <h3 style="margin-top:8px">Czas czuwania (usypianie)</h3>
   <details class="more"><summary>Jak działa usypianie</summary>
-    <p class="small">Głowica zasypia, żeby oszczędzać akumulator, gdy przez ustawiony <strong>czas czuwania</strong> nikt nie odczytuje licznika (program odczytowy nie wysyła zapytań i nie odbiera danych; sam nasłuch, np. SML, liczy się najwyżej 5 min). Śpiąca głowica nie odpowiada — przed odczytem <strong>obudź ją: przytrzymaj przycisk głowicy ok. 1 s</strong>. Z kablem USB podłączonym do komputera głowica nie zasypia. Włączoną głowicę można też wyłączyć od razu: przytrzymaj przycisk 1–3 s (żółta) i puść. Ustawienie zapisuje się w głowicy i zostaje po wyłączeniu; wgranie firmware przez tę stronę przywraca 1 min. Każda minuta czuwania to szacunkowo ok. 1,5 mAh akumulatora — długi czas (np. 30 min) zużywa go wielokrotnie szybciej niż 1 min.</p>
+    <p class="small">Głowica zasypia, żeby oszczędzać akumulator, gdy przez ustawiony <strong>czas czuwania</strong> nikt nie odczytuje licznika (program odczytowy nie wysyła zapytań i nie odbiera danych; sam nasłuch, np. SML, liczy się najwyżej 5 min). Śpiąca głowica nie odpowiada — przed odczytem <strong>obudź ją: przytrzymaj przycisk głowicy ok. 1 s</strong>. Z kablem USB podłączonym do komputera głowica nie zasypia. Włączoną głowicę można też wyłączyć od razu: przytrzymaj przycisk 1–3 s (pomarańczowa) i puść. Ustawienie zapisuje się w głowicy i zostaje po wyłączeniu; wgranie firmware przez tę stronę przywraca 1 min. Każda minuta czuwania to szacunkowo ok. 1,5 mAh akumulatora — długi czas (np. 30 min) zużywa go wielokrotnie szybciej niż 1 min.</p>
   </details>
   <div class="row">
     <label for="sleep-sel">Czas czuwania</label>
@@ -487,7 +487,7 @@
 
   <h3>Moc nadawania radia</h3>
   <details class="more"><summary>Jak działa moc nadawania</summary>
-    <p class="small">Jedno ustawienie dla <strong>obu urządzeń naraz</strong> — głowica i dongle nadają z tą samą mocą. Zwykle zostaw <strong>maksymalną</strong> (domyślnie). Niższa moc to mniej zakłóceń dla pobliskiego Wi-Fi i sprawdzian zapasu zasięgu: jeśli łącze działa dobrze przy niskiej mocy, przy maksymalnej będzie pewne. Baterii prawie nie oszczędza. Zmiana jest bezpieczna: przez chwilę oba urządzenia nadają z nową mocą, a przy <strong>obniżaniu</strong> dongle mierzy sygnał w obu kierunkach i zapisuje moc tylko wtedy, gdy jest on nie słabszy niż −75 dBm (zapas); inaczej od razu wraca poprzednia moc. Bez łącza po 30 s głowica sama wraca do poprzedniej. Gdyby zapisana niska moc później przestała wystarczać (np. zamknięta szafka), głowica i dongle po ok. 10–20 s słabego łącza albo jego braku same przechodzą <strong>awaryjnie na moc maksymalną</strong> (do uśpienia lub restartu głowicy albo ponownego zapisu mocy) — pole „Obecnie” to pokaże. W ostateczności: jeśli głowica śpi, obudź ją (przycisk 1 s, zielona, puść), potem <strong>przytrzymaj przycisk ok. 3 s</strong> (po 1 s żółta — trzymaj dalej do niebieskiej) — głowica zapisze moc maksymalną (dioda potem miga na niebiesko do 30 s i mignie na czerwono — to normalne: przy okazji włącza się parowanie, para zostaje; przy kanale radiowym innym niż 13 łącze wraca dopiero po końcu tego trybu, do 30 s). W trakcie parowania zmiana mocy jest odrzucana — powtórz po jego końcu. Każde udane parowanie oraz wgranie firmware przez tę stronę też przywracają moc maksymalną.</p>
+    <p class="small">Jedno ustawienie dla <strong>obu urządzeń naraz</strong> — głowica i dongle nadają z tą samą mocą. Zwykle zostaw <strong>maksymalną</strong> (domyślnie). Niższa moc to mniej zakłóceń dla pobliskiego Wi-Fi i sprawdzian zapasu zasięgu: jeśli łącze działa dobrze przy niskiej mocy, przy maksymalnej będzie pewne. Baterii prawie nie oszczędza. Zmiana jest bezpieczna: przez chwilę oba urządzenia nadają z nową mocą, a przy <strong>obniżaniu</strong> dongle mierzy sygnał w obu kierunkach i zapisuje moc tylko wtedy, gdy jest on nie słabszy niż −75 dBm (zapas); inaczej od razu wraca poprzednia moc. Bez łącza po 30 s głowica sama wraca do poprzedniej. Gdyby zapisana niska moc później przestała wystarczać (np. zamknięta szafka), głowica i dongle po ok. 10–20 s słabego łącza albo jego braku same przechodzą <strong>awaryjnie na moc maksymalną</strong> (do uśpienia lub restartu głowicy albo ponownego zapisu mocy) — pole „Obecnie” to pokaże. W ostateczności: jeśli głowica śpi, obudź ją (przycisk 1 s, zielona, puść), potem <strong>przytrzymaj przycisk ok. 3 s</strong> (po 1 s pomarańczowa — trzymaj dalej do niebieskiej) — głowica zapisze moc maksymalną (dioda potem miga na niebiesko do 30 s i mignie na czerwono — to normalne: przy okazji włącza się parowanie, para zostaje; przy kanale radiowym innym niż 13 łącze wraca dopiero po końcu tego trybu, do 30 s). W trakcie parowania zmiana mocy jest odrzucana — powtórz po jego końcu. Każde udane parowanie oraz wgranie firmware przez tę stronę też przywracają moc maksymalną.</p>
   </details>
   <div class="row">
     <label for="pwr-sel">Moc</label>
@@ -596,7 +596,7 @@
   <h2>Gdy coś nie działa</h2>
   <details>
     <summary>Parowanie: „nikt nie odpowiedział w 30 s”</summary>
-    <p>Głowica nie weszła w tryb parowania albo jest za daleko. Połóż ją obok dongla i powtórz: przytrzymaj przycisk głowicy, aż dioda zaświeci na <strong>niebiesko</strong> (ok. 3 s; po 1 s zielona = głowica tylko obudzona, żółta = była włączona — w obu przypadkach trzymaj dalej), i dopiero wtedy puść. W <em>Pełnych statystykach</em> linia „Ostatnie parowanie” pokazuje, czy ramki głowicy w ogóle dochodziły (0 = głowica nie była w trybie parowania; „za słabe” = zbliż urządzenia). Jeśli jedno z urządzeń ma starszy firmware (sprzed 25.11.2026), parowanie nie uda się na żadnym kanale — zainstaluj oba.</p>
+    <p>Głowica nie weszła w tryb parowania albo jest za daleko. Połóż ją obok dongla i powtórz: przytrzymaj przycisk głowicy, aż dioda zaświeci na <strong>niebiesko</strong> (ok. 3 s; po 1 s zielona = głowica tylko obudzona, pomarańczowa = była włączona — w obu przypadkach trzymaj dalej), i dopiero wtedy puść. W <em>Pełnych statystykach</em> linia „Ostatnie parowanie” pokazuje, czy ramki głowicy w ogóle dochodziły (0 = głowica nie była w trybie parowania; „za słabe” = zbliż urządzenia). Jeśli jedno z urządzeń ma starszy firmware (sprzed 25.11.2026), parowanie nie uda się na żadnym kanale — zainstaluj oba.</p>
   </details>
   <details>
     <summary>Parowanie: „dwa urządzenia naraz”</summary>
@@ -674,7 +674,7 @@
       <thead><tr><th>Co chcesz zrobić</th><th>Jak</th><th>Dioda przy puszczaniu</th></tr></thead>
       <tbody>
         <tr><td><strong>Włączyć</strong> uśpioną</td><td>przytrzymaj ok. 1 s i puść</td><td><span class="led g" aria-hidden="true"></span>zielona</td></tr>
-        <tr><td><strong>Wyłączyć</strong> (uśpić) włączoną</td><td>przytrzymaj 1–3 s i puść</td><td><span class="led y" aria-hidden="true"></span>żółta</td></tr>
+        <tr><td><strong>Wyłączyć</strong> (uśpić) włączoną</td><td>przytrzymaj 1–3 s i puść</td><td><span class="led y" aria-hidden="true"></span>pomarańczowa</td></tr>
         <tr><td><strong>Sparować</strong></td><td>przytrzymaj 3–10 s i puść (dongle też w trybie parowania)</td><td><span class="led b" aria-hidden="true"></span>niebieska</td></tr>
         <tr><td><strong>Skasować parę</strong></td><td>przytrzymaj 10–20 s, puść, potem w ciągu 5 s naciśnij krótko</td><td><span class="led r" aria-hidden="true"></span>czerwona</td></tr>
       </tbody>
@@ -690,10 +690,10 @@
       <li>Połóż głowicę obok dongla.</li>
       <li>Przytrzymaj przycisk <strong>PAIR</strong> dongla (na płytkach bez PAIR: BOOT). Po 3 s diody TX i RX zaświecą na stałe — <strong>puść</strong>. Diody zaczną migać naprzemiennie.<br>
           <span class="small">BOOT wciśnięty przy podłączaniu USB włącza tryb wgrywania — naciskaj go, gdy dongle już pracuje.</span></li>
-      <li>W ciągu 30 s przytrzymaj przycisk głowicy, aż dioda zaświeci na <strong>niebiesko</strong> (ok. 3 s; po 1 s zielona (była uśpiona) albo żółta (była włączona) — trzymaj dalej) — <strong>puść</strong>.</li>
+      <li>W ciągu 30 s przytrzymaj przycisk głowicy, aż dioda zaświeci na <strong>niebiesko</strong> (ok. 3 s; po 1 s zielona (była uśpiona) albo pomarańczowa (była włączona) — trzymaj dalej) — <strong>puść</strong>.</li>
       <li>Sukces: dioda głowicy świeci 2 s na zielono, obie diody dongla 2 s.</li>
     </ol>
-    <p class="small" style="margin:10px 0 0">Parowanie zaczyna się dopiero po <strong>puszczeniu</strong> przycisku trzymanego 3–10 s. Naciśnięcie krótsze niż 1 s nic nie robi; puszczenie po 1–3 s (żółta dioda) <strong>usypia</strong> włączoną głowicę, więc do parowania trzymaj dalej do niebieskiej. Od 10 do 20 s to kasowanie pary — na głowicy dopiero po potwierdzeniu: po puszczeniu czerwona miga bardzo szybko i w ciągu 5 s trzeba krótko (0,1–1 s) nacisnąć przycisk jeszcze raz. Bez tego albo przy dłuższym naciśnięciu para zostaje (takie naciśnięcie nie uruchamia też parowania). Przycisk trzymany dłużej niż 20 s niczego nie robi (zabezpieczenie przed zaciętym przyciskiem) — wtedy po prostu puść. Do kasowania śpiącą głowicę najpierw obudź przyciskiem (ok. 1 s) i puść: przytrzymanie, które ją budzi, nie skasuje pary.</p>
+    <p class="small" style="margin:10px 0 0">Parowanie zaczyna się dopiero po <strong>puszczeniu</strong> przycisku trzymanego 3–10 s. Naciśnięcie krótsze niż 1 s nic nie robi; puszczenie po 1–3 s (pomarańczowa dioda) <strong>usypia</strong> włączoną głowicę, więc do parowania trzymaj dalej do niebieskiej. Od 10 do 20 s to kasowanie pary — na głowicy dopiero po potwierdzeniu: po puszczeniu czerwona miga bardzo szybko i w ciągu 5 s trzeba krótko (0,1–1 s) nacisnąć przycisk jeszcze raz. Bez tego albo przy dłuższym naciśnięciu para zostaje (takie naciśnięcie nie uruchamia też parowania). Przycisk trzymany dłużej niż 20 s niczego nie robi (zabezpieczenie przed zaciętym przyciskiem) — wtedy po prostu puść. Do kasowania śpiącą głowicę najpierw obudź przyciskiem (ok. 1 s) i puść: przytrzymanie, które ją budzi, nie skasuje pary.</p>
   </div>
 </section>
 
@@ -713,10 +713,10 @@
       <tr><td><span class="led r" aria-hidden="true"></span>czerwona ciągle (przycisk ≥ 10 s)</td><td>puść = prośba o potwierdzenie kasowania pary</td></tr>
       <tr><td><span class="led r blink" aria-hidden="true"></span>czerwona miga bardzo szybko (5 s)</td><td>krótko naciśnij = kasowanie pary; bez naciśnięcia para zostaje</td></tr>
       <tr><td><span class="led r" aria-hidden="true"></span>czerwona ciągle 2 s (po potwierdzeniu)</td><td>para skasowana</td></tr>
-      <tr><td><span class="led y" aria-hidden="true"></span>żółta ciągle (przycisk trzymany 1–3 s)</td><td>puść = uśpienie (wyłączenie) głowicy</td></tr>
-      <tr><td><span class="led y blink" aria-hidden="true"></span>3 pomarańczowe (żółte) mignięcia, potem nic</td><td>głowica zasypia (brak odczytu przez czas czuwania albo wyłączenie przyciskiem)</td></tr>
-      <tr><td><span class="led y blink" aria-hidden="true"></span>żółty błysk co 4 s (w połowie okresu)</td><td>bateria niska: 3,6–3,7 V (ok. 20–30%) — zaplanuj ładowanie. Tylko w spoczynku, nie w czasie ruchu danych; ten sam sygnał w Opto BT</td></tr>
-      <tr><td><span class="led y blink" aria-hidden="true"></span>żółty błysk co 2 s (w połowie okresu)</td><td>bateria słaba: poniżej 3,6 V — naładuj</td></tr>
+      <tr><td><span class="led y" aria-hidden="true"></span>pomarańczowa ciągle (przycisk trzymany 1–3 s)</td><td>puść = uśpienie (wyłączenie) głowicy</td></tr>
+      <tr><td><span class="led y blink" aria-hidden="true"></span>3 pomarańczowe mignięcia, potem nic</td><td>głowica zasypia (brak odczytu przez czas czuwania albo wyłączenie przyciskiem)</td></tr>
+      <tr><td><span class="led y blink" aria-hidden="true"></span>pomarańczowy błysk co 4 s (w połowie okresu)</td><td>bateria niska: 3,6–3,7 V (ok. 20–30%) — zaplanuj ładowanie. Tylko w spoczynku, nie w czasie ruchu danych; ten sam sygnał w Opto BT</td></tr>
+      <tr><td><span class="led y blink" aria-hidden="true"></span>pomarańczowy błysk co 2 s (w połowie okresu)</td><td>bateria słaba: poniżej 3,6 V — naładuj</td></tr>
       <tr><td><span class="led r blink" aria-hidden="true"></span>podwójny czerwony błysk co 2 s</td><td>bateria krytyczna (poniżej ok. 3,45 V, alarm gaśnie dopiero powyżej ok. 3,55 V) — naładuj; poniżej 3,3 V głowica sama zaśnie. Ten sam sygnał co w Opto BT; dongle dodatkowo pokazuje to na diodzie LED_1</td></tr>
       <tr><td><span class="led r blink" aria-hidden="true"></span>5 czerwonych mignięć, potem nic</td><td>akumulator poniżej 3,3 V (tylko na samym akumulatorze, bez kabla USB z komputerem) — ochrona ogniwa, głowica zasypia; naładuj</td></tr>
       <tr><td><span class="led m blink" aria-hidden="true"></span>5 magentowych mignięć (czerwony + niebieski), potem nic</td><td>układ ≥ 85 °C — ochrona przed przegrzaniem; poczekaj, aż ostygnie, obudź przyciskiem 1 s</td></tr>
@@ -750,7 +750,7 @@
   </details>
   <details>
     <summary>Głowica śpi — jak ją obudzić</summary>
-    <p>Włączoną głowicę można też uśpić od razu: przytrzymaj przycisk 1–3 s (żółta) i puść.</p>
+    <p>Włączoną głowicę można też uśpić od razu: przytrzymaj przycisk 1–3 s (pomarańczowa) i puść.</p>
     <p>Gdy przez czas czuwania (domyślnie 1 min, zmiana w zakładce Parowanie i diagnostyka → Ustawienia głowicy → Czas czuwania) program nie odczytuje licznika, głowica mignie 3 razy na pomarańczowo i zaśnie. <strong>Obudzenie: przytrzymaj przycisk głowicy ok. 1 s</strong>, aż dioda zaświeci na zielono, i puść. Krótkie dotknięcie nie budzi (ochrona przed przypadkowym wciśnięciem). Łącze wraca po kilku sekundach. Do parowania: trzymaj dalej — po ok. 3 s dioda zaświeci na niebiesko, wtedy puść.</p>
     <p class="small">Głowica nie zasypia, dopóki program odczytowy wysyła zapytania, zmienia parametry portu albo odbiera dane licznika (sam nasłuch, bez niczego od programu, najwyżej 5 min od otwarcia portu, ostatnich danych lub parametrów portu z programu albo obudzenia głowicy — potem otwórz port ponownie, a śpiącą głowicę obudź przyciskiem), oraz gdy ma kabel USB podłączony do komputera (sama ładowarka USB albo Qi nie blokuje usypiania). Otwarcie portu danych liczy się jak odczyt, ale sam otwarty port bez żadnego ruchu <strong>nie</strong> podtrzymuje głowicy — zaśnie po czasie czuwania, port otwarty czy zamknięty. Śledzenie sygnału na żywo podtrzymuje ją najwyżej 10 min. Dane nadawane przez sam licznik (np. SML co sekundę) przy zamkniętym porcie oraz otwarty port na uśpionym / zamkniętym laptopie zwykle się nie liczą. Gdy głowica śpi, dongle pokazuje „głowica śpi” zamiast błędu łącza, a historia (<code>log</code>) ma wpisy „Glowica zasnela” / „Glowica obudzona”.</p>
     <p class="small">Zapytanie wysłane do śpiącej głowicy kończy się w programie <strong>timeoutem</strong> — po obudzeniu powtórz odczyt (dongle sam odtworzy parametry portu). Program, który pyta licznik rzadziej niż czas czuwania (obojętne, czy trzyma port otwarty, czy zamyka go między odczytami), zastanie głowicę uśpioną — do automatycznych odczytów bez nikogo przy głowicy ustaw czas czuwania „nigdy” i stałe zasilanie kablem USB z komputera.</p>
@@ -779,8 +779,9 @@
 <div class="req">
   <strong>Stan wariantu (sprawdzone / niesprawdzone):</strong>
   <ul>
+    <li><strong>Nowe w mostku z 19.12.2026</strong> (sam program na komputerze, firmware bez zmian): bateria i siła sygnału u góry okna, dymek przy słabej baterii, własne nazwy głowic, parowanie krok po kroku w okienku, „Kopiuj log”, polskie znaki, mniejsza paczka. Sprawdzone na jednym komputerze: parowanie w okienku, nazwa głowicy, połączenie i komenda <code>stan</code>; odczyt Modbus i SML sprawdzony wcześniejszą wersją z tego samego dnia. Nie sprawdzone: dymek o słabej baterii, „Kopiuj log”, skalowanie ekranu 125–175%, start po restarcie Windows, inny komputer.</li>
     <li><strong>Nowe w mostku z 17.12.2026</strong> (sam program na komputerze, firmware bez zmian): ikona przy zegarze zamiast okna na pasku zadań, okno z przyciskami ustawień oraz parowania i usuwania parowania, komunikaty skryptów po polsku, ponowne uruchomienie po awarii (po kilku z rzędu co minutę, z ostrzeżeniem). Sprawdzone na jednym komputerze i jednej głowicy: parowanie z przycisku w oknie, ponowne uruchomienie po wymuszonych awariach. Nie sprawdzone: skalowanie ekranu 125–150%, start po restarcie Windows, inny komputer.</li>
-    <li><strong>Nowe w wydaniu z grudnia 2026 (po 13.12):</strong> poziomy baterii z żółtymi błyskami diody (patrz tabela niżej), znacznik nowego zapytania czeka co najmniej 150 ms od ostatniego zapisu do licznika (mniej przesunięć odpowiedzi), ponawianie usypiania, gdy układ odrzuci zaśnięcie (próba poprawki restartu przy zasypianiu — niepotwierdzona, restart nadal może się zdarzyć). Zainstaluj firmware i nową paczkę mostka, potem sparuj od nowa.</li>
+    <li><strong>Nowe w wydaniu z grudnia 2026 (po 13.12):</strong> poziomy baterii z pomarańczowymi błyskami diody (patrz tabela niżej), znacznik nowego zapytania czeka co najmniej 150 ms od ostatniego zapisu do licznika (mniej przesunięć odpowiedzi), ponawianie usypiania, gdy układ odrzuci zaśnięcie (próba poprawki restartu przy zasypianiu — niepotwierdzona, restart nadal może się zdarzyć). Zainstaluj firmware i nową paczkę mostka, potem sparuj od nowa.</li>
     <li><strong>Nowe w wydaniach z 13.12.2026</strong> (opis przesuniętych odpowiedzi i wymóg z tego punktu zastępuje druga poprawka z 16.12, niżej): czas do uśpienia i czas trzymania przycisku liczone zegarem, który się nie cofa, ochrona przed samoczynnym cofnięciem liczników czasu w układzie ESP32-C6 (mogło restartować głowicę), ustawiona antena wraca po parowaniu, zabezpieczenie przed przypadkowym uśpieniem po błędzie zegara, usunięte komendy testowe <code>!ECHO</code> i <code>!STREAM</code>, a w nowej paczce mostka odrzucanie spóźnionych odpowiedzi licznika. Zainstaluj i firmware (Krok 1), i nową paczkę mostka (Krok 3), potem sparuj od nowa (Krok 4). <strong>Wymagane: czas oczekiwania na odpowiedź w programie licznika co najmniej 2 s</strong> (przy wolnym liczniku: czas jego najdłuższej odpowiedzi i jeszcze 2 s). Jeśli program ponowi zapytanie, zanim licznik zaczął odpowiadać na poprzednie, może dostać odpowiedź na poprzednie jako odpowiedź na nowe — z poprawną sumą kontrolną, więc tego nie zauważy. Tak stało się w teście 15.12; po poprawce tego nie widzieliśmy, ale przy wolnym liczniku nie możemy tego wykluczyć.</li>
     <li><strong>Sprawdzone 14.12.2026</strong> (jedna głowica i komputer, <strong>bez licznika</strong>, mostek 047886a): parowanie, odrzucenie parowania bez przycisku, kasowanie pary, usypianie i budzenie przyciskiem, zasięg ok. 7 m przez dwie ściany i drzwi (moc 9 dBm) z samoczynnym powrotem, wyłączenie i włączenie Bluetooth w komputerze, komendy anteny i mocy w oknie mostka, panel ustawień na tej stronie (odczyt i zapis czasu czuwania). Odczyt licznika przez mostek sprawdziliśmy później (zob. niżej), mostkiem zbudowanym ze źródeł, a nie z gotowej paczki.</li>
     <li><strong>Nowe w Opto BT (druga poprawka z 16.12.2026):</strong> w teście z udawanym licznikiem odpowiadającym po 400 ms i sztucznym zatorem 1,2 s firmware poprzedniego wydania dawał programowi cudzą odpowiedź (20 złych na 200 przy czasie oczekiwania 1 s). Teraz głowica rozpoznaje, że zapytanie utknęło w Bluetooth, czeka na odpowiedź licznika (najwyżej 2 s) i ją odrzuca. Wymaga <strong>nowego firmware głowicy i nowego mostka</strong>; po wgraniu firmware sparuj od nowa. Sprawdzone: w testach z zatorami 0 złych odpowiedzi (część zapytań bez odpowiedzi), na prawdziwym liczniku Modbus 19200 8N2 serie po 3000 odczytów bez błędu (mostek zbudowany ze źródeł). Dodatkowo godzinny test z udawanym licznikiem i testową wersją mostka (sztuczne zatory, licznik milczący lub gubiący odpowiedzi, przerywanie mostka w trakcie odczytu): 13 820 zapytań, 12 244 poprawne odpowiedzi, reszta bez odpowiedzi (także celowo, gdy licznik testowy milczał), 0 złych odpowiedzi, 0 restartów głowicy. Zalecany czas oczekiwania w programie: co najmniej 2 s. Licznik wolniejszy niż czas oczekiwania zachowuje się jak na kablu. Później na wydanym firmware z mostkiem z paczki (74bd71e) sprawdziliśmy DLMS 19200 (16.12, 98 z 98, krótki test) i SML z udawanym licznikiem (17.12, 10 minut, 597 telegramów, 0 błędów). IEC 62056-21 nie był sprawdzany.</li>
@@ -845,8 +846,8 @@
   <h2>Krok 3: program-mostek (Windows)</h2>
   <div class="panel">
     <p>Mostek łączy drugi port pary z głowicą przez Bluetooth. Sam znajduje parę com0com, sam łączy się z głowicą i startuje razem z Windows. Nie wymaga instalowania .NET.</p>
-    <p><a class="btn" href="download/opto-bt-mostek-win-x64.zip" download>Pobierz program-mostek (Windows 64-bit, ok. 76 MB)</a></p>
-    <p class="small">Wersja mostka do pobrania: <strong id="mostek-wersja">2026-12-17 20:22 0053d2c</strong>. Swoją zobaczysz w oknie mostka przy starcie albo po komendzie <code>wersja</code> (mostek bez tej komendy jest starszy). Przy uruchomieniu mostek pyta tę stronę o najnowszy numer i pisze, gdy jest nowsza wersja — sam niczego nie pobiera ani nie instaluje. Żeby to wyłączyć, utwórz pusty plik <code>bez-sprawdzania.txt</code> w folderze <code>%LOCALAPPDATA%\OptoBtBridge</code>.</p>
+    <p><a class="btn" href="download/opto-bt-mostek-win-x64.zip" download>Pobierz program-mostek (Windows 64-bit, ok. 52 MB)</a></p>
+    <p class="small">Wersja mostka do pobrania: <strong id="mostek-wersja">2026-12-19 17:33 851e842</strong>. Swoją zobaczysz w oknie mostka przy starcie albo po komendzie <code>wersja</code> (mostek bez tej komendy jest starszy). U góry okna widać baterię i siłę sygnału połączonej głowicy (odczyt przy połączeniu, a w czasie pracy programu licznika co kilka minut), a przy słabej baterii pokaże się dymek przy zegarze. Przy uruchomieniu mostek pyta tę stronę o najnowszy numer i pisze, gdy jest nowsza wersja — sam niczego nie pobiera ani nie instaluje. Żeby to wyłączyć, utwórz pusty plik <code>bez-sprawdzania.txt</code> w folderze <code>%LOCALAPPDATA%\OptoBtBridge</code>.</p>
     <p><strong>Instalacja (raz):</strong></p>
     <ol class="steps">
       <li>Najpierw Krok 1 (firmware BT w głowicy) i Krok 2 (com0com).</li>
@@ -857,7 +858,7 @@
     <p><strong>Codzienne użycie:</strong></p>
     <ol class="steps">
       <li>Jeśli dioda głowicy nie błyska, obudź ją przyciskiem (ok. 1 s; włączoną takie przytrzymanie usypia). Przyłóż ją do licznika.</li>
-      <li>Otwórz okno mostka (kliknij jego ikonę przy zegarze, czasem pod strzałką ^: zielona kropka = połączony, szara = czeka) i poczekaj, aż pojawi się w nim <strong>„Most dziala”</strong> (zwykle kilka–kilkanaście sekund). Jeśli program miał port otwarty wcześniej i nie ma danych, zamknij w nim port i otwórz ponownie.</li>
+      <li>Otwórz okno mostka (kliknij jego ikonę przy zegarze, czasem pod strzałką ^: zielona kropka = połączony, szara = czeka) i poczekaj, aż pojawi się w nim <strong>„Most działa”</strong> (zwykle kilka–kilkanaście sekund). Jeśli program miał port otwarty wcześniej i nie ma danych, zamknij w nim port i otwórz ponownie.</li>
       <li>W programie licznika wybierz <strong>pierwszy port pary</strong> (w przykładzie <strong>COM40</strong>). Drugi (COM41) zajmuje mostek. Który port wybrać, jest też napisane w oknie mostka. <strong>Ustaw w programie czas oczekiwania na odpowiedź co najmniej 2 s</strong> — krótszy może spowodować przyjęcie odpowiedzi na poprzednie zapytanie (szczegóły wyżej w „Stan wariantu”).</li>
       <li>Prędkość i parzystość mostek przekazuje z programu licznika do głowicy; liczby bitów stopu zwykle nie trzeba poprawiać.</li>
     </ol>
@@ -866,24 +867,24 @@
     <div class="table-wrap"><table>
       <thead><tr><th>Komunikat</th><th>Co zrobić</th></tr></thead>
       <tbody>
-        <tr><td>Czekam na glowice</td><td>obudź głowicę przyciskiem; sprawdź, czy na liście „Głowica” u góry okna nie jest wybrana inna; sprawdź, czy nie jest za daleko albo połączona z innym urządzeniem</td></tr>
+        <tr><td>Czekam na głowicę</td><td>obudź głowicę przyciskiem; sprawdź, czy na liście „Głowica” u góry okna nie jest wybrana inna; sprawdź, czy nie jest za daleko albo połączona z innym urządzeniem</td></tr>
         <tr><td>Windows nie ma sparowania</td><td>uruchom <code>Sparuj.cmd</code></td></tr>
-        <tr><td>Nie znaleziono pary portow com0com</td><td>wykonaj Krok 2</td></tr>
-        <tr><td>Blad portu mostka</td><td>inny program zajął drugi port pary — zamknij go; mostek spróbuje ponownie sam</td></tr>
-        <tr><td>Glowica nie odpowiada / Brak serwisu NUS / Brak charakterystyk</td><td>poczekaj chwilę — mostek spróbuje ponownie (możliwa przyczyna: słaby sygnał, przysuń głowicę); jeśli komunikat wraca blisko komputera, sprawdź, czy głowica ma firmware BT (Krok 1), i uruchom <code>Sparuj.cmd</code> jeszcze raz</td></tr>
-        <tr><td>Kilka nieudanych polaczen … przerwa 100 s</td><td>mostek daje głowicy zasnąć; poczekaj. Jeśli zasnęła, obudź ją — nowszy mostek zauważy to i połączy się od razu</td></tr>
-        <tr><td>dane od programu czekaly … nie wyslane do licznika</td><td>połączenie było chwilowo zajęte (np. komenda <code>log</code>) i zapytanie się zestarzało — powtórz odczyt</td></tr>
-        <tr><td>program je ponowil — stare nie wyslane do licznika<br>program ponowil zapytanie w czasie zapisu !Q</td><td>nic nie rób: program wysłał to samo zapytanie drugi raz, zanim pierwsze wyszło z komputera, więc mostek pominął starsze, a do licznika idzie nowsze. Jeśli komunikat zdarza się często, zwiększ w programie czas oczekiwania na odpowiedź. Po zapisie do licznika bez odpowiedzi sprawdź odczytem, czy się wykonał, zanim go powtórzysz</td></tr>
-        <tr><td>BLE: … (Bluetooth w komputerze wylaczony?)</td><td>włącz Bluetooth w Windows; mostek połączy się sam</td></tr>
-        <tr><td>Odrzucono spozniona odpowiedz…</td><td>normalne: odpowiedź licznika przyszła po czasie i mostek nie przepuścił jej do programu; jeśli zdarza się często, zwiększ w programie czas oczekiwania na odpowiedź do co najmniej 2 s</td></tr>
-        <tr><td>UWAGA: zapis … trwal N ms</td><td>zator zapisu przez Bluetooth po stronie komputera (w naszych testach braki odpowiedzi z tego powodu średnio raz na 26 minut, 1-1,5 s); nie jest to awaria — ustaw w programie licznika czas oczekiwania co najmniej 2 s</td></tr>
-        <tr><td>UWAGA: pierwsza odpowiedz po N ms</td><td>odpowiedź przyszła później niż po 0,5 s: zator zapisu przez Bluetooth albo po prostu wolny licznik lub długa odpowiedź; czas oczekiwania w programie ma być wyraźnie dłuższy niż N</td></tr>
+        <tr><td>Nie znaleziono pary portów com0com</td><td>wykonaj Krok 2</td></tr>
+        <tr><td>Błąd portu mostka</td><td>inny program zajął drugi port pary — zamknij go; mostek spróbuje ponownie sam</td></tr>
+        <tr><td>Głowica nie odpowiada / Nie można połączyć z OptoBT-XXXX</td><td>jeśli głowica była parowana na innym komputerze, sparuj ją od nowa (<code>Sparuj.cmd</code>) — pamięta tylko jeden komputer, a lista głowic w oknie mostka tego nie sprawdza. W innym przypadku poczekaj chwilę — mostek spróbuje ponownie (możliwa przyczyna: słaby sygnał, przysuń głowicę); jeśli komunikat wraca blisko komputera, sprawdź, czy głowica ma firmware BT (Krok 1), i uruchom <code>Sparuj.cmd</code> jeszcze raz</td></tr>
+        <tr><td>Kilka nieudanych połączeń … przerwa 100 s</td><td>mostek daje głowicy zasnąć; poczekaj. Jeśli zasnęła, obudź ją — nowszy mostek zauważy to i połączy się od razu</td></tr>
+        <tr><td>dane od programu czekały … nie wysłane do licznika</td><td>połączenie było chwilowo zajęte (np. komenda <code>log</code>) i zapytanie się zestarzało — powtórz odczyt</td></tr>
+        <tr><td>program je ponowił — stare nie wysłane do licznika<br>program ponowił zapytanie w czasie zapisu !Q</td><td>nic nie rób: program wysłał to samo zapytanie drugi raz, zanim pierwsze wyszło z komputera, więc mostek pominął starsze, a do licznika idzie nowsze. Jeśli komunikat zdarza się często, zwiększ w programie czas oczekiwania na odpowiedź. Po zapisie do licznika bez odpowiedzi sprawdź odczytem, czy się wykonał, zanim go powtórzysz</td></tr>
+        <tr><td>BLE: … (Bluetooth w komputerze wyłączony?)</td><td>włącz Bluetooth w Windows; mostek połączy się sam</td></tr>
+        <tr><td>Odrzucono spóźnioną odpowiedź…</td><td>normalne: odpowiedź licznika przyszła po czasie i mostek nie przepuścił jej do programu; jeśli zdarza się często, zwiększ w programie czas oczekiwania na odpowiedź do co najmniej 2 s</td></tr>
+        <tr><td>UWAGA: zapis … trwał N ms</td><td>zator zapisu przez Bluetooth po stronie komputera (w naszych testach braki odpowiedzi z tego powodu średnio raz na 26 minut, 1-1,5 s); nie jest to awaria — ustaw w programie licznika czas oczekiwania co najmniej 2 s</td></tr>
+        <tr><td>UWAGA: pierwsza odpowiedź po N ms</td><td>odpowiedź przyszła później niż po 0,5 s: zator zapisu przez Bluetooth albo po prostu wolny licznik lub długa odpowiedź; czas oczekiwania w programie ma być wyraźnie dłuższy niż N</td></tr>
         <tr><td>UWAGA: znacznik !Q: odrzucono N B …</td><td>normalne: mostek odrzucił spóźnioną odpowiedź na poprzednie zapytanie, żeby nie trafiła do nowego</td></tr>
         <tr><td>Znacznik zapytania nie wraca…</td><td>mostek działa dalej, tylko bez odrzucania spóźnionych odpowiedzi; uruchom ponownie głowicę (uśpij i obudź przyciskiem)</td></tr>
         <tr><td>Program licznika nie odbiera danych</td><td>normalne, gdy program ma zamknięty port, a licznik sam nadaje</td></tr>
       </tbody>
     </table></div>
-    <p class="small" style="margin:10px 0 0">Komunikaty są też w pliku <code>%LOCALAPPDATA%\OptoBtBridge\mostek.log</code>. Po awarii mostek uruchamia się ponownie sam. Zamknięcie okna tylko je chowa; po „Zakoncz mostek” z menu ikony (prawy przycisk) uruchom <code>Zainstaluj.cmd</code> z rozpakowanej paczki albo zaloguj się do Windows od nowa.</p>
+    <p class="small" style="margin:10px 0 0">Komunikaty są też w pliku <code>%LOCALAPPDATA%\OptoBtBridge\mostek.log</code>. Po awarii mostek uruchamia się ponownie sam. Zamknięcie okna tylko je chowa; po „Zakończ mostek” z menu ikony (prawy przycisk) uruchom <code>Zainstaluj.cmd</code> z rozpakowanej paczki albo zaloguj się do Windows od nowa.</p>
     <p class="small" style="margin:10px 0 0">Odinstalowanie: <code>Odinstaluj.cmd</code>. Gdy program licznika tylko słucha i niczego nie wysyła, głowica może po kilku minutach zasnąć. Program, który zostawia port otwarty, może nie pozwalać jej zasnąć — rozłączaj się po odczycie.</p>
   </div>
 </section>
@@ -891,11 +892,11 @@
 <section class="info">
   <h2>Krok 4: parowanie głowicy z komputerem</h2>
   <div class="panel">
-    <p>Najprościej: w oknie mostka kliknij <strong>Sparuj głowicę</strong> (albo uruchom <code>Sparuj.cmd</code> z paczki, Krok 3) i postępuj według napisów. <strong>Usuń parowanie</strong> usuwa sparowanie z komputera (głowica nie jest do tego potrzebna). <strong>Usuń parowanie</strong> bez nazwy usuwa z komputera parowania wszystkich głowic <code>OptoBT</code>; parowanie usuwa i dodaje tylko głowicę, którą znajdzie (gdy widzi dwie, niczego nie zmienia). Przy parowaniu: naciśnij klawisz — skrypt zamknie mostek i usunie stare sparowanie w Windows. Dopiero gdy o to poprosi, przytrzymaj przycisk głowicy 3–10 s (żółta, potem <strong>niebieska</strong>), puść i naciśnij klawisz. Okno parowania trwa 60 s. Po zamknięciu okienka w połowie mostek włączy się sam po kilku sekundach; stare parowanie mogło już zostać usunięte — wtedy uruchom parowanie jeszcze raz.</p>
+    <p>Najprościej: w oknie mostka kliknij <strong>Sparuj głowicę</strong> — otworzy się okienko, które prowadzi krok po kroku. Zapas: <code>Sparuj.cmd</code> z paczki (Krok 3), czarne okno opisane dalej. Przycisk <strong>Nazwij</strong> nadaje głowicy własną nazwę, a <strong>Kopiuj log</strong> kopiuje komunikaty do wysłania przy problemie. <strong>Usuń parowanie</strong> usuwa sparowanie z komputera (głowica nie jest do tego potrzebna). <strong>Usuń parowanie</strong> bez nazwy usuwa z komputera parowania wszystkich głowic <code>OptoBT</code>; parowanie usuwa i dodaje tylko głowicę, którą znajdzie (gdy widzi dwie, niczego nie zmienia). Przy parowaniu: naciśnij klawisz — skrypt zamknie mostek i usunie stare sparowanie w Windows. Dopiero gdy o to poprosi, przytrzymaj przycisk głowicy 3–10 s (pomarańczowa, potem <strong>niebieska</strong>), puść i naciśnij klawisz. Okno parowania trwa 60 s. Po zamknięciu okienka w połowie mostek włączy się sam po kilku sekundach; stare parowanie mogło już zostać usunięte — wtedy uruchom parowanie jeszcze raz.</p>
     <ol class="steps">
       <li>Sukces: dioda głowicy świeci <strong>2 s na zielono</strong>. Czerwone miganie oznacza, że się nie udało — uruchom skrypt jeszcze raz. Sam napis „Sparowane” w Windows nie wystarcza.</li>
       <li>Kilka głowic: na liście <strong>Głowica</strong> u góry okna mostka wybierz jedną — mostek łączy się tylko z nią, a przyciski parowania dotyczą tylko jej. „automatycznie” oznacza dowolną sparowaną z tym komputerem. Nowa głowica pojawia się na liście, gdy mostek ją usłyszy, szukając połączenia. Gdy komputer ma sparowanych kilka głowic, przed parowaniem trzeba wybrać jedną z listy. Ze skryptu: <code>Sparuj.cmd OptoBT-1234</code>.</li>
-      <li>Głowica przyjmuje nowe parowanie <strong>tylko po naciśnięciu przycisku</strong> i pamięta <strong>jeden</strong> komputer: udane parowanie z nowym usuwa poprzedni. Jeśli w pobliżu działa mostek na poprzednim komputerze, zakończ go na czas parowania (prawy przycisk na ikonie przy zegarze, „Zakoncz mostek”).</li>
+      <li>Głowica przyjmuje nowe parowanie <strong>tylko po naciśnięciu przycisku</strong> i pamięta <strong>jeden</strong> komputer: udane parowanie z nowym usuwa poprzedni. Jeśli w pobliżu działa mostek na poprzednim komputerze, zakończ go na czas parowania (prawy przycisk na ikonie przy zegarze, „Zakończ mostek”).</li>
       <li>Po aktualizacji firmware głowicy sparuj raz od nowa — usuwa to sparowania zapisane przez starszą wersję.</li>
     </ol>
     <p class="small" style="margin:10px 0 0">Bez skryptu: usuń stare urządzenie <code>OptoBT-…</code> w Windows, otwórz okno parowania przyciskiem, potem Ustawienia → Bluetooth i urządzenia → Dodaj urządzenie → Bluetooth. Sam kreator Ustawień Windows nie był testowany.</p>
@@ -929,7 +930,7 @@
     <p>Ustawianie głowicy:</p>
     <ol class="steps">
       <li>Głowica musi być już <strong>sparowana z tym komputerem</strong> (Krok 4).</li>
-      <li><strong>Zakończ mostek</strong> (prawy przycisk na ikonie przy zegarze, „Zakoncz mostek”) — głowica obsługuje tylko jedno połączenie naraz.</li>
+      <li><strong>Zakończ mostek</strong> (prawy przycisk na ikonie przy zegarze, „Zakończ mostek”) — głowica obsługuje tylko jedno połączenie naraz.</li>
       <li>Jeśli dioda głowicy nie błyska, obudź ją przyciskiem (ok. 1 s; włączoną takie przytrzymanie usypia). Kliknij <strong>Połącz z głowicą</strong> i wybierz z listy <code>OptoBT-…</code>.</li>
       <li>Wybierz ustawienie i kliknij <strong>Zapisz</strong> obok niego. Głowica pamięta je po wyłączeniu.</li>
       <li>Kliknij <strong>Rozłącz</strong> i uruchom z powrotem mostek (<code>Zainstaluj.cmd</code> z rozpakowanej paczki), żeby czytać licznik.</li>
@@ -998,7 +999,7 @@
       <thead><tr><th>Co chcesz zrobić</th><th>Jak</th><th>Dioda przy puszczaniu</th></tr></thead>
       <tbody>
         <tr><td><strong>Obudzić</strong> uśpioną</td><td>przytrzymaj ok. 1 s i puść</td><td><span class="led g" aria-hidden="true"></span>zielona</td></tr>
-        <tr><td><strong>Uśpić</strong> włączoną</td><td>przytrzymaj 1–3 s i puść (przy kablu USB komputera i w oknie parowania pominięte)</td><td><span class="led y" aria-hidden="true"></span>żółta</td></tr>
+        <tr><td><strong>Uśpić</strong> włączoną</td><td>przytrzymaj 1–3 s i puść (przy kablu USB komputera i w oknie parowania pominięte)</td><td><span class="led y" aria-hidden="true"></span>pomarańczowa</td></tr>
         <tr><td><strong>Sparować</strong> (okno 60 s)</td><td>przytrzymaj 3–10 s i puść</td><td><span class="led b" aria-hidden="true"></span>niebieska</td></tr>
         <tr><td><strong>Skasować parę</strong></td><td>przytrzymaj 10–20 s, puść, potem w ciągu 5 s naciśnij krótko</td><td><span class="led r" aria-hidden="true"></span>czerwona</td></tr>
       </tbody>
@@ -1015,9 +1016,9 @@
         <tr><td><span class="led r blink" aria-hidden="true"></span>czerwona miga bardzo szybko (5 s)</td><td>prośba o potwierdzenie kasowania pary: krótko naciśnij; bez naciśnięcia para zostaje</td></tr>
         <tr><td><span class="led r" aria-hidden="true"></span>czerwona ciągle 2 s</td><td>para skasowana</td></tr>
         <tr><td><span class="led r blink" aria-hidden="true"></span>podwójny czerwony błysk co 2 s</td><td>bateria krytyczna (poniżej ok. 3,45 V, alarm gaśnie dopiero powyżej ok. 3,55 V) — naładuj; poniżej 3,3 V głowica sama zaśnie</td></tr>
-        <tr><td><span class="led y blink" aria-hidden="true"></span>3 żółte mignięcia, potem nic</td><td>głowica zasypia (czas czuwania albo przycisk)</td></tr>
-        <tr><td><span class="led y blink" aria-hidden="true"></span>żółty błysk co 4 s (w połowie okresu)</td><td>bateria niska: 3,6–3,7 V (ok. 20–30%) — zaplanuj ładowanie. Tylko w spoczynku, nie w czasie ruchu danych</td></tr>
-        <tr><td><span class="led y blink" aria-hidden="true"></span>żółty błysk co 2 s (w połowie okresu)</td><td>bateria słaba: poniżej 3,6 V — naładuj</td></tr>
+        <tr><td><span class="led y blink" aria-hidden="true"></span>3 pomarańczowe mignięcia, potem nic</td><td>głowica zasypia (czas czuwania albo przycisk)</td></tr>
+        <tr><td><span class="led y blink" aria-hidden="true"></span>pomarańczowy błysk co 4 s (w połowie okresu)</td><td>bateria niska: 3,6–3,7 V (ok. 20–30%) — zaplanuj ładowanie. Tylko w spoczynku, nie w czasie ruchu danych</td></tr>
+        <tr><td><span class="led y blink" aria-hidden="true"></span>pomarańczowy błysk co 2 s (w połowie okresu)</td><td>bateria słaba: poniżej 3,6 V — naładuj</td></tr>
         <tr><td><span class="led r blink" aria-hidden="true"></span>5 czerwonych mignięć, potem nic</td><td>akumulator poniżej 3,3 V (tylko na samym akumulatorze, bez kabla USB z komputerem) — ochrona ogniwa, głowica zasypia; naładuj</td></tr>
         <tr><td><span class="led m blink" aria-hidden="true"></span>5 magentowych mignięć, potem nic</td><td>układ ≥ 85 °C — ochrona przed przegrzaniem; po ostygnięciu obudź przyciskiem</td></tr>
       </tbody>
@@ -2195,7 +2196,7 @@
     $("pair-count-desc").hidden = true;
     let msg;
     if (ok) msg = "Sparowano! Dioda głowicy świeci 2 s na zielono.";
-    else if (/nikt nie odpowiedzial/.test(text)) msg = "Głowica nie odpowiedziała w 30 s. Połóż ją obok dongla i spróbuj ponownie — przytrzymaj przycisk głowicy, aż dioda zaświeci na niebiesko (ok. 3 s; po 1 s zielona = tylko obudzenie, żółta = puszczenie by ją uśpiło — trzymaj dalej), i puść. Jeśli nadal się nie udaje, sprawdź, czy oba urządzenia mają ten sam firmware (zakładka Instalacja).";
+    else if (/nikt nie odpowiedzial/.test(text)) msg = "Głowica nie odpowiedziała w 30 s. Połóż ją obok dongla i spróbuj ponownie — przytrzymaj przycisk głowicy, aż dioda zaświeci na niebiesko (ok. 3 s; po 1 s zielona = tylko obudzenie, pomarańczowa = puszczenie by ją uśpiło — trzymaj dalej), i puść. Jeśli nadal się nie udaje, sprawdź, czy oba urządzenia mają ten sam firmware (zakładka Instalacja).";
     else if (/dwa urzadzenia/.test(text)) msg = "W pobliżu parowało się drugie urządzenie. Odsuń je i spróbuj ponownie.";
     else if (/przerwane/.test(text)) msg = "Parowanie przerwane.";
     else if (/brak wyniku/.test(text)) msg = "Dongle nie podał wyniku parowania. Sprawdź kafelek „Para” (odświeżany za chwilę); jeśli nadal brak pary, spróbuj ponownie.";
