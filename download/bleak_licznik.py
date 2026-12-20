@@ -2,8 +2,8 @@
 Wymaga: Python 3.10+, `pip install bleak`, Windows 10/11 z Bluetooth LE i WCZESNIEJSZEGO sparowania Windows z glowica
 (w oknie mostka przycisk "Sparuj glowice", przycisk glowicy 3-10 s; potem ZAKONCZ mostek z menu ikony - glowica
 laczy sie tylko z jednym programem naraz).
-Firmware wymaga szyfrowanego laczenia: bez sparowania zapisy koncza sie bledem INSUFFICIENT_AUTHEN. Glowica po obudzeniu zasypia po 60 s
-bez polaczenia - paruj i uruchamiaj skrypt od razu po obudzeniu. Komendy !FMT, !INFO, !COUNT idą na charakterystyke CTL, odpowiedzi na EVT.
+Firmware wymaga szyfrowanego laczenia: bez sparowania zapisy koncza sie bledem INSUFFICIENT_AUTHEN. Glowica po obudzeniu zasypia (domyslnie po 60 s
+bez polaczenia) - paruj i uruchamiaj skrypt od razu po obudzeniu. Komendy !FMT, !INFO, !COUNT idą na charakterystyke CTL, odpowiedzi na EVT.
 
   python bleak_licznik.py sml [sekundy]       - nasluch telegramow SML (9600 8N1), liczy poprawne telegramy (CRC) i odstepy
   python bleak_licznik.py modbus [adres] [n] [N2|E1|..] - zapytania Modbus RTU (19200, domyslnie 8E1; funkcja 3, rejestry 0..n-1)

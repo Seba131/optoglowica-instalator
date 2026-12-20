@@ -115,6 +115,11 @@
     white-space: nowrap;
   }
   nav.tabs button[aria-selected="true"] { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+  /* na telefonie menu zakładek nie jest przyklejone - zajmowałoby dużą część ekranu */
+  @media (max-width: 480px) {
+    nav.tabs { position: static; }
+    nav.tabs button { padding: 7px 12px; font-size: .9rem; }
+  }
   section.tab { display: none; padding-top: 22px; }
   section.tab.active { display: block; }
 
@@ -155,7 +160,7 @@
   }
   section.info { margin: 26px 0; }
   section.info h2 { font-size: 1.2rem; margin: 0 0 8px; }
-  code, kbd { background: var(--code-bg); padding: 1px 6px; border-radius: 4px; font-size: .92em; font-family: ui-monospace, Consolas, monospace; }
+  code, kbd { background: var(--code-bg); padding: 1px 6px; border-radius: 4px; font-size: .92em; font-family: ui-monospace, Consolas, monospace; overflow-wrap: break-word; }
   details { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; margin-bottom: 10px; }
   summary { cursor: pointer; font-weight: 600; }
   details > :last-child { margin-bottom: 0; }
@@ -779,7 +784,7 @@
 <div class="req">
   <strong>Stan wariantu (sprawdzone / niesprawdzone):</strong>
   <ul>
-    <li><strong>Obsługa przycisku w Opto BT: firmware 4cb70ec (20.12.2026; mostek bez zmian).</strong> Naciśnięcie liczy się dopiero po 50 ms stałego sygnału, więc chwilowe zakłócenie na przycisku nie przerywa usypiania, a krótki brak styku nie jest puszczeniem. Gdy samoczynne zasypianie przerwie samo nowe połączenie Bluetooth, głowica próbuje zasnąć ponownie po ok. 20 s. Głowica WiFi i dongle nie mają zmian w kodzie, ale zainstaluj je razem, żeby miały tę samą wersję. Sprawdzone 20.12 na jednym komputerze. Na tej wersji: WiFi przez dongle — SML 30 telegramów na 30 bez błędu i Modbus 3045 odpowiedzi bez błędu (ok. 1,5 min); BT — parowanie, połączenie i odcięcie słabej baterii (z zasilaczem zamiast akumulatora). Na wersji z tym samym kodem BT (inny numer): sen przyciskiem i budzenie, przerwanie zasypiania, okno parowania, anulowanie kasowania pary (bez potwierdzenia para zostaje), sen po zamknięciu programu przy stałym SML, odczyt Modbus i SML. <strong>Nie sprawdzone:</strong> ponowienie snu po 20 s, kasowanie pary z potwierdzeniem na tym kodzie, prąd w uśpieniu.</li>
+    <li><strong>Obsługa przycisku w Opto BT: firmware 4cb70ec (20.12.2026; mostek bez zmian).</strong> Naciśnięcie liczy się dopiero po 50 ms stałego sygnału, więc chwilowe zakłócenie na przycisku nie przerywa usypiania, a krótki brak styku nie jest puszczeniem. Gdy samoczynne zasypianie przerwie samo nowe połączenie Bluetooth, głowica próbuje zasnąć ponownie po ok. 20 s. Głowica WiFi i dongle nie mają zmian w kodzie, ale zainstaluj je razem, żeby miały tę samą wersję. Sprawdzone 20.12 na jednym komputerze. Na tej wersji: WiFi przez dongle — SML 30 telegramów na 30 bez błędu i Modbus 3045 odpowiedzi bez błędu (ok. 1,5 min); BT — parowanie, połączenie i odcięcie słabej baterii (z zasilaczem zamiast akumulatora). Na wersji z tym samym kodem BT (inny numer): sen przyciskiem i budzenie, przerwanie zasypiania (udana druga próba; pierwsza niejednoznaczna), okno parowania, anulowanie kasowania pary (bez potwierdzenia para zostaje), sen po zamknięciu programu przy stałym SML, odczyt Modbus i SML. <strong>Nie sprawdzone:</strong> ponowienie snu po 20 s, kasowanie pary z potwierdzeniem na tym kodzie, prąd w uśpieniu.</li>
     <li><strong>Drobne poprawki z przeglądów: firmware 750748d (WiFi, dongle i BT) i mostek 750748d (20.12.2026).</strong> Głowica BT: krótkie naciśnięcie przycisku w czasie mrugania przed samoczynnym snem przerywa zasypianie, po przerwaniu czas czuwania liczy się od nowa; połączenie, które zniknęło bez zgłoszenia, jest porzucane. Dongle: komendy diagnostyczne wykonywane po jednej. Mostek i instalator: drobne poprawki komunikatów i obsługi błędów. Głowica WiFi nie ma zmian w kodzie, ale zainstaluj ją razem z donglem, żeby miały tę samą wersję. Sprawdzone 20.12 na jednym komputerze: parowanie WiFi, cztery cykle snu i obudzenia WiFi, przerwanie zasypiania BT przyciskiem, sen i budzenie BT, cztery komendy skanu kanałów wklejone naraz w donglu oraz odczyt Modbus i SML (WiFi i BT). Nie sprawdzone: porzucanie znikniętego połączenia, komunikaty błędów instalatora na prawdziwej instalacji, parowanie BT od nowa i odcięcie słabej baterii na tym firmware (oba sprawdzone później tego dnia — odcięcie na 4cb70ec), prąd w uśpieniu.</li>
     <li><strong>Nowe w mostku 71351e7 (20.12.2026, firmware bez zmian):</strong> okienko parowania nie zaznacza po cichu innej głowicy, gdy wybrana automatycznie wyjdzie z trybu parowania, a „Odśwież listę” zachowuje ręczny wybór; mostek nie łączy się z głowicą w trybie parowania (prawdopodobnie stąd część wcześniejszych komunikatów „brak serwisu NUS” — niepotwierdzone); komunikat „brak serwisu NUS” podaje też, co zwrócił Windows. Sprawdzone na jednym komputerze: oba zachowania okienka (relacja z testu), pomijanie głowicy w trybie parowania i powrót połączenia (5 razy, jedna głowica), parowanie oraz odczyt Modbus i SML. Nie sprawdzone na tej wersji: dwie głowice naraz w trybie parowania.</li>
     <li><strong>Parowanie bez zgadywania z listy (firmware BT 70e3088 i mostek a6276dd, 20.12.2026):</strong> głowica w trybie parowania ogłasza to przez Bluetooth, a okienko parowania samo ją wybiera. Sprawdzone 20.12 na jednym komputerze i trzech głowicach: automatyczny wybór dwóch głowic z nowym firmware (mostek 70e3088, także gdy był połączony z inną, i a6276dd, który różni się tylko odświeżeniem listy po sparowaniu — samego odświeżenia nie potwierdziliśmy), dwie naraz w trybie parowania (nic nie jest zaznaczane), ręczny wybór głowicy ze starszym firmware. <strong>W czasie testów zdarzało się kilka razy, na różnych głowicach,</strong> że połączenie zwracało „brak serwisu NUS”, a dwa parowania z wyborem ręcznym się nie udały (kod Windows: Failed). Zwykle pomagała ponowna próba. Prawdopodobnie (niepotwierdzone) część tych przypadków to otwarte okno parowania w głowicy, która wtedy rozłącza już sparowany komputer — odczekaj minutę; przynajmniej jeden przypadek pozostaje niewyjaśniony. Później tego dnia odczyt Modbus i SML przez mostek na 70e3088 się udał; testów usypiania na 70e3088 nie powtarzaliśmy (kod usypiania bez zmian od fdc3ab2).</li>
@@ -925,7 +930,7 @@
     <p><a class="btn secondary" href="download/bleak_licznik.py" download>Pobierz bleak_licznik.py</a></p>
     <ol class="steps">
       <li>Zainstaluj Pythona 3.10 lub nowszego i biblioteki: <code>pip install bleak</code>.</li>
-      <li>Połóż głowicę na liczniku. Obudzona głowica bez połączenia zasypia po 60 s — uruchom skrypt zaraz po obudzeniu. W katalogu ze skryptem: <code>python bleak_licznik.py sml 30</code> — nasłuch telegramów SML (9600 8N1) przez 30 s; skrypt zlicza telegramy z poprawną sumą CRC.</li>
+      <li>Połóż głowicę na liczniku. Obudzona głowica bez połączenia zasypia po czasie czuwania (domyślnie 60 s) — uruchom skrypt zaraz po obudzeniu. W katalogu ze skryptem: <code>python bleak_licznik.py sml 30</code> — nasłuch telegramów SML (9600 8N1) przez 30 s; skrypt zlicza telegramy z poprawną sumą CRC.</li>
       <li>Inne tryby: <code>modbus [adres] [n]</code> (19200, domyślnie 8E1), <code>dlms [n]</code> (SNRM → UA, 19200 8N1), <code>surowy [baud] [sek]</code> (tylko liczy bajty).</li>
     </ol>
     <p class="small">Skrypt tylko czyta i pyta, nic nie zmienia poza formatem UART głowicy. Telegramy SML zaczynają się od bajtów <code>1B 1B 1B 1B 01 01 01 01</code>.</p>
