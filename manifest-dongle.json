@@ -1,6 +1,6 @@
 {
   "name": "Dongle USB optogłowicy (ESP32-S3)",
-  "version": "750748d (2026-12-20)",
+  "version": "4cb70ec (2026-12-20)",
   "new_install_prompt_erase": true,
   "new_install_improv_wait_time": 0,
   "builds": [
@@ -8,7 +8,7 @@
       "chipFamily": "ESP32-S3",
       "parts": [
         {
-          "path": "firmware/dongle-s3.bin?v=750748d",
+          "path": "firmware/dongle-s3.bin?v=4cb70ec",
           "offset": 0
         }
       ]
