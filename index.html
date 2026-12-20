@@ -315,7 +315,7 @@
 </div>
 
 <div class="note">
-  <strong>Aktualne wydanie: 20.12.2026</strong> — firmware Opto BT <code>ac41e48</code> i nowa paczka mostka (świeższy odczyt baterii, drobne poprawki z przeglądu); głowica WiFi i dongle bez zmian, <code>4cb70ec</code> (aktualizuj je razem). Opto BT: <strong>parowanie bez zgadywania z listy</strong> — przytrzymaj przycisk 3–10 s na wybranej głowicy, a okienko parowania samo ją wybierze (firmware BT <code>70e3088</code> lub nowszy). Pobierz paczkę i uruchom <code>Zainstaluj.cmd</code> (parowanie zostaje); po instalacji firmware BT sparuj od nowa.
+  <strong>Aktualne wydanie: 20.12.2026</strong> — firmware <code>05aa2b6</code> (WiFi, dongle i Opto BT): zabezpieczenie i diagnostyka przy zasypianiu; paczka mostka <code>ec7a108</code> bez zmian. Głowicę WiFi i dongle aktualizuj razem. Opto BT: <strong>parowanie bez zgadywania z listy</strong> — przytrzymaj przycisk 3–10 s na wybranej głowicy, a okienko parowania samo ją wybierze (firmware BT <code>70e3088</code> lub nowszy). Pobierz paczkę i uruchom <code>Zainstaluj.cmd</code> (parowanie zostaje); po instalacji firmware BT sparuj od nowa.
 </div>
 
 <div class="grid">
@@ -330,7 +330,7 @@
       <li>Odłącz i podłącz USB. Dioda głowicy co 2 s krótko błyska — głowica działa (sam czerwony błysk = jeszcze bez pary; zielony i zaraz po nim czerwony = para jest, ale brak łącza). Na akumulatorze, bez kabla do komputera i bez odczytu, głowica zasypia po 1 min (dioda gaśnie) — obudzisz ją, przytrzymując przycisk ok. 1 s.</li>
     </ol>
     <div class="actions">
-      <esp-web-install-button manifest="manifest-opto.json?v=4cb70ec">
+      <esp-web-install-button manifest="manifest-opto.json?v=05aa2b6">
         <button slot="activate" class="btn">Zainstaluj optogłowicę</button>
         <span slot="unsupported" class="status">Ta przeglądarka nie obsługuje instalacji. Użyj Chrome lub Edge.</span>
         <span slot="not-allowed" class="status">Strona musi być otwarta przez https.</span>
@@ -352,7 +352,7 @@
     <div class="actions">
       <button class="btn secondary" id="dongle-prep">Krok 1: przełącz dongle w tryb wgrywania</button>
       <div class="status" id="dongle-prep-status" aria-live="polite"></div>
-      <esp-web-install-button manifest="manifest-dongle.json?v=4cb70ec">
+      <esp-web-install-button manifest="manifest-dongle.json?v=05aa2b6">
         <button slot="activate" class="btn">Krok 2: zainstaluj dongle</button>
         <span slot="unsupported" class="status">Ta przeglądarka nie obsługuje instalacji. Użyj Chrome lub Edge.</span>
         <span slot="not-allowed" class="status">Strona musi być otwarta przez https.</span>
@@ -784,6 +784,7 @@
 <div class="req">
   <strong>Stan wariantu (sprawdzone / niesprawdzone):</strong>
   <ul>
+    <li><strong>Zabezpieczenie przy zasypianiu: firmware 05aa2b6 (WiFi, dongle i BT, 20.12.2026; mostek bez zmian).</strong> Głowica WiFi rzadko restartowała się przy zasypianiu; przyczyna nie jest ustalona. Przed snem włączamy teraz zegar portu UART0 i wyłączamy komunikaty startowe układu (hipoteza, że to pomoże), a po takim restarcie zostaje więcej danych diagnostycznych (w Opto BT w historii jako „kod 1xx”). W Opto BT alarm i poziom baterii są znów liczone co 30 s, a co 5 s odświeża się samo napięcie i procent. Sprawdzone 20.12 na jednym komputerze: WiFi — 11 cykli snu i obudzenia bez restartu, odczyt Modbus i SML; BT — 13 cykli snu przyciskiem i obudzenia bez restartu, odczyt Modbus i SML. <strong>Nie sprawdzone:</strong> czy to usuwa rzadki restart (potrzeba dłuższej obserwacji), alarm i odcięcie słabej baterii na tej wersji, sen po spadku napięcia, prąd w uśpieniu.</li>
     <li><strong>Świeższy odczyt baterii i poprawki z przeglądu: firmware BT ac41e48 i mostek ec7a108 (20.12.2026).</strong> Gdy komputer jest połączony, głowica mierzy baterię co 5 s (było 30 s), a mostek odświeża stan co 1 minutę (było 3), gdy program używa portu (przy ciągłym odczycie bez przerw rzadziej, jak dotąd co ok. 15 min); progi i odcięcie bez zmian. Mostek nie przyjmuje spóźnionej odpowiedzi na inną, wcześniejszą komendę i łączy się tylko z nazwami w postaci <code>OptoBT-XXXX</code>. Głowica sprząta zniknięte połączenie bezpieczniej. Sprawdzone 20.12 na jednym komputerze i jednej głowicy z akumulatorem: parowanie od nowa, odczyt Modbus i SML, komendy <code>stan</code>, <code>log</code> i <code>czuwanie</code>, sen przyciskiem i z bezczynności, budzenie i samoczynne połączenie. Na drugiej głowicy, z zasilaczem zamiast akumulatora: odczyt idący za zmianami napięcia, dymek o słabej baterii przy ok. 3,4 V, odcięcie (przy 3,19 V) i obudzenie przyciskiem. <strong>Nie sprawdzone:</strong> porzucanie znikniętego połączenia, przełączanie dwóch głowic, ponowienie snu po 20 s, prąd w uśpieniu.</li>
     <li><strong>Obsługa przycisku w Opto BT: firmware 4cb70ec (20.12.2026; mostek bez zmian).</strong> Naciśnięcie liczy się dopiero po 50 ms stałego sygnału, więc chwilowe zakłócenie na przycisku nie przerywa usypiania, a krótki brak styku nie jest puszczeniem. Gdy samoczynne zasypianie przerwie samo nowe połączenie Bluetooth, głowica próbuje zasnąć ponownie po ok. 20 s. Głowica WiFi i dongle nie mają zmian w kodzie, ale zainstaluj je razem, żeby miały tę samą wersję. Sprawdzone 20.12 na jednym komputerze. Na tej wersji: WiFi przez dongle — SML 30 telegramów na 30 bez błędu i Modbus 3045 odpowiedzi bez błędu (ok. 1,5 min); BT — parowanie, połączenie i odcięcie słabej baterii (z zasilaczem zamiast akumulatora). Na wersji z tym samym kodem BT (inny numer): sen przyciskiem i budzenie, przerwanie zasypiania (udana druga próba; pierwsza niejednoznaczna), okno parowania, anulowanie kasowania pary (bez potwierdzenia para zostaje), sen po zamknięciu programu przy stałym SML, odczyt Modbus i SML. <strong>Nie sprawdzone:</strong> ponowienie snu po 20 s, kasowanie pary z potwierdzeniem na tym kodzie, prąd w uśpieniu.</li>
     <li><strong>Drobne poprawki z przeglądów: firmware 750748d (WiFi, dongle i BT) i mostek 750748d (20.12.2026).</strong> Głowica BT: krótkie naciśnięcie przycisku w czasie mrugania przed samoczynnym snem przerywa zasypianie, po przerwaniu czas czuwania liczy się od nowa; połączenie, które zniknęło bez zgłoszenia, jest porzucane. Dongle: komendy diagnostyczne wykonywane po jednej. Mostek i instalator: drobne poprawki komunikatów i obsługi błędów. Głowica WiFi nie ma zmian w kodzie, ale zainstaluj ją razem z donglem, żeby miały tę samą wersję. Sprawdzone 20.12 na jednym komputerze: parowanie WiFi, cztery cykle snu i obudzenia WiFi, przerwanie zasypiania BT przyciskiem, sen i budzenie BT, cztery komendy skanu kanałów wklejone naraz w donglu oraz odczyt Modbus i SML (WiFi i BT). Nie sprawdzone: porzucanie znikniętego połączenia, komunikaty błędów instalatora na prawdziwej instalacji, parowanie BT od nowa i odcięcie słabej baterii na tym firmware (oba sprawdzone później tego dnia — odcięcie na 4cb70ec), prąd w uśpieniu.</li>
@@ -821,7 +822,7 @@
       <li>Nazwa głowicy w Bluetooth to <code>OptoBT-</code> i cztery znaki z jej adresu (np. OptoBT-1A2B).</li>
     </ol>
     <div class="actions">
-      <esp-web-install-button manifest="manifest-bt.json?v=ac41e48">
+      <esp-web-install-button manifest="manifest-bt.json?v=05aa2b6">
         <button slot="activate" class="btn">Zainstaluj firmware BT</button>
         <span slot="unsupported" class="status">Ta przeglądarka nie obsługuje instalacji. Użyj Chrome lub Edge.</span>
         <span slot="not-allowed" class="status">Strona musi być otwarta przez https.</span>
