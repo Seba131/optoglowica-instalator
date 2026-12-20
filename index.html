@@ -310,7 +310,7 @@
 </div>
 
 <div class="note">
-  <strong>Aktualne wydanie: 20.12.2026.</strong> Opto BT: <strong>parowanie bez zgadywania z listy</strong> — przytrzymaj przycisk 3–10 s na wybranej głowicy, a okienko parowania samo ją wybierze (wymaga firmware BT <code>70e3088</code> i nowej paczki mostka). Pobierz paczkę i uruchom <code>Zainstaluj.cmd</code> (parowanie zostaje); po instalacji firmware BT sparuj od nowa. WiFi i dongle: firmware <code>cc12da2</code> z tego samego dnia (zmienione tylko usypianie) — głowicę i dongle aktualizuj razem.
+  <strong>Aktualne wydanie: 20.12.2026</strong> — firmware <code>750748d</code> (WiFi, dongle i Opto BT) oraz nowa paczka mostka: drobne poprawki z przeglądów (usypianie Opto BT, komunikaty, instalator). Głowicę WiFi i dongle aktualizuj razem. Opto BT: <strong>parowanie bez zgadywania z listy</strong> — przytrzymaj przycisk 3–10 s na wybranej głowicy, a okienko parowania samo ją wybierze (firmware BT <code>70e3088</code> lub nowszy). Pobierz paczkę i uruchom <code>Zainstaluj.cmd</code> (parowanie zostaje); po instalacji firmware BT sparuj od nowa.
 </div>
 
 <div class="grid">
@@ -325,7 +325,7 @@
       <li>Odłącz i podłącz USB. Dioda głowicy co 2 s krótko błyska — głowica działa (sam czerwony błysk = jeszcze bez pary; zielony i zaraz po nim czerwony = para jest, ale brak łącza). Na akumulatorze, bez kabla do komputera i bez odczytu, głowica zasypia po 1 min (dioda gaśnie) — obudzisz ją, przytrzymując przycisk ok. 1 s.</li>
     </ol>
     <div class="actions">
-      <esp-web-install-button manifest="manifest-opto.json?v=cc12da2">
+      <esp-web-install-button manifest="manifest-opto.json?v=750748d">
         <button slot="activate" class="btn">Zainstaluj optogłowicę</button>
         <span slot="unsupported" class="status">Ta przeglądarka nie obsługuje instalacji. Użyj Chrome lub Edge.</span>
         <span slot="not-allowed" class="status">Strona musi być otwarta przez https.</span>
@@ -347,7 +347,7 @@
     <div class="actions">
       <button class="btn secondary" id="dongle-prep">Krok 1: przełącz dongle w tryb wgrywania</button>
       <div class="status" id="dongle-prep-status" aria-live="polite"></div>
-      <esp-web-install-button manifest="manifest-dongle.json?v=cc12da2">
+      <esp-web-install-button manifest="manifest-dongle.json?v=750748d">
         <button slot="activate" class="btn">Krok 2: zainstaluj dongle</button>
         <span slot="unsupported" class="status">Ta przeglądarka nie obsługuje instalacji. Użyj Chrome lub Edge.</span>
         <span slot="not-allowed" class="status">Strona musi być otwarta przez https.</span>
@@ -779,9 +779,10 @@
 <div class="req">
   <strong>Stan wariantu (sprawdzone / niesprawdzone):</strong>
   <ul>
+    <li><strong>Drobne poprawki z przeglądów: firmware 750748d (WiFi, dongle i BT) i mostek 750748d (20.12.2026).</strong> Głowica BT: krótkie naciśnięcie przycisku w czasie mrugania przed samoczynnym snem przerywa zasypianie, po przerwaniu czas czuwania liczy się od nowa; połączenie, które zniknęło bez zgłoszenia, jest porzucane. Dongle: komendy diagnostyczne wykonywane po jednej. Mostek i instalator: drobne poprawki komunikatów i obsługi błędów. Głowica WiFi nie ma zmian w kodzie, ale zainstaluj ją razem z donglem, żeby miały tę samą wersję. Sprawdzone 20.12 na jednym komputerze: parowanie WiFi, cztery cykle snu i obudzenia WiFi, przerwanie zasypiania BT przyciskiem, sen i budzenie BT, cztery komendy skanu kanałów wklejone naraz w donglu oraz odczyt Modbus i SML (WiFi i BT). Nie sprawdzone: porzucanie znikniętego połączenia, komunikaty błędów instalatora na prawdziwej instalacji, prąd w uśpieniu.</li>
     <li><strong>Nowe w mostku 71351e7 (20.12.2026, firmware bez zmian):</strong> okienko parowania nie zaznacza po cichu innej głowicy, gdy wybrana automatycznie wyjdzie z trybu parowania, a „Odśwież listę” zachowuje ręczny wybór; mostek nie łączy się z głowicą w trybie parowania (prawdopodobnie stąd część wcześniejszych komunikatów „brak serwisu NUS” — niepotwierdzone); komunikat „brak serwisu NUS” podaje też, co zwrócił Windows. Sprawdzone na jednym komputerze: oba zachowania okienka (relacja z testu), pomijanie głowicy w trybie parowania i powrót połączenia (5 razy, jedna głowica), parowanie oraz odczyt Modbus i SML. Nie sprawdzone na tej wersji: dwie głowice naraz w trybie parowania.</li>
     <li><strong>Parowanie bez zgadywania z listy (firmware BT 70e3088 i mostek a6276dd, 20.12.2026):</strong> głowica w trybie parowania ogłasza to przez Bluetooth, a okienko parowania samo ją wybiera. Sprawdzone 20.12 na jednym komputerze i trzech głowicach: automatyczny wybór dwóch głowic z nowym firmware (mostek 70e3088, także gdy był połączony z inną, i a6276dd, który różni się tylko odświeżeniem listy po sparowaniu — samego odświeżenia nie potwierdziliśmy), dwie naraz w trybie parowania (nic nie jest zaznaczane), ręczny wybór głowicy ze starszym firmware. <strong>W czasie testów zdarzało się kilka razy, na różnych głowicach,</strong> że połączenie zwracało „brak serwisu NUS”, a dwa parowania z wyborem ręcznym się nie udały (kod Windows: Failed). Zwykle pomagała ponowna próba. Prawdopodobnie (niepotwierdzone) część tych przypadków to otwarte okno parowania w głowicy, która wtedy rozłącza już sparowany komputer — odczekaj minutę; przynajmniej jeden przypadek pozostaje niewyjaśniony. Później tego dnia odczyt Modbus i SML przez mostek na 70e3088 się udał; testów usypiania na 70e3088 nie powtarzaliśmy (kod usypiania bez zmian od fdc3ab2).</li>
-    <li><strong>Nowe w firmware z 20.12.2026</strong> (WiFi i dongle cc12da2, BT fdc3ab2) (tylko usypianie): przed snem wyłączane radio; w Opto BT aktywność w czasie mrugania przed samoczynnym snem przerywa zasypianie. Sprawdzone 20.12 na jednym komputerze: wersja WiFi z donglem — kilkanaście cykli uśpienia i obudzenia (przyciskiem i samoczynnie) bez restartu, także z odłączonym donglem; wersja BT — sen przyciskiem i samoczynny, przerwanie zasypiania (sprawdzone tylko poleceniem z komputera), odcięcie baterii poniżej 3,3 V (na drugiej płytce, z zasilaczem zamiast akumulatora), bez restartu. Część tych testów BT wykonano na kompilacji cc12da2 z identycznych źródeł. Później tego dnia sprawdzone też: odczyt Modbus i SML (WiFi przez dongle na cc12da2, BT przez mostek na 70e3088) oraz odcięcie baterii poniżej 3,3 V w wersji WiFi (z zasilaczem zamiast akumulatora). <strong>Nie sprawdzone:</strong> prąd w uśpieniu. Kilkanaście cykli nie dowodzi, że rzadki restart przy zasypianiu nie wróci.</li>
+    <li><strong>Wcześniej 20.12.2026, firmware</strong> (WiFi i dongle cc12da2, BT fdc3ab2; tylko usypianie): przed snem wyłączane radio; w Opto BT aktywność w czasie mrugania przed samoczynnym snem przerywa zasypianie. Sprawdzone 20.12 na jednym komputerze: wersja WiFi z donglem — kilkanaście cykli uśpienia i obudzenia (przyciskiem i samoczynnie) bez restartu, także z odłączonym donglem; wersja BT — sen przyciskiem i samoczynny, przerwanie zasypiania (sprawdzone tylko poleceniem z komputera), odcięcie baterii poniżej 3,3 V (na drugiej płytce, z zasilaczem zamiast akumulatora), bez restartu. Część tych testów BT wykonano na kompilacji cc12da2 z identycznych źródeł. Później tego dnia sprawdzone też: odczyt Modbus i SML (WiFi przez dongle na cc12da2, BT przez mostek na 70e3088) oraz odcięcie baterii poniżej 3,3 V w wersji WiFi (z zasilaczem zamiast akumulatora). <strong>Nie sprawdzone:</strong> prąd w uśpieniu. Kilkanaście cykli nie dowodzi, że rzadki restart przy zasypianiu nie wróci.</li>
     <li><strong>Nowe w mostku z 20.12.2026</strong> (program na komputerze): przycisk „Wyczyść komunikaty”, czerwony napis „Port com0com niedostępny” także przy starcie, pytanie przed odinstalowaniem, włączenie mostka z powrotem po nieudanej aktualizacji, polskie znaki w komunikatach Windows w okienku parowania. Sprawdzone 20.12 na jednym komputerze: napis o niedostępnym porcie i samoczynny powrót, czyszczenie komunikatów, okno przy skalowaniu 125% i 175%, odpowiedź „N” na pytanie przed odinstalowaniem; na wersji z 19.12: dymek o słabej baterii, „Kopiuj log”, porzucone okienko parowania, przełączanie dwóch głowic z listy, „Zakończ mostek”. Nie sprawdzone: włączenie mostka po nieudanej aktualizacji, polskie znaki w okienku parowania, start po restarcie Windows (niepotwierdzony), inny komputer.</li>
     <li><strong>Nowe w mostku z 19.12.2026</strong> (sam program na komputerze, firmware bez zmian): bateria i siła sygnału u góry okna, dymek przy słabej baterii, własne nazwy głowic, parowanie krok po kroku w okienku, „Kopiuj log”, polskie znaki, mniejsza paczka. Sprawdzone na jednym komputerze: parowanie w okienku, połączenie oraz odczyt Modbus i SML (wersja z 19.12 18:14; późniejsza zmiana dotyczy ikony przy braku portu i odinstalowania); nazwę głowicy i komendę <code>stan</code> sprawdzono wcześniejszą wersją z tego samego dnia.</li>
     <li><strong>Nowe w mostku z 17.12.2026</strong> (sam program na komputerze, firmware bez zmian): ikona przy zegarze zamiast okna na pasku zadań, okno z przyciskami ustawień oraz parowania i usuwania parowania, komunikaty skryptów po polsku, ponowne uruchomienie po awarii (po kilku z rzędu co minutę, z ostrzeżeniem). Sprawdzone na jednym komputerze i jednej głowicy: parowanie z przycisku w oknie, ponowne uruchomienie po wymuszonych awariach. Nie sprawdzone wtedy: skalowanie ekranu, start po restarcie Windows, inny komputer.</li>
@@ -813,7 +814,7 @@
       <li>Nazwa głowicy w Bluetooth to <code>OptoBT-</code> i cztery znaki z jej adresu (np. OptoBT-1A2B).</li>
     </ol>
     <div class="actions">
-      <esp-web-install-button manifest="manifest-bt.json?v=70e3088">
+      <esp-web-install-button manifest="manifest-bt.json?v=750748d">
         <button slot="activate" class="btn">Zainstaluj firmware BT</button>
         <span slot="unsupported" class="status">Ta przeglądarka nie obsługuje instalacji. Użyj Chrome lub Edge.</span>
         <span slot="not-allowed" class="status">Strona musi być otwarta przez https.</span>
@@ -851,7 +852,7 @@
   <div class="panel">
     <p>Mostek łączy drugi port pary z głowicą przez Bluetooth. Sam znajduje parę com0com, sam łączy się z głowicą i startuje razem z Windows. Nie wymaga instalowania .NET.</p>
     <p><a class="btn" href="download/opto-bt-mostek-win-x64.zip" download>Pobierz program-mostek (Windows 64-bit, ok. 52 MB)</a></p>
-    <p class="small">Wersja mostka do pobrania: <strong id="mostek-wersja">2026-12-20 12:24 71351e7</strong>. Swoją zobaczysz w oknie mostka przy starcie albo po komendzie <code>wersja</code> (mostek bez tej komendy jest starszy). U góry okna widać baterię i siłę sygnału połączonej głowicy (odczyt przy połączeniu, a w czasie pracy programu licznika co kilka minut), a przy słabej baterii pokaże się dymek przy zegarze. Przy uruchomieniu mostek pyta tę stronę o najnowszy numer i pisze, gdy jest nowsza wersja — sam niczego nie pobiera ani nie instaluje. Żeby to wyłączyć, utwórz pusty plik <code>bez-sprawdzania.txt</code> w folderze <code>%LOCALAPPDATA%\OptoBtBridge</code>.</p>
+    <p class="small">Wersja mostka do pobrania: <strong id="mostek-wersja">2026-12-20 12:51 750748d</strong>. Swoją zobaczysz w oknie mostka przy starcie albo po komendzie <code>wersja</code> (mostek bez tej komendy jest starszy). U góry okna widać baterię i siłę sygnału połączonej głowicy (odczyt przy połączeniu, a w czasie pracy programu licznika co kilka minut), a przy słabej baterii pokaże się dymek przy zegarze. Przy uruchomieniu mostek pyta tę stronę o najnowszy numer i pisze, gdy jest nowsza wersja — sam niczego nie pobiera ani nie instaluje. Żeby to wyłączyć, utwórz pusty plik <code>bez-sprawdzania.txt</code> w folderze <code>%LOCALAPPDATA%\OptoBtBridge</code>.</p>
     <p><strong>Instalacja (raz):</strong></p>
     <ol class="steps">
       <li>Najpierw Krok 1 (firmware BT w głowicy) i Krok 2 (com0com).</li>
@@ -871,6 +872,7 @@
     <div class="table-wrap"><table>
       <thead><tr><th>Komunikat</th><th>Co zrobić</th></tr></thead>
       <tbody>
+        <tr><td>„tryb parowania - mostek się nie łączy”</td><td>Głowica czeka na parowanie (niebieska dioda miga, 60 s). Żeby sparować ją z tym komputerem, kliknij „Sparuj głowicę”; w przeciwnym razie poczekaj — mostek połączy się sam.</td></tr>
         <tr><td>Czekam na głowicę</td><td>obudź głowicę przyciskiem; sprawdź, czy na liście „Głowica” u góry okna nie jest wybrana inna; sprawdź, czy nie jest za daleko albo połączona z innym urządzeniem</td></tr>
         <tr><td>Windows nie ma sparowania</td><td>w oknie mostka kliknij <strong>Sparuj głowicę</strong></td></tr>
         <tr><td>Nie znaleziono pary portów com0com</td><td>wykonaj Krok 2</td></tr>
