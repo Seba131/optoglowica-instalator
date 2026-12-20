@@ -310,7 +310,7 @@
 </div>
 
 <div class="note">
-  <strong>Aktualne wydanie: 20.12.2026.</strong> Opto BT: nowa wersja programu-mostka — przycisk „Wyczyść komunikaty”, wyraźny napis, gdy port com0com jest niedostępny, pytanie przed odinstalowaniem (od 19.12: parowanie krok po kroku w okienku, własne nazwy głowic, bateria i sygnał w nagłówku okna). Pobierz paczkę i uruchom <code>Zainstaluj.cmd</code> (parowanie zostaje). Firmware WiFi, dongla i BT bez zmian. Jeśli masz firmware BT inny niż <code>699ad16</code> (wydany 16.12 wieczorem) albo nie masz pewności, zainstaluj go ponownie i sparuj od nowa. Głowicę i dongle aktualizuj razem.
+  <strong>Aktualne wydanie: 20.12.2026.</strong> Nowy firmware: WiFi i dongle <code>cc12da2</code>, Opto BT <code>fdc3ab2</code>: zmienione tylko usypianie — przed snem głowica wyłącza radio, a w Opto BT połączenie, zapis z komputera, przycisk albo USB w czasie mrugania przed samoczynnym snem przerywa zasypianie. Głowicę i dongle aktualizuj razem. Po instalacji firmware BT sparuj od nowa. Program-mostek Opto BT z 20.12: przycisk „Wyczyść komunikaty”, wyraźny napis, gdy port com0com jest niedostępny, pytanie przed odinstalowaniem (od 19.12: parowanie krok po kroku w okienku, własne nazwy głowic, bateria i sygnał w nagłówku okna) — pobierz paczkę i uruchom <code>Zainstaluj.cmd</code>.
 </div>
 
 <div class="grid">
@@ -325,7 +325,7 @@
       <li>Odłącz i podłącz USB. Dioda głowicy co 2 s krótko błyska — głowica działa (sam czerwony błysk = jeszcze bez pary; zielony i zaraz po nim czerwony = para jest, ale brak łącza). Na akumulatorze, bez kabla do komputera i bez odczytu, głowica zasypia po 1 min (dioda gaśnie) — obudzisz ją, przytrzymując przycisk ok. 1 s.</li>
     </ol>
     <div class="actions">
-      <esp-web-install-button manifest="manifest-opto.json?v=3d2fe6a">
+      <esp-web-install-button manifest="manifest-opto.json?v=cc12da2">
         <button slot="activate" class="btn">Zainstaluj optogłowicę</button>
         <span slot="unsupported" class="status">Ta przeglądarka nie obsługuje instalacji. Użyj Chrome lub Edge.</span>
         <span slot="not-allowed" class="status">Strona musi być otwarta przez https.</span>
@@ -347,7 +347,7 @@
     <div class="actions">
       <button class="btn secondary" id="dongle-prep">Krok 1: przełącz dongle w tryb wgrywania</button>
       <div class="status" id="dongle-prep-status" aria-live="polite"></div>
-      <esp-web-install-button manifest="manifest-dongle.json?v=3d2fe6a">
+      <esp-web-install-button manifest="manifest-dongle.json?v=cc12da2">
         <button slot="activate" class="btn">Krok 2: zainstaluj dongle</button>
         <span slot="unsupported" class="status">Ta przeglądarka nie obsługuje instalacji. Użyj Chrome lub Edge.</span>
         <span slot="not-allowed" class="status">Strona musi być otwarta przez https.</span>
@@ -779,6 +779,7 @@
 <div class="req">
   <strong>Stan wariantu (sprawdzone / niesprawdzone):</strong>
   <ul>
+    <li><strong>Nowe w firmware z 20.12.2026</strong> (WiFi i dongle cc12da2, BT fdc3ab2) (tylko usypianie): przed snem wyłączane radio; w Opto BT aktywność w czasie mrugania przed samoczynnym snem przerywa zasypianie. Sprawdzone 20.12 na jednym komputerze: wersja WiFi z donglem — kilkanaście cykli uśpienia i obudzenia (przyciskiem i samoczynnie) bez restartu, także z odłączonym donglem; wersja BT — sen przyciskiem i samoczynny, przerwanie zasypiania (sprawdzone tylko poleceniem z komputera), odcięcie baterii poniżej 3,3 V (na drugiej płytce, z zasilaczem zamiast akumulatora), bez restartu. Część tych testów BT wykonano na kompilacji cc12da2 z identycznych źródeł. <strong>Nie sprawdzone na tej wersji:</strong> odczyty licznika (zmiana ich nie dotyczy, ale ich nie powtórzyliśmy), odcięcie baterii w wersji WiFi, prąd w uśpieniu. Kilkanaście cykli nie dowodzi, że rzadki restart przy zasypianiu nie wróci.</li>
     <li><strong>Nowe w mostku z 20.12.2026</strong> (sam program na komputerze, firmware bez zmian): przycisk „Wyczyść komunikaty”, czerwony napis „Port com0com niedostępny” także przy starcie, pytanie przed odinstalowaniem, włączenie mostka z powrotem po nieudanej aktualizacji, polskie znaki w komunikatach Windows w okienku parowania. Sprawdzone 20.12 na jednym komputerze: napis o niedostępnym porcie i samoczynny powrót, czyszczenie komunikatów, okno przy skalowaniu 125% i 175%, odpowiedź „N” na pytanie przed odinstalowaniem; na wersji z 19.12: dymek o słabej baterii, „Kopiuj log”, porzucone okienko parowania, przełączanie dwóch głowic z listy, „Zakończ mostek”. Nie sprawdzone: włączenie mostka po nieudanej aktualizacji, polskie znaki w okienku parowania, start po restarcie Windows (niepotwierdzony), inny komputer.</li>
     <li><strong>Nowe w mostku z 19.12.2026</strong> (sam program na komputerze, firmware bez zmian): bateria i siła sygnału u góry okna, dymek przy słabej baterii, własne nazwy głowic, parowanie krok po kroku w okienku, „Kopiuj log”, polskie znaki, mniejsza paczka. Sprawdzone na jednym komputerze: parowanie w okienku, połączenie oraz odczyt Modbus i SML (wersja z 19.12 18:14; późniejsza zmiana dotyczy ikony przy braku portu i odinstalowania); nazwę głowicy i komendę <code>stan</code> sprawdzono wcześniejszą wersją z tego samego dnia.</li>
     <li><strong>Nowe w mostku z 17.12.2026</strong> (sam program na komputerze, firmware bez zmian): ikona przy zegarze zamiast okna na pasku zadań, okno z przyciskami ustawień oraz parowania i usuwania parowania, komunikaty skryptów po polsku, ponowne uruchomienie po awarii (po kilku z rzędu co minutę, z ostrzeżeniem). Sprawdzone na jednym komputerze i jednej głowicy: parowanie z przycisku w oknie, ponowne uruchomienie po wymuszonych awariach. Nie sprawdzone wtedy: skalowanie ekranu, start po restarcie Windows, inny komputer.</li>
@@ -810,7 +811,7 @@
       <li>Nazwa głowicy w Bluetooth to <code>OptoBT-</code> i cztery znaki z jej adresu (np. OptoBT-1A2B).</li>
     </ol>
     <div class="actions">
-      <esp-web-install-button manifest="manifest-bt.json?v=699ad16">
+      <esp-web-install-button manifest="manifest-bt.json?v=fdc3ab2">
         <button slot="activate" class="btn">Zainstaluj firmware BT</button>
         <span slot="unsupported" class="status">Ta przeglądarka nie obsługuje instalacji. Użyj Chrome lub Edge.</span>
         <span slot="not-allowed" class="status">Strona musi być otwarta przez https.</span>
