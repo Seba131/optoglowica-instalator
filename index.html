@@ -130,6 +130,7 @@
   .req ul { margin: 6px 0 0; padding-left: 20px; }
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
   @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+  .grid.one { grid-template-columns: 1fr; }
   .card {
     background: var(--card); border: 1px solid var(--line); border-radius: 12px;
     padding: 22px; display: flex; flex-direction: column;
@@ -171,6 +172,11 @@
   th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
   th { color: var(--muted); font-weight: 600; font-size: .85rem; }
   .table-wrap { overflow-x: auto; }
+  table.ver th { color: var(--text); font-size: .95rem; white-space: nowrap; }
+  table.ver tr:last-child th, table.ver tr:last-child td { border-bottom: 0; }
+  table.hist td:first-child { min-width: 9rem; font-weight: 600; }
+  @media (max-width: 600px) { table.hist td:first-child { min-width: 0; } }
+  details > .table-wrap { margin-top: 10px; }
 
   /* Terminal - połączenie */
   .conn { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
@@ -299,6 +305,7 @@
   <button role="tab" id="tab-help" aria-controls="sec-help" aria-selected="false">3. Pomoc</button>
   <button role="tab" id="tab-manual" aria-controls="sec-manual" aria-selected="false">4. Instrukcja</button>
   <button role="tab" id="tab-bt" aria-controls="sec-bt" aria-selected="false">5. Opto BT</button>
+  <button role="tab" id="tab-hist" aria-controls="sec-hist" aria-selected="false">6. Historia zmian</button>
 </nav>
 
 <!-- ============================================================ INSTALACJA -->
@@ -314,8 +321,14 @@
   </ul>
 </div>
 
-<div class="note">
-  <strong>Aktualne wydanie: 24.12.2026</strong> — <strong>Mostek Opto BT z 24.12, 11:00 (6a179fc) — zainstaluj go, jeśli czytasz licznik przez Bluetooth</strong> (zastępuje wszystkie wcześniejsze): pobierz paczkę i uruchom <code>Zainstaluj.cmd</code>, bez ponownego parowania. Nowe: gdy program licznika czeka na odpowiedź bardzo krótko, dużo rzadziej dostaje wartość z poprzedniego zapytania (w teście 1 raz na 1200 prób, w poprzedniej wersji 25 na 1600). <strong>Masz mostek starszy niż 24c974f (23.12, 21:44)?</strong> Zaktualizuj go koniecznie: starsze mogły w niektórych sytuacjach dużo częściej oddać programowi wartość z innego zapytania albo zgubić pierwszą odpowiedź. Przy bardzo krótkim czasie oczekiwania rzadko zdarza się to także w nowej, więc ustaw w programie licznika co najmniej 2 s, a po odczycie zamykaj program. <strong>Firmware:</strong> głowica WiFi i dongle <code>8cf71f9</code> (23.12; wgraj oba, potem sparuj od nowa), Opto BT <code>2186547</code> (bez zmian). Co zmieniło się w poszczególnych wersjach mostka i co było sprawdzone: zakładka „5. Opto BT”, „Stan wariantu”.
+<div class="panel">
+  <h2>Aktualne wersje</h2>
+  <div class="table-wrap"><table class="ver">
+    <tr><th scope="row">Głowica WiFi i dongle</th><td><span data-ver-manifest="manifest-opto.json">8cf71f9 (2026-12-23)</span></td><td>instalacja niżej na tej zakładce</td></tr>
+    <tr><th scope="row">Głowica Bluetooth</th><td><span data-ver-manifest="manifest-bt.json">2186547 (2026-12-21)</span></td><td>zakładka <a href="#" data-goto="tab-bt">5. Opto BT</a>, Krok 1</td></tr>
+    <tr><th scope="row">Program-mostek (Bluetooth)</th><td><span data-ver-mostek>2026-12-24 11:00 6a179fc</span></td><td>zakładka <a href="#" data-goto="tab-bt">5. Opto BT</a>, Krok 3</td></tr>
+  </table></div>
+  <p class="small" style="margin:10px 0 0"><strong>Masz starszą wersję? Zaktualizuj ją koniecznie</strong> (głowicę WiFi i dongle zawsze razem, potem sparuj). Starsze wersje, zwłaszcza mostek sprzed 23.12.2026, 21:44, mogły w niektórych sytuacjach oddać programowi wartość z innego zapytania. Co się zmieniło: <a href="#" data-goto="tab-hist">6. Historia zmian</a>.</p>
 </div>
 
 <div class="grid">
@@ -773,61 +786,37 @@
 <!-- ============================================================ OPTO BT -->
 <section class="tab" id="sec-bt" role="tabpanel" aria-labelledby="tab-bt">
 
-<div class="note">
-  <strong>Łączność Bluetooth LE zamiast dongla.</strong> To osobny firmware głowicy — <strong>nie współpracuje z donglem</strong> i nie zastępuje wersji z zakładki <a href="#" data-goto="tab-install">1. Instalacja</a>. Głowica z firmware BT łączy się bezpośrednio z komputerem. Żeby wrócić do wersji z donglem, zainstaluj głowicę ponownie w zakładce 1 i sparuj z donglem.
-</div>
-
-<div class="note">
-  <strong>Aktualizacja bezpieczeństwa (10.12.2026):</strong> wcześniejsze wersje firmware Bluetooth pozwalały obcemu komputerowi w zasięgu sparować się z głowicą <strong>bez naciskania przycisku</strong>. Jeśli masz taką wersję, zainstaluj firmware ponownie (Krok 1), pobierz nową paczkę mostka i uruchom <code>Zainstaluj.cmd</code> (Krok 3), a potem sparuj od nowa (Krok 4).
-</div>
-
-<div class="req">
-  <strong>Stan wariantu (sprawdzone / niesprawdzone):</strong>
-  <ul>
-    <li><strong>Stara odpowiedź w wersji WiFi przy programie bez DTR: firmware <code>8cf71f9</code> (WiFi i dongle, 23.12.2026; wgraj oba).</strong> Dongle mógł oddać programowi bez sygnału DTR odpowiedź na poprzednie zapytanie (18 razy na 30). Teraz rozpoznaje zamknięcie portu. <strong>Na wydanych plikach:</strong> ponowne otwarcie po 0,5 s — 0 razy na 30 w każdym z trzech wariantów DTR/RTS; otwarcie natychmiast po zamknięciu bez DTR — 1 raz na 100 (zamknięcie w chwili przyjścia odpowiedzi); zestaw testów Modbus bez błędów. <strong>Na tym samym kodzie przed zbudowaniem wydania:</strong> telegramy SML bez DTR, także z przerwami w czytaniu do 30 s i przy obciążonym komputerze, bez błędów sumy kontrolnej. Przy programie z DTR rzadki przypadek (1–2 razy na 300 przy otwarciu po 0,15 s) występuje tak jak w poprzedniej wersji. <strong>Nie sprawdzone:</strong> Linux i macOS, inny komputer, huby USB. <strong>Później 23.12, na tych samych plikach:</strong> DLMS 19200 przez dongle — 270 z 270 (samo nawiązanie i rozłączenie sesji, bez odczytu danych) oraz godzinny ciągły odczyt Modbus — 74209 zapytań, wszystkie odpowiedzi zgodne (ten test nie wykrywa duplikatów ani spóźnionych bajtów). <strong>Po wydaniu (23.12):</strong> wgranie obu urządzeń ze strony w przeglądarce i parowanie, po nich krótki test odczytu Modbus bez błędów.</li>
-    <li><strong>Mniej złych wartości przy krótkim czasie oczekiwania: mostek 6a179fc (24.12.2026, 11:00).</strong> Zanim mostek odda programowi początek odpowiedzi, przez 2 ms sprawdza, czy program nie wysłał już nowego zapytania; jeśli wysłał, stara odpowiedź jest odrzucana. <strong>Test z bardzo krótkim czasem oczekiwania</strong> (program porzuca zapytanie i zaraz pyta o inny rejestr): 1 zła wartość na 1200 prób, w poprzedniej wersji d23dc7a 25 na 1600. Problem jest dużo rzadszy, ale <strong>nie zniknął</strong>: odpowiedź może trafić do programu tuż przed jego następnym zapytaniem. Dwa zapytania wysłane prawie naraz nadal mogą dać złą wartość w dwóch pierwszych odpowiedziach (12 w 24 seriach) albo brak odpowiedzi (14). Dlatego nadal ustaw w programie co najmniej 2 s, a gdy nie można, nietypową wartość odczytaj drugi raz. <strong>Sprawdzone 24.12</strong> na jednym komputerze (Windows 11) i jednej głowicy: na wersji próbnej — powyższy test oraz zwykły odczyt Modbus z sygnałem DTR (1549 zapytań) i bez niego (780), wszystkie odpowiedzi zgodne, typowy czas 78 ms, jak przedtem; na zainstalowanej paczce — SML 5 minut (300 telegramów, bez błędów i braków) i DLMS 19200 — 270 z 270 (samo nawiązanie i rozłączenie sesji, bez odczytu danych), najdłuższa odpowiedź 415 ms. <strong>Nie sprawdzone:</strong> godzinny odczyt na tej wersji, Windows 10, inne adaptery Bluetooth.</li>
-    <li><strong>Parowanie przy wyłączonym Bluetooth: mostek d23dc7a (24.12.2026, 10:11).</strong> Okienko parowania nie sprawdzało, czy Bluetooth w komputerze działa, a po kliknięciu „Dalej” mogło usunąć działające parowanie. Teraz pokazuje czerwone pole z przyciskiem do ustawień Bluetooth, blokuje parowanie i odblokowuje się samo. „Sprawdź połączenie” nie radzi już wtedy parować ponownie. Sposób przesyłania danych bez zmian. <strong>Sprawdzone 24.12</strong> na drugim komputerze (Windows 11), jednej głowicy i jednym liczniku: na wersji próbnej — wyłączanie i włączanie Bluetooth oraz parowanie w okienku; na zainstalowanej paczce — odczyt Modbus po 2 minuty z sygnałem DTR (1510 zapytań) i bez niego (1462), wszystkie odpowiedzi zgodne, najdłuższa 297 ms. <strong>Test z bardzo krótkim czasem oczekiwania</strong> (program porzuca zapytanie i po 52–122 ms pyta o inny rejestr): 5 złych wartości na 400 prób. Wcześniej, na pierwszym komputerze i starszych wersjach mostka (a8f0855 i wersje robocze), było 0–1 na 300; w wersjach 24c974f i 9b9d82e tego testu nie robiono, więc nie wiadomo, czy różnica wynika z komputera, czy ze zmian w mostku. Dwa zapytania wysłane prawie naraz: 0 przesuniętych dalszych odpowiedzi w 24 seriach (17 złych w dwóch pierwszych, 10 braków). Dlatego ustaw w programie co najmniej 2 s, a gdy nie można, nietypową wartość odczytaj drugi raz. <strong>Nie sprawdzone:</strong> wyłączenie Bluetooth w drugim kroku parowania i tuż po kliknięciu „Sparuj”, Windows 10, inne adaptery Bluetooth.</li>
-    <li><strong>Wygodniejsze okna: mostek 9b9d82e (24.12.2026, 06:54).</strong> Wiersz „Odpowiedzi licznika” w oknie „Sprawdź połączenie” nie zostaje pomarańczowy po zakończonym odczycie: 30 s po ostatnim zapytaniu bez odpowiedzi robi się szary. Okienko parowania otwarte przed odczytem blokuje się na czas odczytu i włącza ok. 10 s po ostatnim zapytaniu (przy samym nasłuchu SML tylko przez ok. 10 s po otwarciu portu). Instalator prosi, żeby nie zamykać czarnego okna przy pytaniu o <code>dcd=ropen</code>. Sposób przesyłania danych bez zmian. <strong>Sprawdzone 24.12</strong> na jednym komputerze (Windows 11), jednej głowicy i jednym liczniku: na wersji próbnej — oba okna i parowanie dwoma sposobami; na zainstalowanej paczce — SML 5 minut (300 telegramów, bez błędów i braków), DLMS 19200 — 270 z 270 (samo nawiązanie i rozłączenie sesji, bez odczytu danych) oraz godzinny ciągły odczyt Modbus — 44723 zapytania, wszystkie odpowiedzi zgodne, bez braków i nadmiarowych danych, najdłuższa odpowiedź 199 ms. Pytanie instalatora o <code>dcd=ropen</code> sprawdzone tego samego dnia na drugim komputerze. <strong>Nie sprawdzone:</strong> Windows 10, inne adaptery Bluetooth.</li>
-    <li><strong>Brak odpowiedzi na pierwsze zapytanie: poprawiony w mostku 24c974f (2026-12-23, 21:44).</strong> Po ok. 2 s ciszy łącze Bluetooth zwalnia i pierwsza odpowiedź trwała ok. 130 ms, a niektóre programy czekają tylko ok. 0,1 s. Teraz mostek budzi łącze pustym pakietem do głowicy, gdy program otwiera port, oraz co ok. 1 s przez pierwszą minutę bezczynności przy otwartym porcie. Do licznika nic nie jest wysyłane. Działa przy włączonym <code>dcd=ropen</code> albo w programie, który włącza DTR. Test (otwarcie portu, po 150 ms zapytanie, przerwa 4 s): przedtem 9 z 10 pierwszych odpowiedzi trwało ponad 100 ms, w wydawanej paczce (uruchomionej bez instalowania) 0 z 10 (65–82 ms). Na tej paczce także: 45 s ciągłego odczytu Modbus — 542 zapytania, wszystkie odpowiedzi zgodne; stara odpowiedź 0 razy na 30 prób; głowica zasnęła 5 min 29 s po zamknięciu portu (czuwanie domyślne). Program, który pyta wcześniej niż ok. 0,1 s po otwarciu portu, może jeszcze trafić na wolną odpowiedź (przy 60 ms, na wersji roboczej: 1 z 8 ponad 100 ms). Sprawdzone na jednym komputerze (Windows 11), jednej głowicy i jednym liczniku. <strong>Później 23.12:</strong> paczka zainstalowana na tym samym komputerze; zwykły odczyt działa w dwóch programach licznika Modbus. W jednym z nich pierwsze zapytanie, wcześniej bez odpowiedzi, teraz ją dostaje. W drugim odczyt się udaje, ale w 3 z 4 odczytów mostek odrzucił jedną spóźnioną odpowiedź (najpewniej na pierwsze zapytanie po zmianie prędkości portu; program ponawia pytanie sam). SML, DLMS i dłuższy odczyt sprawdzone na następnej wersji (9b9d82e). <strong>Nie sprawdzone:</strong> Windows 10, inne adaptery Bluetooth, wpływ na czas pracy baterii.</li>
-    <li><strong>Złe wartości po dłuższej ciszy licznika: poprawione w mostku fec3db8 (2026-12-23, 19:21).</strong> Test na liczniku Modbus: 9 s zapytań bez odpowiedzi co 100–160 ms, potem znów zwykłe zapytania; Bluetooth sztucznie spowolniony o 60 ms. Mostek a8f0855: 46 złych wartości w 5 próbach, nowy: 0. Przy tak spowolnionym Bluetooth i limicie 100–130 ms program nie dostawał jednak prawie żadnych odpowiedzi (w obu wersjach); dobre przychodziły dopiero przy 160 ms. Bez spowolnienia nie było ich także w a8f0855 (22 próby). <strong>Spóźniona odpowiedź na porzucone zapytanie:</strong> powtórzone tak, że spóźniła się w każdej z 300 prób — 0 złych wartości. <strong>Program czekający krócej niż ok. 100 ms ma więcej braków odpowiedzi</strong>, bo po zapytaniu bez odpowiedzi głowica celowo czeka 150 ms, żeby nie pomylić wartości. Pomiar, gdy co 20. zapytanie zostaje bez odpowiedzi: przy limicie 80 / 90 / 100 / 120 ms brak 2,5 / 1,7 / 5 / 0% w mostku 21a693e, 16 / 7 / 6 / 0% w a8f0855 i 15 / 11 / 5 / 0% w nowym (po ok. 14 s na limit, więc małe różnice to przypadek). Złe wartości w tym pomiarze: 7 w 21a693e, 0 w a8f0855 i 2 w nowym (limit 90 ms) — w nowym odpowiedź przyszła w chwili wysyłania następnego zapytania (jak na kablu). Dlatego ustaw czas oczekiwania co najmniej 2 s, jeśli program na to pozwala. Gdy zginie pakiet, którym głowica oznacza nowe zapytanie, odczyt przerywa się na ok. 13 s i wraca sam (sprawdzone sztucznie). Powyższe pomiary nowego mostka zrobiono na wersjach roboczych, tuż przed zbudowaniem paczki. <strong>Na wydawanej paczce</strong> (uruchomionej bez instalowania): 45 s ciągłego odczytu Modbus — 541 zapytań, wszystkie odpowiedzi zgodne, środkowy czas 82 ms; po 9 s ciszy licznika 0 złych wartości w 4 próbach (bez spowolnienia); stara odpowiedź po ponownym otwarciu portu 0 razy na 30 prób; dwa zapytania prawie naraz — 0 przesuniętych dalszych odpowiedzi w 24 seriach (10 złych w pierwszych dwóch, 15 braków). Sprawdzone na jednym komputerze (Windows 11), jednej głowicy i jednym liczniku. <strong>Nie sprawdzone:</strong> naprawdę słaby zasięg, SML i DLMS na tej wersji, programy licznika, Windows 10, godzinny odczyt.</li>
-    <li><strong>Złe wartości przy krótkim czasie oczekiwania: poprawione w mostku a8f0855 (2026-12-23, 18:33).</strong> Test na liczniku Modbus: program porzuca zapytanie i po 52–100 ms pyta o inny rejestr. Mostek 21a693e: 85 złych wartości na 300 prób; nowy: 1 na 300 w wersji roboczej (odpowiedź trafiła do programu w tej samej milisekundzie, w której wysyłał następne zapytanie) i 0 na 300 w wydawanej paczce. Uwaga do tych liczb: tylko w ok. 80 z 300 prób stara odpowiedź naprawdę się spóźniła; mocniejszy test jest w opisie następnej wersji. Dwa zapytania wysłane prawie naraz: w mostku 21a693e kolejne odpowiedzi były przesunięte (70 złych w 7 z 24 serii), w nowym nie; złe mogą być jeszcze pierwsze dwie odpowiedzi po takim zdarzeniu (w teście 15 złych w obu wersjach; do tego 16 braków przedtem i 12 teraz). Zwykły odczyt ciągły (po 1 minucie) bez wyraźnej zmiany: środkowy czas odpowiedzi 79 ms przedtem i 81 ms teraz, wszystkie odpowiedzi zgodne. <strong>Na wydawanej paczce</strong> (uruchomionej bez instalowania): stara odpowiedź po ponownym otwarciu portu 0 razy na 30 prób (po 15 z DTR i bez DTR), dwa zapytania prawie naraz — 0 przesuniętych dalszych odpowiedzi w 24 seriach, minuta ciągłego odczytu Modbus — 745 zapytań, wszystkie odpowiedzi zgodne, bez duplikatów. Sprawdzone na jednym komputerze (Windows 11), jednej głowicy i jednym liczniku. <strong>Nie sprawdzone:</strong> ten test w samych programach licznika, DLMS i SML na tej wersji, instalacja paczki, Windows 10, godzinny odczyt.</li>
-    <li><strong>Sprawdź połączenie: mostek 21a693e (2026-12-23, 17:47).</strong> Okno sprawdza porty com0com, <code>dcd=ropen</code>, Bluetooth, parowanie, połączenie, baterię, sygnał i odpowiedzi licznika. Sprawdzone 23.12 na jednym komputerze (Windows 11), jednej głowicy i jednym liczniku, na wersjach roboczych (część prób przed ostatnimi drobnymi zmianami tego okna): brak głowicy, połączenie, normalny odczyt, brak odpowiedzi licznika, odpowiedź po zamknięciu portu, odrzucony format portu, zapis czasu czuwania jednym kliknięciem oraz instrukcja przy pierwszym uruchomieniu; brak parowania sprawdzony na nieistniejącej głowicy. <strong>Na wydawanej paczce</strong> (uruchomionej bez instalowania): stara odpowiedź 0 razy na 30 prób (po 15 z DTR i bez DTR) i 40 s ciągłego odczytu Modbus — 506 zapytań, wszystkie odpowiedzi zgodne, bez duplikatów. <strong>Nie sprawdzone:</strong> instalacja tej paczki, Windows 10, okno przy braku com0com i wyłączonym Bluetooth, nasłuch SML przy otwartym oknie, godzinny odczyt na tej paczce.</li>
-    <li><strong>Instrukcja w programie: mostek 9a3bdea (2026-12-23, 17:12).</strong> Przycisk „Instrukcja” w oknie mostka i pozycja w menu ikony przy zegarze otwierają opis codziennego odczytu, przycisku i diod głowicy (z kolorami), parowania, czasu czuwania, komunikatów głosowych i postępowania, gdy coś nie działa. Okno obejrzane na Windows 11 na wersji zbudowanej z tego samego kodu (przed drobną zmianą jednego zdania). <strong>Nie sprawdzone:</strong> instalacja tej paczki, Windows 10, skalowanie ekranu inne niż na tym komputerze.</li>
-    <li><strong>Komunikaty głosowe: mostek 5db3c26 (2026-12-23, 16:54).</strong> Mostek czyta trzy dymki polskim głosem Windows (otwarty port, słaba bateria, nowsza wersja). Bez polskiego głosu w systemie zostają same dymki. Sprawdzone na Windows 11, na wersji zbudowanej z tego samego kodu: usłyszany komunikat po włączeniu opcji. <strong>Nie sprawdzone:</strong> głos przy samych dymkach, Windows 10, zainstalowana paczka.</li>
-    <li><strong>Krótsze czuwanie po zamknięciu programu: mostek b7fd4af (23.12.2026, 16:45).</strong> Przy działającym <code>dcd=ropen</code> i zamkniętym porcie mostek podtrzymuje głowicę tylko 30 s od ostatniego użycia (poprzednio 2 min). Program, który czyta co jakiś czas i zamyka port, może przy dłuższych przerwach zastać głowicę uśpioną — wydłuż wtedy czas czuwania. Przy czasie czuwania 1 min głowica zasnęła po 76 s od zamknięcia portu; przy domyślnych czasach wychodzi ok. 5,5 min zamiast 7 (wyliczone; później zmierzone 5 min 29 s na mostku 24c974f). Z otwartym portem bez ruchu głowica nie zasnęła przez 150 s. Sprawdzone na jednym komputerze i jednej głowicy, na wersji zbudowanej z tego samego kodu (nie na zainstalowanej paczce).</li>
-    <li><strong>Ustawienie dcd=ropen, przypomnienie o otwartym porcie i powtórki przy zacięciu: paczka mostka z 23.12.2026.</strong> Mostek przy starcie i po komendzie <code>wersja</code> pisze, czy <code>dcd=ropen</code> jest włączone. Z nim zawsze odrzuca dane z głowicy, gdy port programu jest zamknięty. Otwarty port trzyma głowicę obudzoną, dlatego mostek pokazuje dymek po 5 minutach bez żadnej czynności programu (także przy samym nasłuchu SML) i powtarza go co 5 minut; niczego nie rozłącza. Gdy wysyłanie przez Bluetooth zawisło na co najmniej 0,5 s, identyczne zapytanie ponowione przez program w tym czasie nie idzie do licznika, o ile program nie wysłał pomiędzy nimi innego (poprawka częściowa; celowo powtórzona w tym momencie komenda też zostanie pominięta). Paczka z 23.12 z godz. 08:02 nie miała tego zastrzeżenia: w rzadkim przypadku (zacięcie Bluetooth i program pytający na przemian o różne rzeczy) mogła oddać programowi odpowiedź na inne zapytanie — używaj tylko aktualnej paczki. Paczka od godz. 09:02 (23.12) poprawia też starszą usterkę, którą miały także wcześniejsze, w tym 08:25: gdy wysyłanie przez Bluetooth stało dłużej niż 7 s, a program w tym czasie pytał dalej, mógł dostać spóźnioną odpowiedź na wcześniejsze zapytanie (sprawdzone ze sztucznie wywołanym zacięciem; tak długiego prawdziwego zacięcia nie zaobserwowaliśmy). Gdy <code>dcd=ropen</code> jest ustawione, ale sterownik com0com jeszcze go nie używa, mostek pisze to i nie odrzuca danych. Sprawdzone 23.12 na jednym komputerze i jednej głowicy. Na paczce 9a64590 (09:02): start mostka po restarcie Windows, odczyty w programach licznika oraz stara odpowiedź 0 razy na 30 prób w każdym z trzech wariantów DTR/RTS (Modbus 19200). Na kodzie tej funkcji w wersji testowej, ze sztucznie wywołanym zacięciem: identyczna powtórka jest pomijana, a przy zapytaniach na przemian (A, B, A) wszystkie idą do licznika; dymek o nowszej wersji obejrzany na wersji testowej. Na wcześniejszych kompilacjach z tego dnia: komunikat o nieaktywnym <code>dcd=ropen</code>, przypomnienie po 5 minutach, instalacja z włączeniem <code>dcd=ropen</code>, sen po zamknięciu programu (6 min 52 s), nasłuch SML z DTR=0 przez 9 minut bez braków, uśpienie i obudzenie przyciskiem przy otwartym porcie. <strong>Po wydaniu (23.12):</strong> godzinny ciągły odczyt Modbus przez zainstalowaną paczkę 9a64590 — 40887 zapytań, wszystkie odpowiedzi zgodne (do 37 B). <strong>Później 23.12, na tej samej paczce 9a64590, przez Bluetooth:</strong> DLMS 19200 — 270 z 270 (samo nawiązanie i rozłączenie sesji, bez odczytu danych) oraz 5 minut telegramów SML — 300 z 300 bez błędów sumy kontrolnej. <strong>Nie sprawdzone na tej paczce:</strong> dłuższy niż 5 minut test z telegramami SML, prawdziwe zacięcie Bluetooth, drugi komputer.</li>
-    <li><strong>Stare dane po zamknięciu portu: paczka mostka z 22.12.2026 (Opto BT); firmware 43bfc50 dotyczy tylko głowicy WiFi i dongla.</strong> Dongle mógł oddać programowi po ponownym otwarciu portu odpowiedź na poprzednie zapytanie; teraz po zamknięciu portu (opadnięcie DTR) odrzuca dane z licznika. Programu, który w ogóle nie włącza DTR, to wtedy nie chroniło (18 razy na 30; poprawione w <code>8cf71f9</code>). Mostek nie przekazuje danych przed potwierdzeniem formatu portu przez głowicę i nie wysyła zapytań po odrzuconym formacie. Mostek też mógł oddać starą odpowiedź (przez com0com: 100 razy na 100 prób); po poprawce, gdy program po zapytaniu zamknie port (opadnie DTR), dane z głowicy są odrzucane — 0 na 100 prób na zainstalowanej paczce. Program, który po zapisie sam opuszcza DTR i dopiero wtedy czeka na odpowiedź, nie dostanie jej, a program bez DTR może dostać starą odpowiedź (30 razy na 30). Rozwiązanie: opcja com0com <code>dcd=ropen</code> (sprawdzona 22.12: stara odpowiedź 0 razy na 30; otwarty port trzyma wtedy głowicę obudzoną). Sprawdzone 22.12 na tym samym kodzie (przed nadaniem numeru wydania): WiFi — stara odpowiedź po ponownym otwarciu portu 0 razy na 100 prób (61 na wcześniejszej, niewydanej wersji 24fe16d), odczyt SML i Modbus w programach licznika, sen i obudzenie, słaby sygnał (ok. −80 dBm); Opto BT, na mostku przed poprawką starych danych — parowanie, SML, Modbus w programach licznika, sen i obudzenie, odrzucony format i powrót. Na wydawanej paczce mostka: test starych danych, instalacja i połączenie; nasłuch SML na tym samym kodzie przed spakowaniem. Na gotowych plikach wydania: stara odpowiedź 0 razy na 30 prób (WiFi); nowa paczka mostka zainstalowana przez <code>Zainstaluj.cmd</code> i połączona z głowicą. <strong>Nie sprawdzone:</strong> DLMS, długi test, instalacja firmware 43bfc50 przez przeglądarkę, programy licznika z paczką mostka z 22.12. Nasłuch z opuszczonym DTR po sesji z DTR sprawdzony w WiFi i Opto BT (dane płyną).</li>
-    <li><strong>Ostrzeżenie o baterii w czasie odczytu: firmware 2186547 i paczka mostka z 21.12.2026.</strong> Przy baterii niskiej albo słabej zielone miganie ruchu danych co 4 s albo co 2 s zastępuje na 0,2 s kolor pomarańczowy. Mostek po 15 s bez odpowiedzi Windows anuluje operację Bluetooth i zwalnia jej wynik. Sprawdzone 21.12: nowy błysk w Opto BT przy odczycie SML (ten sam kod); WiFi 2186547 — kilka cykli uśpienia przyciskiem przy nadawaniu 1200 bd bez restartu oraz odczyt Modbus przez dongle (2030 odpowiedzi, 0 błędów, ok. 1 min); Opto BT 2186547 z nową paczką mostka — połączenie i odczyt Modbus (1015 odpowiedzi, 0 błędów, ok. 1 min). <strong>Nie sprawdzone:</strong> nowy błysk w wersji WiFi; porzucanie zawieszonej operacji w mostku (nie umiemy jej wywołać).</li>
-    <li><strong>Usypianie w trakcie nadawania: firmware 07f1029 (WiFi, dongle i BT) i mostek 5ecb96e (20.12.2026).</strong> Gdy głowica zasypiała (przycisk, słaba bateria, przegrzanie) w chwili dłuższego nadawania do licznika przy małej prędkości (poniżej ok. 4800 bd), mogła się zrestartować — wynikało to z analizy kodu; 21.12 odtworzyliśmy go w Opto BT na starszej wersji 05aa2b6 (3 restarty przy usypianiu w trakcie nadawania 1200 bd), a na 07f1029 w tych samych warunkach (4 cykle) restartu nie było. W wersji WiFi starszej wersji tak nie porównywaliśmy. Teraz przed snem czeka najwyżej 1 s na koniec nadawania, a resztę odrzuca. Opto BT podaje numer swojego firmware, a nowy mostek pokazuje go po komendach <code>stan</code> i <code>wersja</code> oraz opisuje restart „kod 1xx” w historii jako „przy zasypianiu”. Sprawdzone 20.12 na jednym komputerze: WiFi i BT — kilka cykli uśpienia przyciskiem w trakcie ciągłego nadawania 1200 bd bez restartu oraz odczyt Modbus i SML. 21.12 na Opto BT 07f1029 sprawdziliśmy też parowanie od nowa, sen z bezczynności oraz alarm i odcięcie słabej baterii (z zasilaczem zamiast akumulatora). <strong>Nie sprawdzone na tej wersji:</strong> w WiFi parowanie od nowa, sen z bezczynności, alarm i odcięcie słabej baterii; w obu wersjach sen po spadku napięcia i prąd w uśpieniu. Później, 21.12, w WiFi na 2186547 przeszły instalacja ze strony z parowaniem od nowa oraz sen z bezczynności z obudzeniem przyciskiem.</li>
-    <li><strong>Zabezpieczenie przy zasypianiu: firmware 05aa2b6 (WiFi, dongle i BT, 20.12.2026; mostek bez zmian).</strong> Głowica WiFi rzadko restartowała się przy zasypianiu; przyczyna nie jest ustalona. Przed snem włączamy teraz zegar portu UART0 i wyłączamy komunikaty startowe układu (hipoteza, że to pomoże), a po takim restarcie zostaje więcej danych diagnostycznych (w Opto BT w historii jako „kod 1xx”). W Opto BT alarm i poziom baterii są znów liczone co 30 s, a co 5 s odświeża się samo napięcie i procent. Sprawdzone 20.12 na jednym komputerze: WiFi — 11 cykli snu i obudzenia bez restartu, odczyt Modbus i SML; BT — 13 cykli snu przyciskiem i obudzenia bez restartu, odczyt Modbus i SML. <strong>Nie sprawdzone:</strong> czy to usuwa rzadki restart (potrzeba dłuższej obserwacji), alarm i odcięcie słabej baterii na tej wersji, sen po spadku napięcia, parowanie BT od nowa, sen BT z bezczynności, prąd w uśpieniu.</li>
-    <li><strong>Świeższy odczyt baterii i poprawki z przeglądu: firmware BT ac41e48 i mostek ec7a108 (20.12.2026).</strong> Gdy komputer jest połączony, głowica mierzy baterię co 5 s (było 30 s), a mostek odświeża stan co 1 minutę (było 3), gdy program używa portu (przy ciągłym odczycie bez przerw rzadziej, jak dotąd co ok. 15 min); progi i odcięcie bez zmian. Mostek nie przyjmuje spóźnionej odpowiedzi na inną, wcześniejszą komendę i łączy się tylko z nazwami w postaci <code>OptoBT-XXXX</code>. Głowica sprząta zniknięte połączenie bezpieczniej. Sprawdzone 20.12 na jednym komputerze i jednej głowicy z akumulatorem: parowanie od nowa, odczyt Modbus i SML, komendy <code>stan</code>, <code>log</code> i <code>czuwanie</code>, sen przyciskiem i z bezczynności, budzenie i samoczynne połączenie. Na drugiej głowicy, z zasilaczem zamiast akumulatora: odczyt idący za zmianami napięcia, dymek o słabej baterii przy ok. 3,4 V, odcięcie (przy 3,19 V) i obudzenie przyciskiem. <strong>Nie sprawdzone:</strong> porzucanie znikniętego połączenia, przełączanie dwóch głowic, ponowienie snu po 20 s, prąd w uśpieniu.</li>
-    <li><strong>Obsługa przycisku w Opto BT: firmware 4cb70ec (20.12.2026; mostek bez zmian).</strong> Naciśnięcie liczy się dopiero po 50 ms stałego sygnału, więc chwilowe zakłócenie na przycisku nie przerywa usypiania, a krótki brak styku nie jest puszczeniem. Gdy samoczynne zasypianie przerwie samo nowe połączenie Bluetooth, głowica próbuje zasnąć ponownie po ok. 20 s. Głowica WiFi i dongle nie mają zmian w kodzie, ale zainstaluj je razem, żeby miały tę samą wersję. Sprawdzone 20.12 na jednym komputerze. Na tej wersji: WiFi przez dongle — SML 30 telegramów na 30 bez błędu i Modbus 3045 odpowiedzi bez błędu (ok. 1,5 min); BT — parowanie, połączenie i odcięcie słabej baterii (z zasilaczem zamiast akumulatora). Na wersji z tym samym kodem BT (inny numer): sen przyciskiem i budzenie, przerwanie zasypiania (udana druga próba; pierwsza niejednoznaczna), okno parowania, anulowanie kasowania pary (bez potwierdzenia para zostaje), sen po zamknięciu programu przy stałym SML, odczyt Modbus i SML. <strong>Nie sprawdzone:</strong> ponowienie snu po 20 s, kasowanie pary z potwierdzeniem na tym kodzie, prąd w uśpieniu.</li>
-    <li><strong>Drobne poprawki z przeglądów: firmware 750748d (WiFi, dongle i BT) i mostek 750748d (20.12.2026).</strong> Głowica BT: krótkie naciśnięcie przycisku w czasie mrugania przed samoczynnym snem przerywa zasypianie, po przerwaniu czas czuwania liczy się od nowa; połączenie, które zniknęło bez zgłoszenia, jest porzucane. Dongle: komendy diagnostyczne wykonywane po jednej. Mostek i instalator: drobne poprawki komunikatów i obsługi błędów. Głowica WiFi nie ma zmian w kodzie, ale zainstaluj ją razem z donglem, żeby miały tę samą wersję. Sprawdzone 20.12 na jednym komputerze: parowanie WiFi, cztery cykle snu i obudzenia WiFi, przerwanie zasypiania BT przyciskiem, sen i budzenie BT, cztery komendy skanu kanałów wklejone naraz w donglu oraz odczyt Modbus i SML (WiFi i BT). Nie sprawdzone: porzucanie znikniętego połączenia, komunikaty błędów instalatora na prawdziwej instalacji, parowanie BT od nowa i odcięcie słabej baterii na tym firmware (oba sprawdzone później tego dnia — odcięcie na 4cb70ec), prąd w uśpieniu.</li>
-    <li><strong>Nowe w mostku 71351e7 (20.12.2026, firmware bez zmian):</strong> okienko parowania nie zaznacza po cichu innej głowicy, gdy wybrana automatycznie wyjdzie z trybu parowania, a „Odśwież listę” zachowuje ręczny wybór; mostek nie łączy się z głowicą w trybie parowania (prawdopodobnie stąd część wcześniejszych komunikatów „brak serwisu NUS” — niepotwierdzone); komunikat „brak serwisu NUS” podaje też, co zwrócił Windows. Sprawdzone na jednym komputerze: oba zachowania okienka (relacja z testu), pomijanie głowicy w trybie parowania i powrót połączenia (5 razy, jedna głowica), parowanie oraz odczyt Modbus i SML. Nie sprawdzone na tej wersji: dwie głowice naraz w trybie parowania.</li>
-    <li><strong>Parowanie bez zgadywania z listy (firmware BT 70e3088 i mostek a6276dd, 20.12.2026):</strong> głowica w trybie parowania ogłasza to przez Bluetooth, a okienko parowania samo ją wybiera. Sprawdzone 20.12 na jednym komputerze i trzech głowicach: automatyczny wybór dwóch głowic z nowym firmware (mostek 70e3088, także gdy był połączony z inną, i a6276dd, który różni się tylko odświeżeniem listy po sparowaniu — samego odświeżenia nie potwierdziliśmy), dwie naraz w trybie parowania (nic nie jest zaznaczane), ręczny wybór głowicy ze starszym firmware. <strong>W czasie testów zdarzało się kilka razy, na różnych głowicach,</strong> że połączenie zwracało „brak serwisu NUS”, a dwa parowania z wyborem ręcznym się nie udały (kod Windows: Failed). Zwykle pomagała ponowna próba. Prawdopodobnie (niepotwierdzone) część tych przypadków to otwarte okno parowania w głowicy, która wtedy rozłącza już sparowany komputer — odczekaj minutę; przynajmniej jeden przypadek pozostaje niewyjaśniony. Później tego dnia odczyt Modbus i SML przez mostek na 70e3088 się udał; testów usypiania na 70e3088 nie powtarzaliśmy (kod usypiania bez zmian od fdc3ab2).</li>
-    <li><strong>Wcześniej 20.12.2026, firmware</strong> (WiFi i dongle cc12da2, BT fdc3ab2; tylko usypianie): przed snem wyłączane radio; w Opto BT aktywność w czasie mrugania przed samoczynnym snem przerywa zasypianie. Sprawdzone 20.12 na jednym komputerze: wersja WiFi z donglem — kilkanaście cykli uśpienia i obudzenia (przyciskiem i samoczynnie) bez restartu, także z odłączonym donglem; wersja BT — sen przyciskiem i samoczynny, przerwanie zasypiania (sprawdzone tylko poleceniem z komputera), odcięcie baterii poniżej 3,3 V (na drugiej płytce, z zasilaczem zamiast akumulatora), bez restartu. Część tych testów BT wykonano na kompilacji cc12da2 z identycznych źródeł. Później tego dnia sprawdzone też: odczyt Modbus i SML (WiFi przez dongle na cc12da2, BT przez mostek na 70e3088) oraz odcięcie baterii poniżej 3,3 V w wersji WiFi (z zasilaczem zamiast akumulatora). <strong>Nie sprawdzone:</strong> prąd w uśpieniu. Kilkanaście cykli nie dowodzi, że rzadki restart przy zasypianiu nie wróci.</li>
-    <li><strong>Nowe w mostku z 20.12.2026</strong> (program na komputerze): przycisk „Wyczyść komunikaty”, czerwony napis „Port com0com niedostępny” także przy starcie, pytanie przed odinstalowaniem, włączenie mostka z powrotem po nieudanej aktualizacji, polskie znaki w komunikatach Windows w okienku parowania. Sprawdzone 20.12 na jednym komputerze: napis o niedostępnym porcie i samoczynny powrót, czyszczenie komunikatów, okno przy skalowaniu 125% i 175%, odpowiedź „N” na pytanie przed odinstalowaniem; na wersji z 19.12: dymek o słabej baterii, „Kopiuj log”, porzucone okienko parowania, przełączanie dwóch głowic z listy, „Zakończ mostek”. Nie sprawdzone: włączenie mostka po nieudanej aktualizacji, polskie znaki w okienku parowania, start po restarcie Windows (potwierdzony później na 921ecc5), inny komputer.</li>
-    <li><strong>Nowe w mostku z 19.12.2026</strong> (sam program na komputerze, firmware bez zmian): bateria i siła sygnału u góry okna, dymek przy słabej baterii, własne nazwy głowic, parowanie krok po kroku w okienku, „Kopiuj log”, polskie znaki, mniejsza paczka. Sprawdzone na jednym komputerze: parowanie w okienku, połączenie oraz odczyt Modbus i SML (wersja z 19.12 18:14; późniejsza zmiana dotyczy ikony przy braku portu i odinstalowania); nazwę głowicy i komendę <code>stan</code> sprawdzono wcześniejszą wersją z tego samego dnia.</li>
-    <li><strong>Nowe w mostku z 17.12.2026</strong> (sam program na komputerze, firmware bez zmian): ikona przy zegarze zamiast okna na pasku zadań, okno z przyciskami ustawień oraz parowania i usuwania parowania, komunikaty skryptów po polsku, ponowne uruchomienie po awarii (po kilku z rzędu co minutę, z ostrzeżeniem). Sprawdzone na jednym komputerze i jednej głowicy: parowanie z przycisku w oknie, ponowne uruchomienie po wymuszonych awariach. Nie sprawdzone wtedy: skalowanie ekranu, start po restarcie Windows, inny komputer.</li>
-    <li><strong>Nowe w wydaniu z grudnia 2026 (po 13.12):</strong> poziomy baterii z pomarańczowymi błyskami diody (patrz tabela niżej), znacznik nowego zapytania czeka co najmniej 150 ms od ostatniego zapisu do licznika (mniej przesunięć odpowiedzi), ponawianie usypiania, gdy układ odrzuci zaśnięcie (próba poprawki restartu przy zasypianiu — niepotwierdzona, restart nadal może się zdarzyć). Zainstaluj firmware i nową paczkę mostka, potem sparuj od nowa.</li>
-    <li><strong>Nowe w wydaniach z 13.12.2026</strong> (opis przesuniętych odpowiedzi i wymóg z tego punktu zastępuje druga poprawka z 16.12, niżej): czas do uśpienia i czas trzymania przycisku liczone zegarem, który się nie cofa, ochrona przed samoczynnym cofnięciem liczników czasu w układzie ESP32-C6 (mogło restartować głowicę), ustawiona antena wraca po parowaniu, zabezpieczenie przed przypadkowym uśpieniem po błędzie zegara, usunięte komendy testowe <code>!ECHO</code> i <code>!STREAM</code>, a w nowej paczce mostka odrzucanie spóźnionych odpowiedzi licznika. Zainstaluj i firmware (Krok 1), i nową paczkę mostka (Krok 3), potem sparuj od nowa (Krok 4). <strong>Wymagane: czas oczekiwania na odpowiedź w programie licznika co najmniej 2 s</strong> (przy wolnym liczniku: czas jego najdłuższej odpowiedzi i jeszcze 2 s). Jeśli program ponowi zapytanie, zanim licznik zaczął odpowiadać na poprzednie, może dostać odpowiedź na poprzednie jako odpowiedź na nowe — z poprawną sumą kontrolną, więc tego nie zauważy. Tak stało się w teście 15.12; po poprawce tego nie widzieliśmy, ale przy wolnym liczniku nie możemy tego wykluczyć.</li>
-    <li><strong>Sprawdzone 14.12.2026</strong> (jedna głowica i komputer, <strong>bez licznika</strong>, mostek 047886a): parowanie, odrzucenie parowania bez przycisku, kasowanie pary, usypianie i budzenie przyciskiem, zasięg ok. 7 m przez dwie ściany i drzwi (moc 9 dBm) z samoczynnym powrotem, wyłączenie i włączenie Bluetooth w komputerze, komendy anteny i mocy w oknie mostka, panel ustawień na tej stronie (odczyt i zapis czasu czuwania). Odczyt licznika przez mostek sprawdziliśmy później (zob. niżej), mostkiem zbudowanym ze źródeł, a nie z gotowej paczki.</li>
-    <li><strong>Nowe w Opto BT (druga poprawka z 16.12.2026):</strong> w teście z udawanym licznikiem odpowiadającym po 400 ms i sztucznym zatorem 1,2 s firmware poprzedniego wydania dawał programowi cudzą odpowiedź (20 złych na 200 przy czasie oczekiwania 1 s). Teraz głowica rozpoznaje, że zapytanie utknęło w Bluetooth, czeka na odpowiedź licznika (najwyżej 2 s) i ją odrzuca. Wymaga <strong>nowego firmware głowicy i nowego mostka</strong>; po wgraniu firmware sparuj od nowa. Sprawdzone: w testach z zatorami 0 złych odpowiedzi (część zapytań bez odpowiedzi), na prawdziwym liczniku Modbus 19200 8N2 serie po 3000 odczytów bez błędu (mostek zbudowany ze źródeł). Dodatkowo godzinny test z udawanym licznikiem i testową wersją mostka (sztuczne zatory, licznik milczący lub gubiący odpowiedzi, przerywanie mostka w trakcie odczytu): 13 820 zapytań, 12 244 poprawne odpowiedzi, reszta bez odpowiedzi (także celowo, gdy licznik testowy milczał), 0 złych odpowiedzi, 0 restartów głowicy. Zalecany czas oczekiwania w programie: co najmniej 2 s. Licznik wolniejszy niż czas oczekiwania zachowuje się jak na kablu. Później na wydanym firmware z mostkiem z paczki (74bd71e) sprawdziliśmy DLMS 19200 (16.12, 98 z 98, krótki test) i SML z udawanym licznikiem (17.12, 10 minut, 597 telegramów, 0 błędów). IEC 62056-21 nie był sprawdzany.</li>
-    <li><strong>Sprawdzone 15 i 16.12.2026 na poprzednich wersjach</strong> (jeden komputer, dwie głowice, licznik Modbus 19200 8N2, mostek zbudowany ze źródeł, nie z paczki): dwa testy po 3 godziny, łącznie ok. 270 tys. zapytań; 16.12 (kod firmware wydania 3d2fe6a, inna kompilacja): 92 758 poprawnych odpowiedzi, 7 braków odpowiedzi, 0 złych odpowiedzi; 15.12 (firmware cc26547, przed poprawką znacznika): 7 braków i 4 przesunięte odpowiedzi w jednym zdarzeniu. Dodatkowo 34 minuty na drugiej głowicy: 2 braki, 0 złych. Z 9 braków w testach z logiem mostka (16.12 i 34 minuty na drugiej głowicy) 8 zbiegało się z <strong>zatorem zapisu przez Bluetooth po stronie komputera, ok. 1-1,5 s</strong> (zapis zawisał, odpowiedź licznika wracała po timeoucie 1 s; takie braki zdarzały się średnio raz na 26 minut); w jednym odpowiedź przyszła po ok. 1,5 s bez zarejestrowanego zatoru zapisu i tego opóźnienia nie wyjaśniamy; w teście z 15.12 nie mieliśmy logu mostka. Przyczyna nieustalona; możliwe współdzielone radio WiFi i Bluetooth komputera albo stos Bluetooth w Windows — nie sprawdzaliśmy innego komputera ani adaptera. W teście na drugiej głowicy jedna spóźniona odpowiedź dotarła do komputera po upływie czasu oczekiwania, a przed następnym zapytaniem; mostek jej nie odrzucił. Program testowy rozpoznał ją i pominął; program, który nie czyści bufora przed zapytaniem, mógłby ją wziąć za nową. Sen i budzenie: ok. 20 cykli wersji WiFi i 8 cykli wersji Bluetooth bez restartu głowicy; ścieżki ponawiania po odrzuconym śnie nie widzieliśmy w działaniu. Na obrazach wydania 3d2fe6a: 10 minut Modbus przez mostek (7705 odpowiedzi, 0 błędów) oraz 4 cykle uśpienia i obudzenia wersji Bluetooth.</li>
-    <li><strong>Sprawdzone 13.12.2026</strong> (jedna głowica, jeden komputer; mostek zbudowany ze źródeł, nie z paczki). Na wydaniu cc26547: odczyt Modbus przez mostek (5 minut bez błędów). Na wersjach z tego samego dnia poprzedzających usunięcie komend testowych: odczyt DLMS i SML; godzina Modbus bez błędów (przed ostatnią poprawką mostka, po niej krótkie próby); odrzucanie spóźnionej odpowiedzi przy DLMS; ochrona liczników czasu (sztuczne przesunięcia w wersji testowej, bez restartu); usypianie po zamknięciu mostka, po 5 minutach bez programu i przyciskiem oraz obudzenie przyciskiem z samoczynnym ponownym połączeniem.</li>
-    <li><strong>Sprawdzone na wcześniejszych wersjach roboczych z 12.12.2026</strong>, później nie powtórzone: 30 minut Modbus na akumulatorze bez błędów, powrót ustawionej anteny po parowaniu.</li>
-    <li>Antenę zewnętrzną sprawdziliśmy <strong>tylko bez podłączonej anteny</strong>.</li>
-    <li><strong>Niesprawdzone:</strong> praca ciągła dłuższa niż 3 godziny (24-72 h nigdy nie sprawdzaliśmy), licznik IEC 62056-21, pełna instalacja od zera (razem z com0com) na kolejnym komputerze (samą paczkę mostka zainstalowaliśmy 21.12 na drugim), parowanie kreatorem Ustawień Windows, prąd w uśpieniu, część sygnałów diod i alarmów (patrz niżej).</li>
-    <li><strong>Wymagania komputera:</strong> Windows 10/11 z Bluetooth 4.2 lub nowszym (starsze adaptery nie sparują się z głowicą) i <strong>sprawnym radiem</strong>. Tani dongle USB na układzie CSR (VID 0A12 PID 0001) odbierał głowicę tuż obok z poziomem ok. −93 dBm i zrywał połączenie, a telefon z tego samego miejsca −46 dBm. Przy kłopotach z łączeniem spróbuj innego radia (laptop, inny dongle BT 5.x, karta z zewnętrznymi antenami); konkretne modele przypuszczalnie lepsze, ale <strong>nie testowaliśmy</strong> żadnego.</li>
+<div class="panel">
+  <h2>Optogłowica Bluetooth</h2>
+  <p>Głowica łączy się z komputerem bezpośrednio przez Bluetooth, <strong>bez dongla USB</strong>. Program licznika korzysta z niej jak ze zwykłego portu COM.</p>
+  <ul style="margin:0;padding-left:20px">
+    <li><strong>Pierwszy raz:</strong> wykonaj po kolei kroki 1–4.</li>
+    <li><strong>Aktualizacja mostka:</strong> tylko Krok 3, bez ponownego parowania.</li>
+    <li><strong>Aktualizacja firmware głowicy:</strong> Krok 1, potem parowanie (Krok 4).</li>
   </ul>
 </div>
 
-<div class="grid">
+<div class="req">
+  <strong>Potrzebne:</strong>
+  <ul>
+    <li>komputer z <strong>Windows 10 lub 11 (64-bit)</strong> i Bluetooth 4.2 lub nowszym,</li>
+    <li>przeglądarka <strong>Chrome</strong> albo <strong>Edge</strong> i kabel USB-C z przewodami danych (do Kroku 1),</li>
+    <li>uprawnienia administratora (do Kroku 2),</li>
+    <li>w programie licznika czas oczekiwania na odpowiedź <strong>co najmniej 2 s</strong>, jeśli da się go ustawić (przy wolnym liczniku: czas jego najdłuższej odpowiedzi i jeszcze 2 s).</li>
+  </ul>
+</div>
+
+<div class="note">
+  <strong>To osobny firmware głowicy.</strong> Nie współpracuje z donglem. Żeby wrócić do wersji z donglem, zainstaluj głowicę ponownie w zakładce <a href="#" data-goto="tab-install">1. Instalacja</a> i sparuj ją z donglem.<br>
+  <strong>Masz firmware Bluetooth sprzed 10.12.2026?</strong> Zaktualizuj go koniecznie: pozwalał obcemu komputerowi w zasięgu sparować się bez naciskania przycisku. Wykonaj kroki 1, 3 i 4.
+</div>
+
+<div class="grid one">
 
   <div class="card">
     <h2>Krok 1: firmware BT w głowicy</h2>
     <div class="chip">XIAO ESP32-C6 · tylko głowica (dongle niepotrzebny)</div>
-    <div class="msg" style="display:block;border:2px solid var(--bad);background:var(--bad-soft);color:var(--bad);font-weight:600">
+    <div class="msg" style="display:block;margin:0 0 16px;border:2px solid var(--bad);background:var(--bad-soft);color:var(--bad);font-weight:600">
       Nie klikaj, jeśli głowica ma dalej współpracować z donglem. Wgranie firmware BT <strong>kasuje parę i ustawienia</strong> głowicy; powrót wymaga ponownej instalacji z zakładki 1 i ponownego parowania z donglem.
     </div>
     <ol class="steps">
@@ -854,20 +843,37 @@
   <div class="panel">
     <p>Program do odczytu licznika potrzebuje portu COM. Bluetooth LE nie daje takiego portu, więc używa się pary wirtualnych portów <strong>com0com</strong>: jeden port otwiera program licznika, drugi program-mostek (Krok 3), który przekazuje dane do głowicy.</p>
     <div class="note" style="margin:10px 0">
-      <strong>Uwaga:</strong> com0com 2.2.2.0 jest starym sterownikiem jądra (z 2009 r.; plik inf podaje numer 2.0.0.0) na licencji GPL i <strong>nie ma współczesnego podpisu Microsoft</strong>. Instalacja wymaga praw administratora i na części komputerów kończy się błędem <code>0xE0000223</code> albo sterownik się nie ładuje (przyczyna nie jest ustalona; podejrzewamy Secure Boot, ale to przypuszczenie). Nawet po udanej instalacji sterownik mógł nie wystartować. Podpis sterownika pochodzi od zewnętrznego wydawcy, a nie od Microsoft (WHQL) — oryginalny plik ReadMe w paczce opisuje to inaczej. <strong>Nie włączaj trybu testowego Windows (bcdedit /set testsigning on) bez namysłu</strong> — obniża bezpieczeństwo komputera. Zrób punkt przywracania systemu. Instalujesz na własną odpowiedzialność.
+      <strong>Uwaga:</strong> com0com to stary sterownik (2009 r.) <strong>bez współczesnego podpisu Microsoft</strong>. Na części komputerów instalacja kończy się błędem albo sterownik się nie uruchamia. Przed instalacją zrób punkt przywracania systemu. Instalujesz na własną odpowiedzialność.
     </div>
     <p><a class="btn" href="download/com0com-2.2.2.0-x64.zip" download>Pobierz com0com 2.2.2.0 (x64, ok. 100 kB)</a></p>
     <p class="small">Pliki sterownika są oryginalne, bez zmian (tylko wersja x64; SHA-256 pliku <code>com0com.sys</code>: <code>317406309fda1c3b…f8827</code>). Dodaliśmy <code>CZYTAJ-TO.txt</code> i tekst licencji <code>license.txt</code>. Autor com0com: Vyacheslav Frolov; licencja GNU GPL w wersji 2. <a href="download/com0com-2.2.2.0-zrodla.zip" download>Kod źródłowy com0com 2.2.2.0</a> (oryginalne archiwum, ok. 200 kB); strona projektu: <a href="http://com0com.sourceforge.net/" target="_blank" rel="noopener">com0com.sourceforge.net</a>.</p>
     <ol class="steps">
       <li>Rozpakuj archiwum. Otwórz <strong>Wiersz polecenia jako administrator</strong> i przejdź do katalogu <code>com0com\x64</code> poleceniem <code>cd /d "pełna ścieżka do tego katalogu"</code>.</li>
-      <li>Sprawdź, czy para już nie istnieje: <code>setupc.exe list</code>. Jeśli coś pokazuje, <strong>nie twórz drugiej</strong>, tylko przejdź do punktu o zmianie nazw.</li>
+      <li>Sprawdź, czy para już nie istnieje: <code>setupc.exe list</code>. Jeśli coś pokazuje, <strong>nie twórz drugiej</strong>, tylko rozwiń niżej „Para portów już istnieje”.</li>
       <li>Zainstaluj parę portów: <code>setupc.exe install PortName=COM40 PortName=COM41,dcd=ropen</code> (<code>dcd=ropen</code>: mostek wie, kiedy program ma port otwarty, i nie oddaje starych odpowiedzi). Jeśli te numery są zajęte, wybierz inne wolne. Polecenie może trwać kilka minut.</li>
-      <li>Jeśli zobaczysz błąd <code>0xE0000223</code>: uruchom ponownie komputer, potem (jako administrator, w tym samym katalogu) <code>pnputil /add-driver com0com.inf /install</code>. Potem sprawdź <code>setupc.exe list</code>; jeśli pary nie ma, powtórz polecenie z poprzedniego punktu. U nas to pomogło, gwarancji nie ma.</li>
-      <li>Gdy para już istnieje jako <code>CNCA0</code> i <code>CNCB0</code> albo pod zajętymi numerami, zmień nazwy: <code>setupc.exe change CNCA0 PortName=COM40</code> i <code>setupc.exe change CNCB0 PortName=COM41</code>. Lista: <code>setupc.exe list</code>.</li>
-      <li>Para założona wcześniej, bez <code>dcd=ropen</code>: <code>setupc.exe change CNCB0 dcd=ropen</code> (jeśli <code>setupc.exe list</code> pokazuje parę z innym numerem, np. <code>CNCB1</code>, użyj go; instalator mostka z Kroku 3 proponuje to sam).</li>
       <li>Sprawdź w Menedżerze urządzeń (grupa <em>com0com - serial port emulators</em>), czy oba porty mają stan OK.</li>
-      <li>Usunięcie pary: <code>setupc.exe remove 0</code> (administrator). Pełna dezinstalacja sterownika: <code>setupc.exe uninstall</code> (administrator), potem restart komputera.</li>
     </ol>
+    <details>
+      <summary>Para portów już istnieje</summary>
+      <ul>
+        <li>Gdy para już istnieje jako <code>CNCA0</code> i <code>CNCB0</code> albo pod zajętymi numerami, zmień nazwy: <code>setupc.exe change CNCA0 PortName=COM40</code> i <code>setupc.exe change CNCB0 PortName=COM41</code>. Lista: <code>setupc.exe list</code>.</li>
+        <li>Para założona wcześniej, bez <code>dcd=ropen</code>: <code>setupc.exe change CNCB0 dcd=ropen</code> (jeśli <code>setupc.exe list</code> pokazuje parę z innym numerem, np. <code>CNCB1</code>, użyj go; instalator mostka z Kroku 3 proponuje to sam).</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Błąd instalacji albo sterownik się nie uruchamia</summary>
+      <ul>
+        <li>Jeśli zobaczysz błąd <code>0xE0000223</code>: uruchom ponownie komputer, potem (jako administrator, w tym samym katalogu) <code>pnputil /add-driver com0com.inf /install</code>. Potem sprawdź <code>setupc.exe list</code>; jeśli pary nie ma, powtórz polecenie <code>setupc.exe install …</code>. U nas to pomogło, gwarancji nie ma.</li>
+        <li>Przyczyna nie jest ustalona; podejrzewamy Secure Boot, ale to przypuszczenie. <strong>Nie włączaj bez namysłu trybu testowego Windows</strong> (<code>bcdedit /set testsigning on</code>) — obniża bezpieczeństwo komputera.</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Usuwanie i informacje o sterowniku</summary>
+      <ul>
+        <li>Usunięcie pary: <code>setupc.exe remove 0</code> (administrator). Pełna dezinstalacja sterownika: <code>setupc.exe uninstall</code> (administrator), potem restart komputera.</li>
+        <li>Plik inf sterownika podaje numer 2.0.0.0. Podpis pochodzi od zewnętrznego wydawcy, a nie od Microsoft (WHQL) — oryginalny plik ReadMe w paczce opisuje to inaczej.</li>
+      </ul>
+    </details>
   </div>
 </section>
 
@@ -888,7 +894,7 @@
     <ol class="steps">
       <li>Jeśli dioda głowicy nie błyska, obudź ją przyciskiem (ok. 1 s; włączoną takie przytrzymanie usypia). Przyłóż ją do licznika.</li>
       <li>Otwórz okno mostka (kliknij jego ikonę przy zegarze, czasem pod strzałką ^: zielona kropka = połączony, szara = czeka) i poczekaj, aż pojawi się w nim <strong>„Most działa”</strong> (zwykle kilka–kilkanaście sekund). Jeśli program miał port otwarty wcześniej i nie ma danych, zamknij w nim port i otwórz ponownie.</li>
-      <li>W programie licznika wybierz <strong>pierwszy port pary</strong> (w przykładzie <strong>COM40</strong>). Drugi (COM41) zajmuje mostek. Który port wybrać, jest też napisane w oknie mostka. Po odczycie zamknij program licznika. <strong>Ustaw w programie czas oczekiwania na odpowiedź co najmniej 2 s</strong> — krótszy może spowodować przyjęcie odpowiedzi na poprzednie zapytanie (szczegóły wyżej w „Stan wariantu”).</li>
+      <li>W programie licznika wybierz <strong>pierwszy port pary</strong> (w przykładzie <strong>COM40</strong>). Drugi (COM41) zajmuje mostek. Który port wybrać, jest też napisane w oknie mostka. Po odczycie zamknij program licznika. <strong>Ustaw w programie czas oczekiwania na odpowiedź co najmniej 2 s</strong> — krótszy może spowodować przyjęcie odpowiedzi na poprzednie zapytanie. Jeśli programu nie da się tak ustawić, nietypową wartość odczytaj drugi raz.</li>
       <li>Prędkość i parzystość mostek przekazuje z programu licznika do głowicy; liczby bitów stopu zwykle nie trzeba poprawiać.</li>
     </ol>
     <p><strong>Instrukcja w programie:</strong> przycisk „Instrukcja” w oknie mostka (także w menu ikony przy zegarze). Przy pierwszym uruchomieniu otwiera się sama.</p>
@@ -896,7 +902,9 @@
     <p><strong>Komunikaty głosowe</strong> (mostek od 23.12.2026): przy otwartym porcie, słabej baterii głowicy i nowszej wersji mostek oprócz dymka mówi po polsku. Domyślnie są włączone. <strong>Wyłączanie i włączanie:</strong> kliknij <strong>prawym przyciskiem</strong> ikonę mostka przy zegarze (czasem pod strzałką ^) i wybierz „Komunikaty głosowe”. Ptaszek oznacza, że są włączone; ustawienie zostaje zapamiętane. Potrzebny jest polski głos Windows — bez niego zostają same dymki.</p>
     <p><img src="menu-glosu.png" width="184" height="87" alt="Menu ikony mostka przy zegarze: Pokaż okno, Instrukcja, Komunikaty głosowe (zaznaczone), Zakończ mostek"></p>
     <p><strong>Ustawienia głowicy w oknie mostka:</strong> kliknij przycisk (działa od razu; przy antenie i czyszczeniu historii zapyta o potwierdzenie; gdy program licznika wysyła zapytania, przyciski są szare, żeby nie opóźniać odczytu, i włączają się ok. 10 s po ostatnim) albo wpisz komendę i naciśnij Enter; <code>pomoc</code> pokazuje listę (<code>stan</code>, <code>antena wew</code> / <code>zew</code>, <code>moc</code>, <code>czuwanie</code>). Komenda <code>log</code> pokazuje historię zdarzeń i problemów głowicy, <code>log czysc</code> ją czyści (nie wpisuj w trakcie odczytu licznika). Masz starszy mostek? Pobierz paczkę ponownie i uruchom <code>Zainstaluj.cmd</code>.</p>
-    <p><strong>Gdy nie działa</strong> — kliknij „Sprawdź połączenie” w oknie mostka (otwiera je kliknięcie ikony z kropką przy zegarze) i popraw to, co jest na czerwono. Szczegóły są w ostatnim komunikacie w oknie:</p>
+    <p><strong>Gdy nie działa</strong> — kliknij „Sprawdź połączenie” w oknie mostka (otwiera je kliknięcie ikony z kropką przy zegarze) i popraw to, co jest na czerwono. Szczegóły są w ostatnim komunikacie w oknie.</p>
+    <details>
+    <summary>Komunikaty mostka — co oznaczają i co zrobić</summary>
     <div class="table-wrap"><table>
       <thead><tr><th>Komunikat</th><th>Co zrobić</th></tr></thead>
       <tbody>
@@ -917,6 +925,7 @@
         <tr><td>UWAGA: zapis … trwał N ms</td><td>zator zapisu przez Bluetooth po stronie komputera (w naszych testach braki odpowiedzi z tego powodu średnio raz na 26 minut, 1-1,5 s); nie jest to awaria — ustaw w programie licznika czas oczekiwania co najmniej 2 s</td></tr>
         <tr><td>UWAGA: pierwsza odpowiedź po N ms</td><td>odpowiedź przyszła później niż po 0,5 s: zator zapisu przez Bluetooth albo po prostu wolny licznik lub długa odpowiedź; czas oczekiwania w programie ma być wyraźnie dłuższy niż N</td></tr>
         <tr><td>UWAGA: znacznik !Q: odrzucono N B …</td><td>normalne: mostek odrzucił spóźnioną odpowiedź na poprzednie zapytanie, żeby nie trafiła do nowego</td></tr>
+        <tr><td>Zapytania wstrzymane na N ms…</td><td>program pyta szybciej, niż licznik odpowiada (np. głowica zdjęta z licznika). Sprawdź, czy głowica leży na liczniku; odczyt wraca sam</td></tr>
         <tr><td>Znacznik zapytania nie wraca…</td><td>mostek działa dalej, tylko bez odrzucania spóźnionych odpowiedzi; uruchom ponownie głowicę (uśpij i obudź przyciskiem)</td></tr>
         <tr><td>com0com dcd=ropen: WYŁĄCZONE</td><td>wykonaj polecenie z komunikatu i uruchom mostek od nowa (albo jeszcze raz <code>Zainstaluj.cmd</code>)</td></tr>
         <tr><td>dcd=ropen … jeszcze NIE działa / sterownik com0com jeszcze go nie używa</td><td>uruchom komputer ponownie</td></tr>
@@ -932,6 +941,7 @@
         <tr><td>Program licznika nie odbiera danych</td><td>normalne, gdy program ma zamknięty port, a licznik sam nadaje</td></tr>
       </tbody>
     </table></div>
+    </details>
     <p class="small" style="margin:10px 0 0">Komunikaty są też w pliku <code>%LOCALAPPDATA%\OptoBtBridge\mostek.log</code>. Po awarii mostek uruchamia się ponownie sam. Zamknięcie okna tylko je chowa; po „Zakończ mostek” z menu ikony (prawy przycisk) uruchom <code>Uruchom.cmd</code> z folderu <code>%LOCALAPPDATA%\OptoBtBridge</code> (wklej ten adres w pasku Eksploratora plików) albo zaloguj się do Windows od nowa. Nie uruchamiaj do tego <code>Zainstaluj.cmd</code> ze starej rozpakowanej paczki — zainstalowałby starszy mostek.</p>
     <p class="small" style="margin:10px 0 0">Odinstalowanie: <code>Odinstaluj.cmd</code>. Otwarty port programu trzyma głowicę obudzoną (z ustawieniem <code>dcd=ropen</code> każdy, bez niego — gdy program włącza DTR; także przy samym nasłuchu), więc po odczycie zamykaj program licznika. Bez tego ustawienia program, który nie włącza DTR i tylko słucha, może nie utrzymać głowicy obudzonej (zaśnie po kilku minutach).</p>
   </div>
@@ -960,8 +970,8 @@
 </section>
 
 <section class="info">
-  <h2>Dodatkowo: sprawdzenie odczytu bez com0com (skrypt Pythona)</h2>
-  <div class="panel">
+  <details>
+    <summary>Dla zaawansowanych: sprawdzenie odczytu bez com0com (skrypt Pythona)</summary>
     <p>Do sprawdzenia, czy głowica czyta licznik, nie potrzeba portu COM. Skrypt Pythona łączy się z głowicą przez BLE (najpierw sparuj w Windows, Krok 4; <strong>zakończ mostek</strong> (prawy przycisk na ikonie przy zegarze), bo głowica obsługuje jedno połączenie naraz) i czyta licznik:</p>
     <p><a class="btn secondary" href="download/bleak_licznik.py" download>Pobierz bleak_licznik.py</a></p>
     <ol class="steps">
@@ -970,7 +980,7 @@
       <li>Inne tryby: <code>modbus [adres] [n]</code> (19200, domyślnie 8E1), <code>dlms [n]</code> (SNRM → UA, 19200 8N1), <code>surowy [baud] [sek]</code> (tylko liczy bajty).</li>
     </ol>
     <p class="small">Skrypt tylko czyta i pyta, nic nie zmienia poza formatem UART głowicy. Telegramy SML zaczynają się od bajtów <code>1B 1B 1B 1B 01 01 01 01</code>.</p>
-  </div>
+  </details>
 </section>
 
 <section class="info">
@@ -1088,7 +1098,7 @@
   <div class="panel">
     <ul style="margin:0 0 10px;padding-left:20px">
       <li><strong>Format portu (prędkość, bity, parzystość, stop):</strong> ustawiany z komputera komendą <code>!FMT</code>. Program-mostek przekazuje ustawienia z programu licznika, a skrypt Pythona ustawia je sam dla wybranego trybu. Głowica zawsze odbiera z 1 bitem stopu; drugi bit dodaje tylko przy nadawaniu.</li>
-      <li><strong>Czas czuwania:</strong> domyślnie bez połączenia z komputerem głowica zasypia po 60 s, a gdy komputer jest połączony, ale nic nie zapisuje (sam nasłuch), po 5 min (mostek sam odnawia czuwanie, dopóki program trzyma otwarty port — z włączonym <code>dcd=ropen</code> każdy, bez niego z włączonym DTR). Można ustawić od 1 do 30 min. Podłączona do USB komputera nie zasypia. Obudzenie: przycisk ok. 1 s.</li>
+      <li><strong>Czas czuwania:</strong> domyślnie bez połączenia z komputerem głowica zasypia po 60 s, a gdy komputer jest połączony, ale nic nie zapisuje (sam nasłuch), po 5 min (mostek sam odnawia czuwanie, dopóki program trzyma otwarty port — z włączonym <code>dcd=ropen</code> każdy, bez niego z włączonym DTR). Można ustawić od 1 do 30 min. Jeśli program czyta co kilka minut i zamyka port, wydłuż czas czuwania, bo zastanie głowicę uśpioną. Podłączona do USB komputera nie zasypia. Obudzenie: przycisk ok. 1 s.</li>
       <li><strong>Antena, moc nadawania, czas czuwania:</strong> ustawiane z tej strony (wyżej) albo komendami w oknie mostka — wpisz <code>pomoc</code> i naciśnij Enter.</li>
       <li><strong>Dostęp do danych:</strong> wymaga szyfrowanego, sparowanego łącza. Niesparowany klient zostaje rozłączony po 15 s od połączenia, jeśli nie ma otwartego okna parowania.</li>
     </ul>
@@ -1115,10 +1125,117 @@
   <h2>Gdy nie działa</h2>
   <div class="panel">
     <ul style="margin:0;padding-left:20px">
+      <li><strong>Głowica się nie łączy albo łącze się zrywa:</strong> przysuń komputer do głowicy. Jeśli to nie pomaga, przyczyną może być słabe radio Bluetooth w komputerze, np. tani dongle USB — spróbuj innego adaptera. Adaptery starsze niż Bluetooth 4.2 nie sparują się z głowicą.</li>
       <li><strong>Windows zgłasza „No Bluetooth adapter found” (skrypt) albo nie widzi głowicy:</strong> włącz Bluetooth (Ustawienia) i sprawdź w Menedżerze urządzeń, że radio nie ma stanu „nieznane”; dongle USB wyjmij i włóż ponownie, najlepiej do portu z tyłu obudowy.</li>
       <li><strong>Skrypt: <code>Not connected</code> albo brak usług danych / <code>Unreachable</code>:</strong> sprawdź poziom sygnału (np. telefonem z nRF Connect albo skanerem BLE). Bardzo słaby poziom z bliska (u nas −93 dBm) wskazywał na słabe radio komputera; dobry odbiór z telefonu to ok. −46 dBm. Spróbuj innego radia. Potem usuń stare sparowanie w Windows i na głowicy i sparuj od nowa.</li>
       <li><strong>Zielony błysk i zaraz po nim czerwony (co 2 s):</strong> brak działającego łącza z komputerem — nie połączony albo połączony bez sparowania lub bez włączonych powiadomień (patrz tabela diod).</li>
       <li><strong>Głowica nie ma portu COM:</strong> pewnie śpi — obudź przyciskiem ok. 1 s i podłącz kabel; z kablem z komputera nie zaśnie.</li>
+    </ul>
+  </div>
+</section>
+
+</section>
+
+<!-- ============================================================ HISTORIA ZMIAN -->
+<section class="tab" id="sec-hist" role="tabpanel" aria-labelledby="tab-hist">
+
+<section class="info" style="margin-top:0">
+  <h2>Historia zmian</h2>
+  <p class="small">Zawsze instaluj najnowsze wersje. Głowicę WiFi i dongle wgrywaj razem.</p>
+  <details open>
+    <summary>24 grudnia 2026</summary>
+    <div class="table-wrap"><table class="hist">
+      <thead><tr><th scope="col">Co</th><th scope="col">Wersja</th><th scope="col">Co nowego</th></tr></thead>
+      <tbody>
+        <tr><td>Mostek</td><td><code>6a179fc</code></td><td><strong>Aktualna wersja.</strong> Dużo rzadziej zła wartość, gdy program licznika czeka na odpowiedź bardzo krótko (w teście 1 na 1200 prób, poprzednio 25 na 1600).</td></tr>
+        <tr><td>Mostek</td><td><code>d23dc7a</code></td><td>Przy wyłączonym Bluetooth okienko parowania mówi, co zrobić, i nie usuwa działającego parowania.</td></tr>
+        <tr><td>Mostek</td><td><code>9b9d82e</code></td><td>Czytelniejsze okno „Sprawdź połączenie” po zakończonym odczycie; parowanie zablokowane na czas odczytu; instalator prosi, żeby nie zamykać okna.</td></tr>
+      </tbody>
+    </table></div>
+  </details>
+  <details open>
+    <summary>23 grudnia 2026</summary>
+    <div class="table-wrap"><table class="hist">
+      <thead><tr><th scope="col">Co</th><th scope="col">Wersja</th><th scope="col">Co nowego</th></tr></thead>
+      <tbody>
+        <tr><td>Mostek</td><td><code>24c974f</code></td><td>Szybsza pierwsza odpowiedź po otwarciu portu; wcześniej niektóre programy jej nie doczekiwały.</td></tr>
+        <tr><td>Mostek</td><td><code>fec3db8</code></td><td>Koniec złych wartości po dłuższej ciszy licznika.</td></tr>
+        <tr><td>Mostek</td><td><code>a8f0855</code></td><td>Dużo mniej złych wartości przy krótkim czasie oczekiwania w programie.</td></tr>
+        <tr><td>Mostek</td><td><code>21a693e</code></td><td>Nowe okno „Sprawdź połączenie”: pokazuje kolorami, co działa, a co poprawić.</td></tr>
+        <tr><td>Mostek</td><td><code>9a3bdea</code></td><td>Instrukcja obsługi w programie.</td></tr>
+        <tr><td>Mostek</td><td><code>5db3c26</code></td><td>Komunikaty głosowe po polsku; można je wyłączyć w menu ikony.</td></tr>
+        <tr><td>Mostek</td><td><code>b7fd4af</code></td><td>Po zamknięciu programu licznika głowica zasypia wcześniej, co oszczędza baterię.</td></tr>
+        <tr><td>Mostek</td><td><code>9a64590</code></td><td>Obsługa ustawienia <code>dcd=ropen</code>, przypomnienie o otwartym porcie, ochrona przed starą odpowiedzią po zacięciu Bluetooth.</td></tr>
+        <tr><td>Głowica WiFi i dongle</td><td><code>8cf71f9</code></td><td><strong>Aktualna wersja.</strong> Program, który nie używa sygnału DTR, nie dostaje już starej odpowiedzi po ponownym otwarciu portu (rzadki wyjątek: zamknięcie portu dokładnie w chwili przyjścia odpowiedzi).</td></tr>
+      </tbody>
+    </table></div>
+  </details>
+  <details>
+    <summary>21–22 grudnia 2026</summary>
+    <div class="table-wrap"><table class="hist">
+      <thead><tr><th scope="col">Co</th><th scope="col">Wersja</th><th scope="col">Co nowego</th></tr></thead>
+      <tbody>
+        <tr><td>Głowica WiFi i dongle</td><td><code>43bfc50</code></td><td>22.12: po zamknięciu portu dane z licznika są odrzucane, więc stara odpowiedź nie trafia do następnego odczytu. Ta sama poprawka w mostku z 22.12.</td></tr>
+        <tr><td>Głowice i dongle</td><td><code>2186547</code></td><td>21.12: dioda ostrzega o słabej baterii także w czasie odczytu. <strong>Dla głowicy Bluetooth to aktualna wersja.</strong></td></tr>
+        <tr><td>Mostek</td><td>—</td><td>21.12: mostek sam przerywa operację Bluetooth, na którą Windows nie odpowiada przez 15 s.</td></tr>
+      </tbody>
+    </table></div>
+  </details>
+  <details>
+    <summary>20 grudnia 2026</summary>
+    <div class="table-wrap"><table class="hist">
+      <thead><tr><th scope="col">Co</th><th scope="col">Wersja</th><th scope="col">Co nowego</th></tr></thead>
+      <tbody>
+        <tr><td>Głowice i dongle</td><td><code>07f1029</code></td><td>Bezpieczne zasypianie w trakcie nadawania do licznika (wcześniej możliwy restart).</td></tr>
+        <tr><td>Głowice i dongle</td><td><code>05aa2b6</code></td><td>Dodatkowe zabezpieczenie przy zasypianiu i więcej danych diagnostycznych.</td></tr>
+        <tr><td>Głowica Bluetooth</td><td><code>ac41e48</code></td><td>Częstszy pomiar baterii w czasie połączenia.</td></tr>
+        <tr><td>Głowica Bluetooth</td><td><code>4cb70ec</code></td><td>Pewniejsza obsługa przycisku, odporna na zakłócenia.</td></tr>
+        <tr><td>Głowice, dongle, mostek</td><td><code>750748d</code></td><td>Przycisk przerywa samoczynne zasypianie głowicy Bluetooth; drobne poprawki komunikatów.</td></tr>
+        <tr><td>Mostek</td><td><code>71351e7</code></td><td>Mostek nie łączy się z głowicą, która jest w trybie parowania; okienko zachowuje ręczny wybór.</td></tr>
+        <tr><td>Głowica Bluetooth</td><td><code>70e3088</code></td><td>Parowanie bez wybierania z listy: okienko samo znajduje głowicę w trybie parowania.</td></tr>
+        <tr><td>Mostek</td><td>—</td><td>Przycisk „Wyczyść komunikaty”, napis o niedostępnym porcie com0com, pytanie przed odinstalowaniem.</td></tr>
+      </tbody>
+    </table></div>
+  </details>
+  <details>
+    <summary>10–19 grudnia 2026</summary>
+    <div class="table-wrap"><table class="hist">
+      <thead><tr><th scope="col">Co</th><th scope="col">Wersja</th><th scope="col">Co nowego</th></tr></thead>
+      <tbody>
+        <tr><td>Mostek</td><td>—</td><td>19.12: bateria i sygnał u góry okna, własne nazwy głowic, parowanie krok po kroku, „Kopiuj log”.</td></tr>
+        <tr><td>Mostek</td><td>—</td><td>17.12: ikona przy zegarze, okno z przyciskami, samoczynne uruchomienie po awarii.</td></tr>
+        <tr><td>Głowica Bluetooth i mostek</td><td>—</td><td>16.12: ochrona przed odpowiedzią na inne zapytanie, gdy Bluetooth się zatnie.</td></tr>
+        <tr><td>Głowice</td><td>—</td><td>13.12: ochrona przed błędem zegara układu ESP32-C6, który mógł restartować głowicę.</td></tr>
+        <tr><td>Głowica Bluetooth</td><td>—</td><td><strong>10.12: poprawka bezpieczeństwa.</strong> Parowanie jest możliwe tylko po naciśnięciu przycisku głowicy.</td></tr>
+      </tbody>
+    </table></div>
+  </details>
+</section>
+
+<section class="info">
+  <h2>Sprawdzone na prawdziwym liczniku</h2>
+  <div class="panel">
+    <div class="table-wrap"><table class="hist">
+      <thead><tr><th scope="col">Test</th><th scope="col">WiFi z donglem</th><th scope="col">Bluetooth z mostkiem</th></tr></thead>
+      <tbody>
+        <tr><td>Modbus, godzina bez przerwy</td><td>74 209 zapytań, bez błędów</td><td>44 723 zapytania, bez błędów (wcześniejsza wersja mostka, 9b9d82e)</td></tr>
+        <tr><td>SML</td><td>bez błędów (krótkie testy)</td><td>300 telegramów w 5 minut, bez błędów</td></tr>
+        <tr><td>DLMS 19200 (nawiązanie i rozłączenie sesji)</td><td>270 z 270</td><td>270 z 270</td></tr>
+        <tr><td>Słaby sygnał, Modbus</td><td>10 minut: 5053 zapytania, 2,3% bez odpowiedzi, 0 złych wartości</td><td>400 prób: 3 bez odpowiedzi, 0 złych wartości; przy przenoszeniu łącze zrywało się i wracało samo</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small" style="margin:10px 0 0">Testy z 23 i 24 grudnia 2026, Windows 11, po jednej głowicy każdego rodzaju.</p>
+  </div>
+</section>
+
+<section class="info">
+  <h2>Znane ograniczenia</h2>
+  <div class="panel">
+    <ul style="margin:0;padding-left:20px">
+      <li>Program, który czeka na odpowiedź bardzo krótko (ok. 0,1 s), może nie dostać odpowiedzi, a bardzo rzadko dostać wartość z poprzedniego zapytania. Ustaw co najmniej 2 s, a jeśli się nie da, nietypową wartość odczytaj drugi raz.</li>
+      <li>Dwa zapytania wysłane przez Bluetooth prawie naraz mogą dać złą wartość w dwóch pierwszych odpowiedziach albo brak odpowiedzi. Program powinien poczekać na odpowiedź, zanim wyśle następne zapytanie.</li>
+      <li>Głowica WiFi bardzo rzadko restartowała się przy zasypianiu. Zabezpieczenia dodano, a w testach po nich restart się nie powtórzył, ale jego przyczyna nie jest ustalona.</li>
+      <li><strong>Jeszcze nie sprawdzone:</strong> liczniki IEC 62056-21, antena zewnętrzna z podłączoną anteną, pobór prądu w uśpieniu, wielodniowa praca bez przerwy, godzinny odczyt na aktualnej wersji mostka, mostek w Windows 10 oraz ostrzeżenie o słabej baterii i samoczynne wyłączenie w aktualnej wersji WiFi.</li>
     </ul>
   </div>
 </section>
@@ -1162,6 +1279,17 @@
     } catch (e) {
       el.textContent = "";
     }
+  });
+
+  // Te same numery w tabeli "Aktualne wersje" (tekst w HTML jest zapasem, gdy manifest się nie wczyta).
+  document.querySelectorAll("[data-ver-manifest]").forEach(async (el) => {
+    try {
+      const m = await (await fetch(el.dataset.verManifest, { cache: "no-store" })).json();
+      if (m.version) el.textContent = m.version;
+    } catch (e) {}
+  });
+  document.querySelectorAll("[data-ver-mostek]").forEach((el) => {
+    el.textContent = document.getElementById("mostek-wersja").textContent;
   });
 
   // Tylko dongle w normalnej pracy (TinyUSB CDC); głowica i dongle w trybie
