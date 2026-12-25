@@ -326,7 +326,7 @@
   <div class="table-wrap"><table class="ver">
     <tr><th scope="row">Głowica WiFi i dongle</th><td><span data-ver-manifest="manifest-opto.json">8cf71f9 (2026-12-23)</span></td><td>instalacja niżej na tej zakładce</td></tr>
     <tr><th scope="row">Głowica Bluetooth</th><td><span data-ver-manifest="manifest-bt.json">2186547 (2026-12-21)</span></td><td>zakładka <a href="#" data-goto="tab-bt">5. Opto BT</a>, Krok 1</td></tr>
-    <tr><th scope="row">Program-mostek (Bluetooth)</th><td><span data-ver-mostek>2026-12-24 11:00 6a179fc</span></td><td>zakładka <a href="#" data-goto="tab-bt">5. Opto BT</a>, Krok 3</td></tr>
+    <tr><th scope="row">Program-mostek (Bluetooth)</th><td><span data-ver-mostek>2026-12-25 10:05 735dd85</span></td><td>zakładka <a href="#" data-goto="tab-bt">5. Opto BT</a>, Krok 3</td></tr>
   </table></div>
   <p class="small" style="margin:10px 0 0"><strong>Masz starszą wersję? Zaktualizuj ją koniecznie</strong> (głowicę WiFi i dongle zawsze razem, potem sparuj). Starsze wersje, zwłaszcza mostek sprzed 23.12.2026, 21:44, mogły w niektórych sytuacjach oddać programowi wartość z innego zapytania. Co się zmieniło: <a href="#" data-goto="tab-hist">6. Historia zmian</a>.</p>
 </div>
@@ -882,12 +882,13 @@
   <div class="panel">
     <p>Mostek łączy drugi port pary z głowicą przez Bluetooth. Sam znajduje parę com0com, sam łączy się z głowicą i startuje razem z Windows. Nie wymaga instalowania .NET.</p>
     <p><a class="btn" href="download/opto-bt-mostek-win-x64.zip" download>Pobierz program-mostek (Windows 64-bit, ok. 52 MB)</a></p>
-    <p class="small">Wersja mostka do pobrania: <strong id="mostek-wersja">2026-12-24 11:00 6a179fc</strong>. Swoją zobaczysz w oknie mostka przy starcie albo po komendzie <code>wersja</code> (mostek bez tej komendy jest starszy). U góry okna widać baterię i siłę sygnału połączonej głowicy (odczyt przy połączeniu, a w czasie pracy programu licznika co ok. 1 minutę, przy ciągłym odczycie bez przerw co ok. 15 minut), a przy słabej baterii pokaże się dymek przy zegarze. Przy uruchomieniu mostek pyta tę stronę o najnowszy numer i gdy jest nowsza wersja, pisze o tym w oknie i pokazuje dymek przy zegarze — sam niczego nie pobiera ani nie instaluje. Żeby to wyłączyć, utwórz pusty plik <code>bez-sprawdzania.txt</code> w folderze <code>%LOCALAPPDATA%\OptoBtBridge</code>.</p>
+    <p class="small">Wersja mostka do pobrania: <strong id="mostek-wersja">2026-12-25 10:05 735dd85</strong>. Swoją zobaczysz w oknie mostka przy starcie albo po komendzie <code>wersja</code> (mostek bez tej komendy jest starszy). U góry okna widać baterię i siłę sygnału połączonej głowicy (odczyt przy połączeniu, a w czasie pracy programu licznika co ok. 1 minutę, przy ciągłym odczycie bez przerw co ok. 15 minut), a przy słabej baterii pokaże się dymek przy zegarze. Przy uruchomieniu mostek pyta tę stronę o najnowszy numer i gdy jest nowsza wersja, otwiera okno aktualizacji. Pobiera i instaluje ją dopiero, gdy klikniesz <strong>Pobierz i zainstaluj</strong>. Żeby wyłączyć to sprawdzanie, utwórz pusty plik <code>bez-sprawdzania.txt</code> w folderze <code>%LOCALAPPDATA%\OptoBtBridge</code>.</p>
+    <p><strong>Aktualizacja:</strong> kliknij „Sprawdź aktualizacje” w oknie mostka (mostek od 25.12.2026) — sam pobierze nową wersję, zainstaluje ją i uruchomi się od nowa. Najpierw zamknij program licznika. Parowanie i ustawienia zostają. Starszy mostek zaktualizuj raz tak jak przy instalacji poniżej.</p>
     <p><strong>Instalacja (raz):</strong></p>
     <ol class="steps">
       <li>Najpierw Krok 1 (firmware BT w głowicy) i Krok 2 (com0com).</li>
       <li>Rozpakuj <strong>całe</strong> archiwum do zwykłego folderu (nie uruchamiaj plików z wnętrza ZIP).</li>
-      <li>Uruchom <code>Zainstaluj.cmd</code> (dwuklik, bez administratora). Programy nie są podpisane cyfrowo, więc Windows może ostrzec przed uruchomieniem („Więcej informacji” → „Uruchom mimo to”). Uruchamiaj tylko plik pobrany z tej strony. Przed instalacją zamknij programy licznika. Instalator może zapytać o ustawienie com0com <code>dcd=ropen</code>: kliknij „Tak” i zgódź się w oknie Windows (potrzebne konto lub hasło administratora). Po „Nie” mostek działa, ale program bez DTR może dostać starą odpowiedź. Nie zamykaj czarnego okna instalatora, dopóki nie napisze „Zainstalowano” — to on włącza mostek.</li>
+      <li>Uruchom <code>Zainstaluj.cmd</code> (dwuklik, bez administratora). Programy nie są podpisane cyfrowo, więc Windows może ostrzec przed uruchomieniem („Więcej informacji” → „Uruchom mimo to”). Uruchamiaj tylko plik pobrany z tej strony. Przed instalacją zamknij programy licznika. Instalator może zapytać o ustawienie com0com <code>dcd=ropen</code>: kliknij „Tak” i zgódź się w oknie Windows (potrzebne konto lub hasło administratora). Po „Nie” mostek działa, ale program bez DTR może dostać starą odpowiedź. Gdy okno instalacji pokaże „Zainstalowano – mostek działa”, wszystko gotowe, a rozpakowany folder możesz usunąć.</li>
       <li>Sparuj głowicę z komputerem (Krok 4).</li>
     </ol>
     <p><strong>Codzienne użycie:</strong></p>
@@ -899,9 +900,9 @@
     </ol>
     <p><strong>Instrukcja w programie:</strong> przycisk „Instrukcja” w oknie mostka (także w menu ikony przy zegarze). Przy pierwszym uruchomieniu otwiera się sama.</p>
     <p><strong>Sprawdź połączenie:</strong> przycisk w oknie mostka pokazuje kolorami, co działa, a co trzeba poprawić: porty com0com, <code>dcd=ropen</code>, Bluetooth, parowanie, połączenie z głowicą, bateria, sygnał i odpowiedzi licznika. Gdy głowica nie jest sparowana albo mostek nie może się z nią połączyć, jest tam też przycisk „Sparuj głowicę”.</p>
-    <p><strong>Komunikaty głosowe</strong> (mostek od 23.12.2026): przy otwartym porcie, słabej baterii głowicy i nowszej wersji mostek oprócz dymka mówi po polsku. Domyślnie są włączone. <strong>Wyłączanie i włączanie:</strong> kliknij <strong>prawym przyciskiem</strong> ikonę mostka przy zegarze (czasem pod strzałką ^) i wybierz „Komunikaty głosowe”. Ptaszek oznacza, że są włączone; ustawienie zostaje zapamiętane. Potrzebny jest polski głos Windows — bez niego zostają same dymki.</p>
+    <p><strong>Komunikaty głosowe</strong> (mostek od 23.12.2026): przy otwartym porcie i słabej baterii głowicy mostek oprócz dymka mówi po polsku; mówi też, gdy otwiera okno o nowszej wersji. Domyślnie są włączone. <strong>Wyłączanie i włączanie:</strong> kliknij <strong>prawym przyciskiem</strong> ikonę mostka przy zegarze (czasem pod strzałką ^) i wybierz „Komunikaty głosowe”. Ptaszek oznacza, że są włączone; ustawienie zostaje zapamiętane. Potrzebny jest polski głos Windows — bez niego zostają same dymki.</p>
     <p><img src="menu-glosu.png" width="184" height="87" alt="Menu ikony mostka przy zegarze: Pokaż okno, Instrukcja, Komunikaty głosowe (zaznaczone), Zakończ mostek"></p>
-    <p><strong>Ustawienia głowicy w oknie mostka:</strong> kliknij przycisk (działa od razu; przy antenie i czyszczeniu historii zapyta o potwierdzenie; gdy program licznika wysyła zapytania, przyciski są szare, żeby nie opóźniać odczytu, i włączają się ok. 10 s po ostatnim) albo wpisz komendę i naciśnij Enter; <code>pomoc</code> pokazuje listę (<code>stan</code>, <code>antena wew</code> / <code>zew</code>, <code>moc</code>, <code>czuwanie</code>). Komenda <code>log</code> pokazuje historię zdarzeń i problemów głowicy, <code>log czysc</code> ją czyści (nie wpisuj w trakcie odczytu licznika). Masz starszy mostek? Pobierz paczkę ponownie i uruchom <code>Zainstaluj.cmd</code>.</p>
+    <p><strong>Ustawienia głowicy w oknie mostka:</strong> kliknij przycisk (działa od razu; przy antenie i czyszczeniu historii zapyta o potwierdzenie; gdy program licznika wysyła zapytania, przyciski są szare, żeby nie opóźniać odczytu, i włączają się ok. 10 s po ostatnim) albo wpisz komendę i naciśnij Enter; <code>pomoc</code> pokazuje listę (<code>stan</code>, <code>antena wew</code> / <code>zew</code>, <code>moc</code>, <code>czuwanie</code>). Komenda <code>log</code> pokazuje historię zdarzeń i problemów głowicy, <code>log czysc</code> ją czyści (nie wpisuj w trakcie odczytu licznika). Masz starszy mostek? Zaktualizuj go.</p>
     <p><strong>Gdy nie działa</strong> — kliknij „Sprawdź połączenie” w oknie mostka (otwiera je kliknięcie ikony z kropką przy zegarze) i popraw to, co jest na czerwono. Szczegóły są w ostatnim komunikacie w oknie.</p>
     <details>
     <summary>Komunikaty mostka — co oznaczają i co zrobić</summary>
@@ -927,7 +928,7 @@
         <tr><td>UWAGA: znacznik !Q: odrzucono N B …</td><td>normalne: mostek odrzucił spóźnioną odpowiedź na poprzednie zapytanie, żeby nie trafiła do nowego</td></tr>
         <tr><td>Zapytania wstrzymane na N ms…</td><td>program pyta szybciej, niż licznik odpowiada (np. głowica zdjęta z licznika). Sprawdź, czy głowica leży na liczniku; odczyt wraca sam</td></tr>
         <tr><td>Znacznik zapytania nie wraca…</td><td>mostek działa dalej, tylko bez odrzucania spóźnionych odpowiedzi; uruchom ponownie głowicę (uśpij i obudź przyciskiem)</td></tr>
-        <tr><td>com0com dcd=ropen: WYŁĄCZONE</td><td>wykonaj polecenie z komunikatu i uruchom mostek od nowa (albo jeszcze raz <code>Zainstaluj.cmd</code>)</td></tr>
+        <tr><td>com0com dcd=ropen: WYŁĄCZONE</td><td>wykonaj polecenie z komunikatu i uruchom mostek od nowa (albo jeszcze raz <code>Zainstaluj.cmd</code> z paczki)</td></tr>
         <tr><td>dcd=ropen … jeszcze NIE działa / sterownik com0com jeszcze go nie używa</td><td>uruchom komputer ponownie</td></tr>
         <tr><td>program ponowił zapytanie, gdy poprzednie utknęło w Bluetooth</td><td>nic nie rób: do licznika poszło tylko pierwsze zapytanie. Po zapisie do licznika bez odpowiedzi sprawdź odczytem, czy się wykonał</td></tr>
         <tr><td>program trzyma port otwarty i od N min nic nie wysyła</td><td>zamknij program po odczycie — otwarty port trzyma głowicę obudzoną</td></tr>
@@ -937,13 +938,14 @@
         <tr><td>program nie odbiera danych - najstarsze są porzucane</td><td>dane przychodzą szybciej, niż program je odbiera, albo program przestał czytać port — zamknij go i otwórz od nowa, potem powtórz odczyt</td></tr>
         <tr><td>BLE: Windows nie odpowiedział w 15 s / Rozłączono BLE / Połączenie zakończone: …</td><td>nic nie rób: mostek połączy się sam; potem powtórz odczyt. Gdy się powtarza, przysuń głowicę albo wyłącz i włącz Bluetooth w Windows</td></tr>
         <tr><td>powrót na antenę wewnętrzną z braku połączenia</td><td>ustawiona jest antena zewnętrzna, a głowica nie mogła się przez nią połączyć — sprawdź antenę albo ustaw <code>antena wew</code></td></tr>
-        <tr><td>JEST NOWSZA WERSJA MOSTKA (także dymek przy zegarze)</td><td>pobierz nową paczkę z tej strony, rozpakuj i uruchom <code>Zainstaluj.cmd</code></td></tr>
+        <tr><td>JEST NOWSZA WERSJA MOSTKA</td><td>kliknij „Zainstaluj nową wersję” w oknie mostka; w mostku sprzed 25.12.2026 pobierz paczkę z tej strony, rozpakuj i uruchom <code>Zainstaluj.cmd</code></td></tr>
+        <tr><td>Nie zaktualizowano / Nie zainstalowano</td><td>przeczytaj przyczynę w oknie i kliknij „Spróbuj ponownie”; gdy to nie pomaga, pobierz paczkę z tej strony i uruchom <code>Zainstaluj.cmd</code>. Poprzedni mostek zostaje</td></tr>
         <tr><td>Program licznika nie odbiera danych</td><td>normalne, gdy program ma zamknięty port, a licznik sam nadaje</td></tr>
       </tbody>
     </table></div>
     </details>
-    <p class="small" style="margin:10px 0 0">Komunikaty są też w pliku <code>%LOCALAPPDATA%\OptoBtBridge\mostek.log</code>. Po awarii mostek uruchamia się ponownie sam. Zamknięcie okna tylko je chowa; po „Zakończ mostek” z menu ikony (prawy przycisk) uruchom <code>Uruchom.cmd</code> z folderu <code>%LOCALAPPDATA%\OptoBtBridge</code> (wklej ten adres w pasku Eksploratora plików) albo zaloguj się do Windows od nowa. Nie uruchamiaj do tego <code>Zainstaluj.cmd</code> ze starej rozpakowanej paczki — zainstalowałby starszy mostek.</p>
-    <p class="small" style="margin:10px 0 0">Odinstalowanie: <code>Odinstaluj.cmd</code>. Otwarty port programu trzyma głowicę obudzoną (z ustawieniem <code>dcd=ropen</code> każdy, bez niego — gdy program włącza DTR; także przy samym nasłuchu), więc po odczycie zamykaj program licznika. Bez tego ustawienia program, który nie włącza DTR i tylko słucha, może nie utrzymać głowicy obudzonej (zaśnie po kilku minutach).</p>
+    <p class="small" style="margin:10px 0 0">Komunikaty są też w pliku <code>%LOCALAPPDATA%\OptoBtBridge\mostek.log</code>. Po awarii mostek uruchamia się ponownie sam. Zamknięcie okna tylko je chowa; po „Zakończ mostek” z menu ikony (prawy przycisk) włącz go z menu Start: „Mostek Opto BT”.</p>
+    <p class="small" style="margin:10px 0 0">Odinstalowanie: <code>Odinstaluj.cmd</code> z folderu <code>%LOCALAPPDATA%\OptoBtBridge</code> (wklej ten adres w pasku Eksploratora plików). Otwarty port programu trzyma głowicę obudzoną (z ustawieniem <code>dcd=ropen</code> każdy, bez niego — gdy program włącza DTR; także przy samym nasłuchu), więc po odczycie zamykaj program licznika. Bez tego ustawienia program, który nie włącza DTR i tylko słucha, może nie utrzymać głowicy obudzonej (zaśnie po kilku minutach).</p>
   </div>
 </section>
 
@@ -957,7 +959,7 @@
     </ol>
     <p>Głowica ze starszym firmware (przed <code>70e3088</code>) nie wybierze się sama: wybierz ją z listy, obudź (przycisk ok. 1 s), kliknij <strong>Dalej</strong>, potem przytrzymaj przycisk 3–10 s i kliknij <strong>Sparuj</strong>. Gdy w trybie parowania jest kilka głowic naraz, okienko niczego nie zaznacza — wybierz właściwą z listy.</p>
     <p>Mostka nie trzeba zamykać. Gdy Bluetooth w komputerze jest wyłączony, okienko pokaże czerwone pole; włącz Bluetooth, a odblokuje się samo. Jeśli po kliknięciu „Dalej” zostawisz okienko bez działania, zamknie się samo po 5 minutach.</p>
-    <p><strong>Zapas</strong> (gdy okienko nie działa): <code>Sparuj.cmd</code> z paczki (Krok 3) albo link „Parowanie w czarnym oknie”. Czarne okno prosi o naciśnięcie klawisza, samo zamyka mostek i usuwa stare sparowanie; dopiero gdy o to poprosi, przytrzymaj przycisk głowicy 3–10 s, puść i naciśnij klawisz. Po zamknięciu tego okna w połowie mostek włączy się sam po kilku sekundach; stare parowanie mogło już zostać usunięte — wtedy uruchom parowanie jeszcze raz.</p>
+    <p><strong>Zapas</strong> (gdy okienko nie działa): <code>Sparuj.cmd</code> z folderu <code>%LOCALAPPDATA%\OptoBtBridge</code> albo link „Parowanie w czarnym oknie”. Czarne okno prosi o naciśnięcie klawisza, samo zamyka mostek i usuwa stare sparowanie; dopiero gdy o to poprosi, przytrzymaj przycisk głowicy 3–10 s, puść i naciśnij klawisz. Po zamknięciu tego okna w połowie mostek włączy się sam po kilku sekundach; stare parowanie mogło już zostać usunięte — wtedy uruchom parowanie jeszcze raz.</p>
     <p>Przycisk <strong>Nazwij</strong> nadaje głowicy własną nazwę (bez emoji), a <strong>Kopiuj log</strong> kopiuje komunikaty do wysłania przy problemie. <strong>Wyczyść komunikaty</strong> usuwa je z okna i z pliku logu (historia w głowicy zostaje). Czerwony napis <strong>Port com0com niedostępny</strong> oznacza, że brakuje pary portów albo port mostka zajął inny program. <strong>Usuń parowanie</strong> usuwa sparowanie z komputera (głowica nie jest do tego potrzebna); bez wybranej nazwy usuwa parowania wszystkich głowic <code>OptoBT</code>. Parowanie usuwa i dodaje tylko głowicę, którą znajdzie (bez wybranej nazwy, gdy widzi dwie, niczego nie zmienia).</p>
     <ol class="steps">
       <li>Sukces: dioda głowicy świeci <strong>2 s na zielono</strong>. Czerwone miganie oznacza, że się nie udało — sparuj jeszcze raz. Sam napis „Sparowane” w Windows nie wystarcza.</li>
@@ -999,7 +1001,7 @@
       <li><strong>Zakończ mostek</strong> (prawy przycisk na ikonie przy zegarze, „Zakończ mostek”) — głowica obsługuje tylko jedno połączenie naraz.</li>
       <li>Jeśli dioda głowicy nie błyska, obudź ją przyciskiem (ok. 1 s; włączoną takie przytrzymanie usypia). Kliknij <strong>Połącz z głowicą</strong> i wybierz z listy <code>OptoBT-…</code>.</li>
       <li>Wybierz ustawienie i kliknij <strong>Zapisz</strong> obok niego. Głowica pamięta je po wyłączeniu.</li>
-      <li>Kliknij <strong>Rozłącz</strong> i uruchom z powrotem mostek (<code>Uruchom.cmd</code> z folderu <code>%LOCALAPPDATA%\OptoBtBridge</code> (wklej ten adres w pasku Eksploratora plików)), żeby czytać licznik.</li>
+      <li>Kliknij <strong>Rozłącz</strong> i uruchom z powrotem mostek (menu Start, „Mostek Opto BT”), żeby czytać licznik.</li>
     </ol>
     <div class="conn">
       <button class="btn" id="bs-connect">Połącz z głowicą</button>
@@ -1143,11 +1145,20 @@
   <h2>Historia zmian</h2>
   <p class="small">Zawsze instaluj najnowsze wersje. Głowicę WiFi i dongle wgrywaj razem.</p>
   <details open>
+    <summary>25 grudnia 2026</summary>
+    <div class="table-wrap"><table class="hist">
+      <thead><tr><th scope="col">Co</th><th scope="col">Wersja</th><th scope="col">Co nowego</th></tr></thead>
+      <tbody>
+        <tr><td>Mostek</td><td><code>735dd85</code></td><td><strong>Aktualna wersja.</strong> Aktualizacja jednym kliknięciem w oknie mostka, nowe okno instalacji i skrót w menu Start.</td></tr>
+      </tbody>
+    </table></div>
+  </details>
+  <details open>
     <summary>24 grudnia 2026</summary>
     <div class="table-wrap"><table class="hist">
       <thead><tr><th scope="col">Co</th><th scope="col">Wersja</th><th scope="col">Co nowego</th></tr></thead>
       <tbody>
-        <tr><td>Mostek</td><td><code>6a179fc</code></td><td><strong>Aktualna wersja.</strong> Dużo rzadziej zła wartość, gdy program licznika czeka na odpowiedź bardzo krótko (w teście 1 na 1200 prób, poprzednio 25 na 1600).</td></tr>
+        <tr><td>Mostek</td><td><code>6a179fc</code></td><td>Dużo rzadziej zła wartość, gdy program licznika czeka na odpowiedź bardzo krótko (w teście 1 na 1200 prób, poprzednio 25 na 1600).</td></tr>
         <tr><td>Mostek</td><td><code>d23dc7a</code></td><td>Przy wyłączonym Bluetooth okienko parowania mówi, co zrobić, i nie usuwa działającego parowania.</td></tr>
         <tr><td>Mostek</td><td><code>9b9d82e</code></td><td>Czytelniejsze okno „Sprawdź połączenie” po zakończonym odczycie; parowanie zablokowane na czas odczytu; instalator prosi, żeby nie zamykać okna.</td></tr>
       </tbody>
