@@ -394,7 +394,7 @@
   <h2>Po instalacji</h2>
   <p><strong>Dongle nie pojawia się jako porty COM?</strong> Jeśli w Menedżerze urządzeń widać „Optoglowica” w „Inne urządzenia”: prawy klik → Aktualizuj sterownik → Przeglądaj mój komputer → Pozwól mi wybrać z listy → Porty (COM i LPT) → Microsoft → „Urządzenie szeregowe USB”. Gdy kończy się błędem „Usługa Plug and Play nie jest dostępna”, uruchom komputer ponownie z podłączonym donglem. Dongle zgłasza pobór do 500 mA: na koncentratorze bez własnego zasilacza albo słabym porcie komputer może go nie uruchomić — podłącz go wtedy wprost do komputera albo do huba z zasilaczem.</p>
   <p>Program odczytowy ustawiasz na <strong>port danych</strong> dongla — prędkość, bity danych, parzystość i bity stopu ustawione w programie dongle przekazuje do głowicy. Drugi port dongla (diagnostyczny) służy do parowania i sprawdzania stanu — obsługuje go zakładka <a href="#" data-goto="tab-term">Parowanie i diagnostyka</a>. Port USB-C głowicy służy tylko do wgrywania i logów.</p>
-  <p><strong>Timeout odpowiedzi w programie:</strong> wyraźnie dłuższy niż najdłuższa odpowiedź. Zalecane wartości:</p>
+  <p><strong>Timeout odpowiedzi w programie:</strong> wyraźnie dłuższy niż najdłuższa odpowiedź. Zalecane wartości dla głowicy WiFi z donglem:</p>
   <ul>
     <li>Modbus 19200: do ok. 20 rejestrów <strong>100 ms</strong>, 125 rejestrów co najmniej <strong>250 ms</strong>,</li>
     <li>Modbus 9600: do ok. 20 rejestrów <strong>200 ms</strong>, 125 rejestrów co najmniej <strong>450 ms</strong>,</li>
@@ -402,8 +402,9 @@
     <li>IEC 62056-21 przy 300 bd: co najmniej <strong>3 s</strong>,</li>
     <li>przy słabym sygnale dodaj co najmniej <strong>300 ms</strong>.</li>
   </ul>
+  <p><strong>Przez Bluetooth (<a href="#" data-goto="tab-bt">Opto BT</a>) ustaw co najmniej 2 s</strong>, a przy wolnym liczniku czas jego najdłuższej odpowiedzi i jeszcze 2 s. Zbyt krótki czas może dać brak odpowiedzi albo wartość z poprzedniego zapytania, bez żadnego komunikatu o błędzie.</p>
   <details>
-    <summary>Dla dociekliwych: skąd te wartości i co się dzieje przy krótszym czasie</summary>
+    <summary>Dla dociekliwych: skąd wartości dla WiFi i co się dzieje przy krótszym czasie</summary>
     <p>Głowica przekazuje odpowiedź dopiero po jej końcu (ciszy na linii), a dłuższą niż ok. 512 B paczkami (pierwsza po odebraniu ok. 600 B; poniżej 9600 bd paczki idą co ok. 0,9–1,0 s, już od ok. 24–27 B przy 300 bd), więc liczy się czas reakcji licznika + czas nadania odpowiedzi (ok. 0,57 ms na bajt przy 19200, 1,15 ms przy 9600; 8N1 ok. 10% krócej) + kilka ms radia.</p>
     <p>DLMS: do całej ramki dolicz 1,15 ms na bajt; zapas wyliczony, zmierzono tylko krótkie odpowiedzi (ok. 30 B). Dodatek 300 ms przy słabym sygnale to wartość orientacyjna.</p>
     <p>Dolna granica Modbusa (zmierzona na jednym liczniku, 19200 8N2): odpowiedź dociera do PC po 21–41 ms (razem z radiem), więc timeout do 30 ms daje brak odpowiedzi albo cudzą odpowiedź; najkrótszy bezpieczny timeout wyszedł 40 ms przy dobrym sygnale, ale 80 ms przy −94 dBm (przy 60 ms tylko ok. 94% odpowiedzi i 2 złe; 70 ms nie mierzono). To są dolne granice z pomiarów, nie zalecenia: przy dobrym sygnale nie mniej niż 70 ms, przy słabym nie mniej niż 80 ms; ustawiaj wartości zalecane powyżej (100 ms, a przy słabym sygnale z dodatkiem co najmniej 300 ms). Poniżej 9600 bd licz: 25 ms + bajty × 11 bitów / prędkość + zapas co najmniej 100 ms.</p>
@@ -1258,7 +1259,7 @@
   <h2>Znane ograniczenia</h2>
   <div class="panel">
     <ul style="margin:0;padding-left:20px">
-      <li>Program, który czeka na odpowiedź bardzo krótko (ok. 0,1 s), może nie dostać odpowiedzi, a bardzo rzadko dostać wartość z poprzedniego zapytania. Ustaw co najmniej 2 s, a jeśli się nie da, nietypową wartość odczytaj drugi raz.</li>
+      <li>Program, który czeka na odpowiedź zbyt krótko (przez Bluetooth np. ok. 0,1 s), może nie dostać odpowiedzi, a bardzo rzadko dostać wartość z poprzedniego zapytania. Przez Bluetooth ustaw co najmniej 2 s, a dla głowicy WiFi wartości z zakładki 1. Jeśli programu nie da się tak ustawić, nietypową wartość odczytaj drugi raz.</li>
       <li>Dwa zapytania wysłane przez Bluetooth prawie naraz mogą dać złą wartość w dwóch pierwszych odpowiedziach albo brak odpowiedzi. Program powinien poczekać na odpowiedź, zanim wyśle następne zapytanie.</li>
       <li>Głowica WiFi bardzo rzadko restartowała się przy zasypianiu. Zabezpieczenia dodano, a w testach po nich restart się nie powtórzył, ale jego przyczyna nie jest ustalona.</li>
       <li><strong>Jeszcze nie sprawdzone:</strong> liczniki IEC 62056-21, antena zewnętrzna z podłączoną anteną, pobór prądu w uśpieniu, wielodniowa praca bez przerwy, godzinny odczyt na aktualnej wersji mostka, mostek w Windows 10, ostrzeżenie o słabej baterii i samoczynne wyłączenie w aktualnej wersji WiFi oraz część rzadkich sygnałów diod (alarmy).</li>
