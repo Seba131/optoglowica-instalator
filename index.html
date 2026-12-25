@@ -326,7 +326,7 @@
   <div class="table-wrap"><table class="ver">
     <tr><th scope="row">Głowica WiFi i dongle</th><td><span data-ver-manifest="manifest-opto.json">8cf71f9 (2026-12-23)</span></td><td>instalacja niżej na tej zakładce</td></tr>
     <tr><th scope="row">Głowica Bluetooth</th><td><span data-ver-manifest="manifest-bt.json">2186547 (2026-12-21)</span></td><td>zakładka <a href="#" data-goto="tab-bt">5. Opto BT</a>, Krok 1</td></tr>
-    <tr><th scope="row">Program-mostek (Bluetooth)</th><td><span data-ver-mostek>2026-12-25 10:51 79ceb09</span></td><td>zakładka <a href="#" data-goto="tab-bt">5. Opto BT</a>, Krok 3</td></tr>
+    <tr><th scope="row">Program-mostek (Bluetooth)</th><td><span data-ver-mostek>2026-12-25 11:55 d1496b3</span></td><td>zakładka <a href="#" data-goto="tab-bt">5. Opto BT</a>, Krok 3</td></tr>
   </table></div>
   <p class="small" style="margin:10px 0 0"><strong>Masz starszą wersję? Zaktualizuj ją koniecznie</strong> (głowicę WiFi i dongle zawsze razem, potem sparuj). Starsze wersje, zwłaszcza mostek sprzed 23.12.2026, 21:44, mogły w niektórych sytuacjach oddać programowi wartość z innego zapytania. Co się zmieniło: <a href="#" data-goto="tab-hist">6. Historia zmian</a>.</p>
 </div>
@@ -394,7 +394,21 @@
   <h2>Po instalacji</h2>
   <p><strong>Dongle nie pojawia się jako porty COM?</strong> Jeśli w Menedżerze urządzeń widać „Optoglowica” w „Inne urządzenia”: prawy klik → Aktualizuj sterownik → Przeglądaj mój komputer → Pozwól mi wybrać z listy → Porty (COM i LPT) → Microsoft → „Urządzenie szeregowe USB”. Gdy kończy się błędem „Usługa Plug and Play nie jest dostępna”, uruchom komputer ponownie z podłączonym donglem. Dongle zgłasza pobór do 500 mA: na koncentratorze bez własnego zasilacza albo słabym porcie komputer może go nie uruchomić — podłącz go wtedy wprost do komputera albo do huba z zasilaczem.</p>
   <p>Program odczytowy ustawiasz na <strong>port danych</strong> dongla — prędkość, bity danych, parzystość i bity stopu ustawione w programie dongle przekazuje do głowicy. Drugi port dongla (diagnostyczny) służy do parowania i sprawdzania stanu — obsługuje go zakładka <a href="#" data-goto="tab-term">Parowanie i diagnostyka</a>. Port USB-C głowicy służy tylko do wgrywania i logów.</p>
-  <p><strong>Timeout odpowiedzi w programie:</strong> wyraźnie dłuższy niż najdłuższa odpowiedź. Głowica przekazuje odpowiedź dopiero po jej końcu (ciszy na linii), a dłuższą niż ok. 512 B paczkami (pierwsza po odebraniu ok. 600 B; poniżej 9600 bd paczki idą co ok. 0,9–1,0 s, już od ok. 24–27 B przy 300 bd), więc liczy się czas reakcji licznika + czas nadania odpowiedzi (ok. 0,57 ms na bajt przy 19200, 1,15 ms przy 9600; 8N1 ok. 10% krócej) + kilka ms radia. Przykłady: Modbus 19200 do ok. 20 rejestrów — <strong>100 ms</strong>, 125 rejestrów — co najmniej <strong>250 ms</strong>; Modbus 9600 do ok. 20 rejestrów — <strong>200 ms</strong>, 125 rejestrów — co najmniej <strong>450 ms</strong>; DLMS 9600 do ok. 200 B — co najmniej <strong>500 ms</strong>, do ok. 350 B — <strong>650 ms</strong>, dłużej — <strong>1000 ms</strong> (timeout do pierwszych danych, do całej ramki dolicz 1,15 ms na bajt; zapas wyliczony; zmierzono tylko krótkie odpowiedzi, ok. 30 B); IEC 62056-21 przy 300 bd — co najmniej <strong>3 s</strong>; przy słabym sygnale dodaj co najmniej 300 ms (wartość orientacyjna). Dolna granica Modbusa (zmierzona na jednym liczniku, 19200 8N2): odpowiedź dociera do PC po 21–41 ms (razem z radiem), więc timeout do 30 ms daje brak odpowiedzi albo cudzą odpowiedź; najkrótszy bezpieczny timeout wyszedł 40 ms przy dobrym sygnale, ale 80 ms przy −94 dBm (przy 60 ms tylko ok. 94% odpowiedzi i 2 złe; 70 ms nie mierzono). To są dolne granice z pomiarów, nie zalecenia: przy dobrym sygnale nie mniej niż 70 ms, przy słabym nie mniej niż 80 ms; ustawiaj wartości zalecane powyżej (100 ms, a przy słabym sygnale z dodatkiem co najmniej 300 ms). Poniżej 9600 bd licz: 25 ms + bajty × 11 bitów / prędkość + zapas co najmniej 100 ms. Program, który po timeoucie nie czyści bufora wejściowego przed następnym zapytaniem, może przy zbyt krótkim timeoucie wziąć spóźnioną odpowiedź na <em>poprzednie</em> zapytanie za bieżącą — z poprawną sumą kontrolną, czyli wartość innego rejestru bez żadnego błędu. Urządzenia ograniczają to: jeśli licznik zdążył zacząć odpowiadać na poprzednie zapytanie, zanim dotarło nowe, tę odpowiedź odrzucają — kosztem tego, że przy wolnym dostarczeniu zapytania (powtórzenia radiowe albo czekanie głowicy na koniec poprzedniej odpowiedzi) dongle wstrzymuje następne o to samo opóźnienie (najwyżej 3 s; przy powtórzeniach radiowych opóźnienie może rosnąć), więc przy milczącym liczniku program może dostawać timeouty. Nie chroni to programu, którego timeout jest krótszy niż czas, w jakim licznik zaczyna odpowiadać (tak samo jak na kablu).</p>
+  <p><strong>Timeout odpowiedzi w programie:</strong> wyraźnie dłuższy niż najdłuższa odpowiedź. Zalecane wartości:</p>
+  <ul>
+    <li>Modbus 19200: do ok. 20 rejestrów <strong>100 ms</strong>, 125 rejestrów co najmniej <strong>250 ms</strong>,</li>
+    <li>Modbus 9600: do ok. 20 rejestrów <strong>200 ms</strong>, 125 rejestrów co najmniej <strong>450 ms</strong>,</li>
+    <li>DLMS 9600 (do pierwszych danych): do ok. 200 B co najmniej <strong>500 ms</strong>, do ok. 350 B <strong>650 ms</strong>, dłużej <strong>1000 ms</strong>,</li>
+    <li>IEC 62056-21 przy 300 bd: co najmniej <strong>3 s</strong>,</li>
+    <li>przy słabym sygnale dodaj co najmniej <strong>300 ms</strong>.</li>
+  </ul>
+  <details>
+    <summary>Dla dociekliwych: skąd te wartości i co się dzieje przy krótszym czasie</summary>
+    <p>Głowica przekazuje odpowiedź dopiero po jej końcu (ciszy na linii), a dłuższą niż ok. 512 B paczkami (pierwsza po odebraniu ok. 600 B; poniżej 9600 bd paczki idą co ok. 0,9–1,0 s, już od ok. 24–27 B przy 300 bd), więc liczy się czas reakcji licznika + czas nadania odpowiedzi (ok. 0,57 ms na bajt przy 19200, 1,15 ms przy 9600; 8N1 ok. 10% krócej) + kilka ms radia.</p>
+    <p>DLMS: do całej ramki dolicz 1,15 ms na bajt; zapas wyliczony, zmierzono tylko krótkie odpowiedzi (ok. 30 B). Dodatek 300 ms przy słabym sygnale to wartość orientacyjna.</p>
+    <p>Dolna granica Modbusa (zmierzona na jednym liczniku, 19200 8N2): odpowiedź dociera do PC po 21–41 ms (razem z radiem), więc timeout do 30 ms daje brak odpowiedzi albo cudzą odpowiedź; najkrótszy bezpieczny timeout wyszedł 40 ms przy dobrym sygnale, ale 80 ms przy −94 dBm (przy 60 ms tylko ok. 94% odpowiedzi i 2 złe; 70 ms nie mierzono). To są dolne granice z pomiarów, nie zalecenia: przy dobrym sygnale nie mniej niż 70 ms, przy słabym nie mniej niż 80 ms; ustawiaj wartości zalecane powyżej (100 ms, a przy słabym sygnale z dodatkiem co najmniej 300 ms). Poniżej 9600 bd licz: 25 ms + bajty × 11 bitów / prędkość + zapas co najmniej 100 ms.</p>
+    <p>Program, który po timeoucie nie czyści bufora wejściowego przed następnym zapytaniem, może przy zbyt krótkim timeoucie wziąć spóźnioną odpowiedź na <em>poprzednie</em> zapytanie za bieżącą — z poprawną sumą kontrolną, czyli wartość innego rejestru bez żadnego błędu. Urządzenia ograniczają to: jeśli licznik zdążył zacząć odpowiadać na poprzednie zapytanie, zanim dotarło nowe, tę odpowiedź odrzucają — kosztem tego, że przy wolnym dostarczeniu zapytania (powtórzenia radiowe albo czekanie głowicy na koniec poprzedniej odpowiedzi) dongle wstrzymuje następne o to samo opóźnienie (najwyżej 3 s; przy powtórzeniach radiowych opóźnienie może rosnąć), więc przy milczącym liczniku program może dostawać timeouty. Nie chroni to programu, którego timeout jest krótszy niż czas, w jakim licznik zaczyna odpowiadać (tak samo jak na kablu).</p>
+  </details>
   <p class="small">Ponadto: zapytanie wysyłaj jednym zapisem; czas między znakami przy odbiorze co najmniej 1,5 s przy dobrym sygnale, 3 s przy słabym (długa odpowiedź przychodzi paczkami: od 9600 bd co 512 B, poniżej 9600 bd co ok. 0,9–1,0 s); przy utracie danych program może dostać sam początek lub sam koniec ramki, więc sprawdzaj sumę kontrolną; używaj portu danych, nie diagnostycznego; sterowanie przepływem wyłączone (bez RTS/CTS i DSR — dongle nie ustawia tych sygnałów), DTR włączony (od firmware <code>43bfc50</code>: gdy program, który miał DTR włączony, zamknie port, dane z licznika są odrzucane do ponownego otwarcia portu, ustawienia parametrów, włączenia RTS albo wysłania danych; przy programie, który w ogóle nie włącza DTR, od firmware <code>8cf71f9</code> dongle sam rozpoznaje zamknięcie portu (sprawdzone w Windows 11); gdy program zamyka port dokładnie w chwili przyjścia odpowiedzi i zaraz otwiera go znowu, stara odpowiedź może się w rzadkich przypadkach pojawić, dlatego najlepiej czyścić bufor przed każdym zapytaniem; program, który sam opuści DTR przy otwartym porcie, a potem tylko słucha (SML), przestanie dostawać dane); parzystość „space” nie jest obsługiwana; prędkości 1234 nie ustawiaj nigdy (przełącza dongle w tryb wgrywania). Odczyty automatyczne (bez nikogo przy głowicy) wymagają stałego zasilania głowicy z USB komputera i czasu czuwania „nigdy” — uśpioną głowicę budzi tylko przycisk.</p>
 </section>
 
@@ -721,7 +735,7 @@
     <summary>Głowica — dioda RGB</summary>
     <div class="table-wrap"><table>
       <tr><td><span class="led g blink" aria-hidden="true"></span>krótki zielony błysk co 2 s</td><td>para i łącze z donglem działa</td></tr>
-      <tr><td><span class="led g blink" aria-hidden="true"></span><span class="led r blink" aria-hidden="true"></span>zielony błysk, a zaraz po nim czerwony (co 2 s, kolejno, nie naraz)</td><td>para jest, ale brak łącza (dongle wyłączony / daleko, albo para tylko po tej stronie). Zielony krok jest przygaszony (ok. 50%), żeby oszczędzać akumulator. Wzór obejrzany dotąd tylko na głowicy Bluetooth; na WiFi wynika z kodu</td></tr>
+      <tr><td><span class="led g blink" aria-hidden="true"></span><span class="led r blink" aria-hidden="true"></span>zielony błysk, a zaraz po nim czerwony (co 2 s, kolejno, nie naraz)</td><td>para jest, ale brak łącza (dongle wyłączony / daleko, albo para tylko po tej stronie). Zielony krok jest przygaszony (ok. 50%), żeby oszczędzać akumulator.</td></tr>
       <tr><td><span class="led r blink" aria-hidden="true"></span>krótki czerwony błysk co 2 s</td><td>brak pary</td></tr>
       <tr><td><span class="led" aria-hidden="true" style="border-color:transparent"></span>miga szybko (zielona przy łączu, czerwona bez łącza lub bez pary)</td><td>przesyłanie danych licznika</td></tr>
       <tr><td><span class="led b" aria-hidden="true"></span>niebieska ciągle (przycisk trzymany)</td><td>puść = parowanie</td></tr>
@@ -799,7 +813,7 @@
 <div class="req">
   <strong>Potrzebne:</strong>
   <ul>
-    <li>komputer z <strong>Windows 10 lub 11 (64-bit)</strong> i Bluetooth 4.2 lub nowszym,</li>
+    <li>komputer z <strong>Windows 10 lub 11 (64-bit)</strong> i Bluetooth 4.2 lub nowszym (mostek sprawdzony w Windows 11),</li>
     <li>przeglądarka <strong>Chrome</strong> albo <strong>Edge</strong> i kabel USB-C z przewodami danych (do Kroku 1),</li>
     <li>uprawnienia administratora (do Kroku 2),</li>
     <li>w programie licznika czas oczekiwania na odpowiedź <strong>co najmniej 2 s</strong>, jeśli da się go ustawić (przy wolnym liczniku: czas jego najdłuższej odpowiedzi i jeszcze 2 s).</li>
@@ -882,7 +896,7 @@
   <div class="panel">
     <p>Mostek łączy drugi port pary z głowicą przez Bluetooth. Sam znajduje parę com0com, sam łączy się z głowicą i startuje razem z Windows. Nie wymaga instalowania .NET.</p>
     <p><a class="btn" href="download/opto-bt-mostek-win-x64.zip" download>Pobierz program-mostek (Windows 64-bit, ok. 52 MB)</a></p>
-    <p class="small">Wersja mostka do pobrania: <strong id="mostek-wersja">2026-12-25 10:51 79ceb09</strong>. Swoją zobaczysz w prawym górnym rogu okna mostka. U góry okna widać baterię i siłę sygnału połączonej głowicy (odczyt przy połączeniu, a w czasie pracy programu licznika co ok. 1 minutę, przy ciągłym odczycie bez przerw co ok. 15 minut), a przy słabej baterii pokaże się dymek przy zegarze. Przy uruchomieniu mostek pyta tę stronę o najnowszy numer i gdy jest nowsza wersja, otwiera okno aktualizacji. Pobiera i instaluje ją dopiero, gdy klikniesz <strong>Pobierz i zainstaluj</strong>. Żeby wyłączyć to sprawdzanie, utwórz pusty plik <code>bez-sprawdzania.txt</code> w folderze <code>%LOCALAPPDATA%\OptoBtBridge</code>.</p>
+    <p class="small">Wersja mostka do pobrania: <strong id="mostek-wersja">2026-12-25 11:55 d1496b3</strong>. Swoją zobaczysz w prawym górnym rogu okna mostka. U góry okna widać baterię i siłę sygnału połączonej głowicy (odczyt przy połączeniu, a w czasie pracy programu licznika co ok. 1 minutę, przy ciągłym odczycie bez przerw co ok. 15 minut), a przy słabej baterii pokaże się dymek przy zegarze. Przy uruchomieniu i potem raz na dobę mostek pyta tę stronę o najnowszy numer i gdy jest nowsza wersja, otwiera okno aktualizacji. Pobiera i instaluje ją dopiero, gdy klikniesz <strong>Pobierz i zainstaluj</strong>. Żeby wyłączyć to sprawdzanie, utwórz pusty plik <code>bez-sprawdzania.txt</code> w folderze <code>%LOCALAPPDATA%\OptoBtBridge</code>.</p>
     <p><strong>Aktualizacja:</strong> kliknij „Sprawdź aktualizacje” w oknie mostka (mostek od 25.12.2026) — sam pobierze nową wersję, zainstaluje ją i uruchomi się od nowa. Najpierw zamknij program licznika. Parowanie i ustawienia zostają. Starszy mostek zaktualizuj raz tak jak przy instalacji poniżej.</p>
     <p><strong>Instalacja (raz):</strong></p>
     <ol class="steps">
@@ -903,7 +917,7 @@
     <p><strong>Komunikaty głosowe</strong> (mostek od 23.12.2026): przy otwartym porcie i słabej baterii głowicy mostek oprócz dymka mówi po polsku; mówi też, gdy otwiera okno o nowszej wersji. Domyślnie są włączone. <strong>Wyłączanie i włączanie:</strong> kliknij <strong>prawym przyciskiem</strong> ikonę mostka przy zegarze (czasem pod strzałką ^) i wybierz „Komunikaty głosowe”. Ptaszek oznacza, że są włączone; ustawienie zostaje zapamiętane. Potrzebny jest polski głos Windows — bez niego zostają same dymki.</p>
     <p><img src="menu-glosu.png" width="184" height="87" alt="Menu ikony mostka przy zegarze: Pokaż okno, Instrukcja, Komunikaty głosowe (zaznaczone), Zakończ mostek"></p>
     <p><strong>Ustawienia głowicy w oknie mostka:</strong> kliknij przycisk (działa od razu; przy antenie i czyszczeniu historii zapyta o potwierdzenie; gdy program licznika wysyła zapytania, przyciski są szare, żeby nie opóźniać odczytu, i włączają się ok. 10 s po ostatnim) albo wpisz komendę i naciśnij Enter; <code>pomoc</code> pokazuje listę (<code>stan</code>, <code>antena wew</code> / <code>zew</code>, <code>moc</code>, <code>czuwanie</code>). Komenda <code>log</code> pokazuje historię zdarzeń i problemów głowicy, <code>log czysc</code> ją czyści (nie wpisuj w trakcie odczytu licznika). Masz starszy mostek? Zaktualizuj go.</p>
-    <p><strong>Gdy nie działa</strong> — kliknij „Sprawdź połączenie” w oknie mostka (otwiera je kliknięcie ikony z kropką przy zegarze) i popraw to, co jest na czerwono. Szczegóły są w ostatnim komunikacie w oknie.</p>
+    <p><strong>Gdy nie działa</strong> — kliknij „Sprawdź połączenie” w oknie mostka (otwiera je kliknięcie ikony z kropką przy zegarze) i popraw to, co jest na czerwono albo pomarańczowo. Brak odpowiedzi licznika jest pomarańczowy, a ok. 30 s po ostatnim zapytaniu szary. Szczegóły są w ostatnim komunikacie w oknie.</p>
     <details>
     <summary>Komunikaty mostka — co oznaczają i co zrobić</summary>
     <div class="table-wrap"><table>
@@ -961,12 +975,12 @@
     <p>Mostka nie trzeba zamykać. Gdy Bluetooth w komputerze jest wyłączony, okienko pokaże czerwone pole; włącz Bluetooth, a odblokuje się samo. Jeśli po kliknięciu „Dalej” zostawisz okienko bez działania, zamknie się samo po 5 minutach.</p>
     <p><strong>Zapas</strong> (gdy okienko nie działa): <code>Sparuj.cmd</code> z folderu <code>%LOCALAPPDATA%\OptoBtBridge</code> albo link „Parowanie w czarnym oknie”. Czarne okno prosi o naciśnięcie klawisza, samo zamyka mostek i usuwa stare sparowanie; dopiero gdy o to poprosi, przytrzymaj przycisk głowicy 3–10 s, puść i naciśnij klawisz. Po zamknięciu tego okna w połowie mostek włączy się sam po kilku sekundach; stare parowanie mogło już zostać usunięte — wtedy uruchom parowanie jeszcze raz.</p>
     <p>Przycisk <strong>Nazwij</strong> nadaje głowicy własną nazwę (bez emoji), a <strong>Kopiuj log</strong> kopiuje komunikaty do wysłania przy problemie. <strong>Wyczyść komunikaty</strong> usuwa je z okna i z pliku logu (historia w głowicy zostaje). Czerwony napis <strong>Port com0com niedostępny</strong> oznacza, że brakuje pary portów albo port mostka zajął inny program. <strong>Usuń parowanie</strong> usuwa sparowanie z komputera (głowica nie jest do tego potrzebna); bez wybranej nazwy usuwa parowania wszystkich głowic <code>OptoBT</code>. Parowanie usuwa i dodaje tylko głowicę, którą znajdzie (bez wybranej nazwy, gdy widzi dwie, niczego nie zmienia).</p>
-    <ol class="steps">
+    <ul>
       <li>Sukces: dioda głowicy świeci <strong>2 s na zielono</strong>. Czerwone miganie oznacza, że się nie udało — sparuj jeszcze raz. Sam napis „Sparowane” w Windows nie wystarcza.</li>
       <li>Kilka głowic: na liście <strong>Głowica</strong> u góry okna mostka wybierz jedną — mostek łączy się tylko z nią, a przycisk <strong>Usuń parowanie</strong> dotyczy tylko jej (okienko parowania wybiera tę głowicę, która jest w trybie parowania). „automatycznie” oznacza dowolną sparowaną z tym komputerem. Nowa głowica pojawia się na liście, gdy mostek ją usłyszy, szukając połączenia. Głowicę ze starszym firmware albo przy <code>Sparuj.cmd</code>, gdy komputer ma sparowanych kilka, trzeba przed parowaniem wskazać samemu. Ze skryptu: <code>Sparuj.cmd OptoBT-1234</code>.</li>
       <li>Głowica przyjmuje nowe parowanie <strong>tylko po naciśnięciu przycisku</strong> i pamięta <strong>jeden</strong> komputer: udane parowanie z nowym usuwa poprzedni. Jeśli w pobliżu działa mostek na poprzednim komputerze, zakończ go na czas parowania (prawy przycisk na ikonie przy zegarze, „Zakończ mostek”).</li>
       <li>Po aktualizacji firmware głowicy sparuj raz od nowa — usuwa to sparowania zapisane przez starszą wersję.</li>
-    </ol>
+    </ul>
     <p class="small" style="margin:10px 0 0">Bez skryptu: usuń stare urządzenie <code>OptoBT-…</code> w Windows, otwórz okno parowania przyciskiem, potem Ustawienia → Bluetooth i urządzenia → Dodaj urządzenie → Bluetooth. Sam kreator Ustawień Windows nie był testowany.</p>
   </div>
 </section>
@@ -1091,7 +1105,6 @@
         <tr><td><span class="led m blink" aria-hidden="true"></span>5 magentowych mignięć, potem nic</td><td>układ ≥ 85 °C — ochrona przed przegrzaniem; po ostygnięciu obudź przyciskiem</td></tr>
       </tbody>
     </table></div>
-    <p class="small" style="margin:10px 0 0">Opis diod pochodzi z kodu firmware; na sprzęcie widzieliśmy wzór „brak łącza” (zielony i zaraz po nim czerwony błysk), zieloną diodę przy budzeniu przyciskiem, trzy mignięcia przed uśpieniem oraz — jeszcze na wcześniejszej wersji kodu — zielone miganie przy ruchu danych (po poprawce osobno nieoglądane); 20.12.2026 na zasilaczu także ostrzeżenia o baterii (pomarańczowe błyski i podwójny czerwony), a 21.12.2026 błysk ostrzeżenia o baterii w czasie odczytu SML. Pozostałe sygnały i alarmy nie były oglądane.</p>
   </div>
 </section>
 
@@ -1149,7 +1162,8 @@
     <div class="table-wrap"><table class="hist">
       <thead><tr><th scope="col">Co</th><th scope="col">Wersja</th><th scope="col">Co nowego</th></tr></thead>
       <tbody>
-        <tr><td>Mostek</td><td><code>79ceb09</code></td><td><strong>Aktualna wersja.</strong> Bezpieczniejsza instalacja: gdy zostanie przerwana albo nowa wersja nie wystartuje, wraca poprzednia.</td></tr>
+        <tr><td>Mostek</td><td><code>d1496b3</code></td><td><strong>Aktualna wersja.</strong> Pobrana aktualizacja rozpakowuje się dopiero po zakończeniu odczytu, a przerwa w pracy mostka przy instalacji jest krótsza. Nowsza wersja jest sprawdzana także raz na dobę.</td></tr>
+        <tr><td>Mostek</td><td><code>79ceb09</code></td><td>Bezpieczniejsza instalacja: gdy zostanie przerwana albo nowa wersja nie wystartuje, wraca poprzednia.</td></tr>
         <tr><td>Mostek</td><td><code>735dd85</code></td><td>Aktualizacja jednym kliknięciem w oknie mostka, nowe okno instalacji i skrót w menu Start.</td></tr>
       </tbody>
     </table></div>
@@ -1247,7 +1261,7 @@
       <li>Program, który czeka na odpowiedź bardzo krótko (ok. 0,1 s), może nie dostać odpowiedzi, a bardzo rzadko dostać wartość z poprzedniego zapytania. Ustaw co najmniej 2 s, a jeśli się nie da, nietypową wartość odczytaj drugi raz.</li>
       <li>Dwa zapytania wysłane przez Bluetooth prawie naraz mogą dać złą wartość w dwóch pierwszych odpowiedziach albo brak odpowiedzi. Program powinien poczekać na odpowiedź, zanim wyśle następne zapytanie.</li>
       <li>Głowica WiFi bardzo rzadko restartowała się przy zasypianiu. Zabezpieczenia dodano, a w testach po nich restart się nie powtórzył, ale jego przyczyna nie jest ustalona.</li>
-      <li><strong>Jeszcze nie sprawdzone:</strong> liczniki IEC 62056-21, antena zewnętrzna z podłączoną anteną, pobór prądu w uśpieniu, wielodniowa praca bez przerwy, godzinny odczyt na aktualnej wersji mostka, mostek w Windows 10 oraz ostrzeżenie o słabej baterii i samoczynne wyłączenie w aktualnej wersji WiFi.</li>
+      <li><strong>Jeszcze nie sprawdzone:</strong> liczniki IEC 62056-21, antena zewnętrzna z podłączoną anteną, pobór prądu w uśpieniu, wielodniowa praca bez przerwy, godzinny odczyt na aktualnej wersji mostka, mostek w Windows 10, ostrzeżenie o słabej baterii i samoczynne wyłączenie w aktualnej wersji WiFi oraz część rzadkich sygnałów diod (alarmy).</li>
     </ul>
   </div>
 </section>
