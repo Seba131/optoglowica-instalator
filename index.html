@@ -326,7 +326,7 @@
   <div class="table-wrap"><table class="ver">
     <tr><th scope="row">Głowica WiFi i dongle</th><td><span data-ver-manifest="manifest-opto.json">8cf71f9 (2026-12-23)</span></td><td>instalacja niżej na tej zakładce</td></tr>
     <tr><th scope="row">Głowica Bluetooth</th><td><span data-ver-manifest="manifest-bt.json">2186547 (2026-12-21)</span></td><td>zakładka <a href="#" data-goto="tab-bt">5. Opto BT</a>, Krok 1</td></tr>
-    <tr><th scope="row">Program-mostek (Bluetooth)</th><td><span data-ver-mostek>2026-12-25 11:55 d1496b3</span></td><td>zakładka <a href="#" data-goto="tab-bt">5. Opto BT</a>, Krok 3</td></tr>
+    <tr><th scope="row">Program-mostek (Bluetooth)</th><td><span data-ver-mostek>2026-12-26 16:15 4618edd</span></td><td>zakładka <a href="#" data-goto="tab-bt">5. Opto BT</a>, Krok 3</td></tr>
   </table></div>
   <p class="small" style="margin:10px 0 0"><strong>Masz starszą wersję? Zaktualizuj ją koniecznie</strong> (głowicę WiFi i dongle zawsze razem, potem sparuj). Starsze wersje, zwłaszcza mostek sprzed 23.12.2026, 21:44, mogły w niektórych sytuacjach oddać programowi wartość z innego zapytania. Co się zmieniło: <a href="#" data-goto="tab-hist">6. Historia zmian</a>.</p>
 </div>
@@ -807,7 +807,7 @@
   <ul style="margin:0;padding-left:20px">
     <li><strong>Pierwszy raz:</strong> wykonaj po kolei kroki 1–4.</li>
     <li><strong>Aktualizacja mostka:</strong> tylko Krok 3, bez ponownego parowania.</li>
-    <li><strong>Aktualizacja firmware głowicy:</strong> Krok 1, potem parowanie (Krok 4).</li>
+    <li><strong>Aktualizacja firmware głowicy:</strong> Krok 1, potem parowanie (Krok 4). Gdy jest nowa wersja, mostek sam o tym powie i pokaże, co kliknąć.</li>
   </ul>
 </div>
 
@@ -828,7 +828,7 @@
 
 <div class="grid one">
 
-  <div class="card">
+  <div class="card" id="krok-bt-1" style="scroll-margin-top:130px">
     <h2>Krok 1: firmware BT w głowicy</h2>
     <div class="chip">XIAO ESP32-C6 · tylko głowica (dongle niepotrzebny)</div>
     <div class="msg" style="display:block;margin:0 0 16px;border:2px solid var(--bad);background:var(--bad-soft);color:var(--bad);font-weight:600">
@@ -897,7 +897,7 @@
   <div class="panel">
     <p>Mostek łączy drugi port pary z głowicą przez Bluetooth. Sam znajduje parę com0com, sam łączy się z głowicą i startuje razem z Windows. Nie wymaga instalowania .NET.</p>
     <p><a class="btn" href="download/opto-bt-mostek-win-x64.zip" download>Pobierz program-mostek (Windows 64-bit, ok. 52 MB)</a></p>
-    <p class="small">Wersja mostka do pobrania: <strong id="mostek-wersja">2026-12-25 11:55 d1496b3</strong>. Swoją zobaczysz w prawym górnym rogu okna mostka. U góry okna widać baterię i siłę sygnału połączonej głowicy (odczyt przy połączeniu, a w czasie pracy programu licznika co ok. 1 minutę, przy ciągłym odczycie bez przerw co ok. 15 minut), a przy słabej baterii pokaże się dymek przy zegarze. Przy uruchomieniu i potem raz na dobę mostek pyta tę stronę o najnowszy numer i gdy jest nowsza wersja, otwiera okno aktualizacji. Pobiera i instaluje ją dopiero, gdy klikniesz <strong>Pobierz i zainstaluj</strong>. Żeby wyłączyć to sprawdzanie, utwórz pusty plik <code>bez-sprawdzania.txt</code> w folderze <code>%LOCALAPPDATA%\OptoBtBridge</code>.</p>
+    <p class="small">Wersja mostka do pobrania: <strong id="mostek-wersja">2026-12-26 16:15 4618edd</strong>. Swoją zobaczysz w prawym górnym rogu okna mostka. U góry okna widać baterię i siłę sygnału połączonej głowicy (odczyt przy połączeniu, a w czasie pracy programu licznika co ok. 1 minutę, przy ciągłym odczycie bez przerw co ok. 15 minut), a przy słabej baterii pokaże się dymek przy zegarze. Przy uruchomieniu i potem raz na dobę mostek pyta tę stronę o najnowszy numer i gdy jest nowsza wersja, otwiera okno aktualizacji. Pobiera i instaluje ją dopiero, gdy klikniesz <strong>Pobierz i zainstaluj</strong>. Tak samo sprawdza oprogramowanie połączonej głowicy: gdy jest nowsze, pokazuje dymek, a po jego kliknięciu mówi krok po kroku, co zrobić. Żeby wyłączyć to sprawdzanie, utwórz pusty plik <code>bez-sprawdzania.txt</code> w folderze <code>%LOCALAPPDATA%\OptoBtBridge</code> i uruchom mostek od nowa.</p>
     <p><strong>Aktualizacja:</strong> kliknij „Sprawdź aktualizacje” w oknie mostka (mostek od 25.12.2026) — sam pobierze nową wersję, zainstaluje ją i uruchomi się od nowa. Najpierw zamknij program licznika. Parowanie i ustawienia zostają. Starszy mostek zaktualizuj raz tak jak przy instalacji poniżej.</p>
     <p><strong>Instalacja (raz):</strong></p>
     <ol class="steps">
@@ -915,7 +915,7 @@
     </ol>
     <p><strong>Instrukcja w programie:</strong> przycisk „Instrukcja” w oknie mostka (także w menu ikony przy zegarze). Przy pierwszym uruchomieniu otwiera się sama.</p>
     <p><strong>Sprawdź połączenie:</strong> przycisk w oknie mostka pokazuje kolorami, co działa, a co trzeba poprawić: porty com0com, <code>dcd=ropen</code>, Bluetooth, parowanie, połączenie z głowicą, bateria, sygnał i odpowiedzi licznika. Gdy głowica nie jest sparowana albo mostek nie może się z nią połączyć, jest tam też przycisk „Sparuj głowicę”.</p>
-    <p><strong>Komunikaty głosowe</strong> (mostek od 23.12.2026): przy otwartym porcie i słabej baterii głowicy mostek oprócz dymka mówi po polsku; mówi też, gdy otwiera okno o nowszej wersji. Domyślnie są włączone. <strong>Wyłączanie i włączanie:</strong> kliknij <strong>prawym przyciskiem</strong> ikonę mostka przy zegarze (czasem pod strzałką ^) i wybierz „Komunikaty głosowe”. Ptaszek oznacza, że są włączone; ustawienie zostaje zapamiętane. Potrzebny jest polski głos Windows — bez niego zostają same dymki.</p>
+    <p><strong>Komunikaty głosowe</strong> (mostek od 23.12.2026): przy otwartym porcie i słabej baterii głowicy mostek oprócz dymka mówi po polsku; mówi też, gdy otwiera okno o nowszej wersji i gdy jest nowe oprogramowanie głowicy. Domyślnie są włączone. <strong>Wyłączanie i włączanie:</strong> kliknij <strong>prawym przyciskiem</strong> ikonę mostka przy zegarze (czasem pod strzałką ^) i wybierz „Komunikaty głosowe”. Ptaszek oznacza, że są włączone; ustawienie zostaje zapamiętane. Potrzebny jest polski głos Windows — bez niego zostają same dymki.</p>
     <p><img src="menu-glosu.png" width="184" height="87" alt="Menu ikony mostka przy zegarze: Pokaż okno, Instrukcja, Komunikaty głosowe (zaznaczone), Zakończ mostek"></p>
     <p><strong>Ustawienia głowicy w oknie mostka:</strong> kliknij przycisk (działa od razu; przy antenie i czyszczeniu historii zapyta o potwierdzenie; gdy program licznika wysyła zapytania, przyciski są szare, żeby nie opóźniać odczytu, i włączają się ok. 10 s po ostatnim) albo wpisz komendę i naciśnij Enter; <code>pomoc</code> pokazuje listę (<code>stan</code>, <code>antena wew</code> / <code>zew</code>, <code>moc</code>, <code>czuwanie</code>). Komenda <code>log</code> pokazuje historię zdarzeń i problemów głowicy, <code>log czysc</code> ją czyści (nie wpisuj w trakcie odczytu licznika). Masz starszy mostek? Zaktualizuj go.</p>
     <p><strong>Gdy nie działa</strong> — kliknij „Sprawdź połączenie” w oknie mostka (otwiera je kliknięcie ikony z kropką przy zegarze) i popraw to, co jest na czerwono albo pomarańczowo. Brak odpowiedzi licznika jest pomarańczowy, a ok. 30 s po ostatnim zapytaniu szary. Szczegóły są w ostatnim komunikacie w oknie.</p>
@@ -925,6 +925,7 @@
       <thead><tr><th>Komunikat</th><th>Co zrobić</th></tr></thead>
       <tbody>
         <tr><td>„tryb parowania - mostek się nie łączy”</td><td>Głowica czeka na parowanie (niebieska dioda miga, 60 s). Żeby sparować ją z tym komputerem, kliknij „Sparuj głowicę”; w przeciwnym razie poczekaj — mostek połączy się sam.</td></tr>
+        <tr><td>JEST NOWE OPROGRAMOWANIE GŁOWICY</td><td>w oknie mostka kliknij czerwony przycisk <strong>Zaktualizuj głowicę</strong>, potem „Pokaż, jak zainstalować”; możesz to zrobić później, głowica działa dalej</td></tr>
         <tr><td>Czekam na głowicę</td><td>obudź głowicę przyciskiem; sprawdź, czy na liście „Głowica” u góry okna nie jest wybrana inna; sprawdź, czy nie jest za daleko albo połączona z innym urządzeniem</td></tr>
         <tr><td>Czekam na sparowaną głowicę … W zasięgu jest niesparowana OptoBT-XXXX</td><td>obudź przyciskiem swoją głowicę; jeśli chcesz korzystać z tej w zasięgu, kliknij <strong>Sparuj głowicę</strong></td></tr>
         <tr><td>Windows nie ma sparowania</td><td>w oknie mostka kliknij <strong>Sparuj głowicę</strong></td></tr>
@@ -1159,11 +1160,20 @@
   <h2>Historia zmian</h2>
   <p class="small">Zawsze instaluj najnowsze wersje. Głowicę WiFi i dongle wgrywaj razem.</p>
   <details open>
+    <summary>26 grudnia 2026</summary>
+    <div class="table-wrap"><table class="hist">
+      <thead><tr><th scope="col">Co</th><th scope="col">Wersja</th><th scope="col">Co nowego</th></tr></thead>
+      <tbody>
+        <tr><td>Mostek</td><td><code>4618edd</code></td><td><strong>Aktualna wersja.</strong> Gdy głowica Bluetooth ma starsze oprogramowanie, mostek pokazuje dymek, mówi o tym i prowadzi przez aktualizację krok po kroku.</td></tr>
+      </tbody>
+    </table></div>
+  </details>
+  <details open>
     <summary>25 grudnia 2026</summary>
     <div class="table-wrap"><table class="hist">
       <thead><tr><th scope="col">Co</th><th scope="col">Wersja</th><th scope="col">Co nowego</th></tr></thead>
       <tbody>
-        <tr><td>Mostek</td><td><code>d1496b3</code></td><td><strong>Aktualna wersja.</strong> Pobrana aktualizacja rozpakowuje się dopiero po zakończeniu odczytu, a przerwa w pracy mostka przy instalacji jest krótsza. Nowsza wersja jest sprawdzana także raz na dobę.</td></tr>
+        <tr><td>Mostek</td><td><code>d1496b3</code></td><td>Pobrana aktualizacja rozpakowuje się dopiero po zakończeniu odczytu, a przerwa w pracy mostka przy instalacji jest krótsza. Nowsza wersja jest sprawdzana także raz na dobę.</td></tr>
         <tr><td>Mostek</td><td><code>79ceb09</code></td><td>Bezpieczniejsza instalacja: gdy zostanie przerwana albo nowa wersja nie wystartuje, wraca poprzednia.</td></tr>
         <tr><td>Mostek</td><td><code>735dd85</code></td><td>Aktualizacja jednym kliknięciem w oknie mostka, nowe okno instalacji i skrót w menu Start.</td></tr>
       </tbody>
@@ -1297,6 +1307,14 @@
     const saved = localStorage.getItem("optoTab");
     if (saved && tabs.some((t) => t.id === saved)) showTab(saved);
   } catch (e) {}
+  // Odnośnik z mostka („Zaktualizuj głowicę”): od razu zakładka Opto BT, Krok 1.
+  function openFromHash() {
+    if (location.hash !== "#opto-bt") return;
+    showTab("tab-bt");
+    document.getElementById("krok-bt-1").scrollIntoView();
+  }
+  openFromHash();
+  window.addEventListener("hashchange", openFromHash);
 
   // ------------------------------------------------------------ wersje z manifestów
   document.querySelectorAll("[data-manifest]").forEach(async (el) => {
