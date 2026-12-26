@@ -6,6 +6,7 @@
 <meta name="author" content="Sebastian Piwowarski">
 <meta name="description" content="Instalacja firmware, parowanie i diagnostyka bezprzewodowej optogłowicy i dongla USB prosto z przeglądarki.">
 <title>Optogłowica — instalator</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e21e24'/%3E%3Ctext x='32' y='44' font-family='Segoe UI,Arial,sans-serif' font-size='34' font-weight='bold' text-anchor='middle' fill='white'%3ESP%3C/text%3E%3C/svg%3E">
 <!-- ESP Web Tools 10.4.0 (Apache 2.0) - kopia lokalna, bez zależności od unpkg.com -->
 <script type="module" src="esp-web-tools/install-button.js"></script>
 <style>
@@ -326,7 +327,7 @@
   <div class="table-wrap"><table class="ver">
     <tr><th scope="row">Głowica WiFi i dongle</th><td><span data-ver-manifest="manifest-opto.json">8cf71f9 (2026-12-23)</span></td><td>instalacja niżej na tej zakładce</td></tr>
     <tr><th scope="row">Głowica Bluetooth</th><td><span data-ver-manifest="manifest-bt.json">2186547 (2026-12-21)</span></td><td>zakładka <a href="#" data-goto="tab-bt">5. Opto BT</a>, Krok 1</td></tr>
-    <tr><th scope="row">Program-mostek (Bluetooth)</th><td><span data-ver-mostek>2026-12-26 16:42 dc7cb41</span></td><td>zakładka <a href="#" data-goto="tab-bt">5. Opto BT</a>, Krok 3</td></tr>
+    <tr><th scope="row">Program-mostek (Bluetooth)</th><td><span data-ver-mostek>2026-12-26 17:19 42a5182</span></td><td>zakładka <a href="#" data-goto="tab-bt">5. Opto BT</a>, Krok 3</td></tr>
   </table></div>
   <p class="small" style="margin:10px 0 0"><strong>Masz starszą wersję? Zaktualizuj ją koniecznie</strong> (głowicę WiFi i dongle zawsze razem, potem sparuj). Starsze wersje, zwłaszcza mostek sprzed 23.12.2026, 21:44, mogły w niektórych sytuacjach oddać programowi wartość z innego zapytania. Co się zmieniło: <a href="#" data-goto="tab-hist">6. Historia zmian</a>.</p>
 </div>
@@ -807,7 +808,7 @@
   <ul style="margin:0;padding-left:20px">
     <li><strong>Pierwszy raz:</strong> wykonaj po kolei kroki 1–4.</li>
     <li><strong>Aktualizacja mostka:</strong> tylko Krok 3, bez ponownego parowania.</li>
-    <li><strong>Aktualizacja firmware głowicy:</strong> Krok 1, potem parowanie (Krok 4). Gdy jest nowa wersja, mostek sam o tym powie i pokaże, co kliknąć.</li>
+    <li><strong>Aktualizacja firmware głowicy:</strong> Krok 1, potem parowanie (Krok 4). Gdy jest nowa wersja, mostek (od wersji z 26.12.2026) sam o tym powie i pokaże, co kliknąć.</li>
   </ul>
 </div>
 
@@ -897,7 +898,7 @@
   <div class="panel">
     <p>Mostek łączy drugi port pary z głowicą przez Bluetooth. Sam znajduje parę com0com, sam łączy się z głowicą i startuje razem z Windows. Nie wymaga instalowania .NET.</p>
     <p><a class="btn" href="download/opto-bt-mostek-win-x64.zip" download>Pobierz program-mostek (Windows 64-bit, ok. 52 MB)</a></p>
-    <p class="small">Wersja mostka do pobrania: <strong id="mostek-wersja">2026-12-26 16:42 dc7cb41</strong>. Swoją zobaczysz w prawym górnym rogu okna mostka. U góry okna widać baterię i siłę sygnału połączonej głowicy (odczyt przy połączeniu, a w czasie pracy programu licznika co ok. 1 minutę, przy ciągłym odczycie bez przerw co ok. 15 minut), a przy słabej baterii pokaże się dymek przy zegarze. Przy uruchomieniu, przy łączeniu z głowicą (najwyżej raz na godzinę) i raz na dobę mostek pyta tę stronę o najnowszy numer i gdy jest nowsza wersja, otwiera okno aktualizacji. Pobiera i instaluje ją dopiero, gdy klikniesz <strong>Pobierz i zainstaluj</strong>. Tak samo sprawdza oprogramowanie połączonej głowicy: gdy jest nowsze, pokazuje dymek, a po jego kliknięciu mówi krok po kroku, co zrobić. Żeby wyłączyć to sprawdzanie, utwórz pusty plik <code>bez-sprawdzania.txt</code> w folderze <code>%LOCALAPPDATA%\OptoBtBridge</code> i uruchom mostek od nowa.</p>
+    <p class="small">Wersja mostka do pobrania: <strong id="mostek-wersja">2026-12-26 17:19 42a5182</strong>. Swoją zobaczysz w prawym górnym rogu okna mostka. U góry okna widać baterię i siłę sygnału połączonej głowicy (odczyt przy połączeniu, a w czasie pracy programu licznika co ok. 1 minutę, przy ciągłym odczycie bez przerw co ok. 15 minut), a przy słabej baterii pokaże się dymek przy zegarze. Przy uruchomieniu, przy łączeniu z głowicą (najwyżej raz na godzinę) i raz na dobę mostek pyta tę stronę o najnowszy numer i gdy jest nowsza wersja, otwiera okno aktualizacji. Pobiera i instaluje ją dopiero, gdy klikniesz <strong>Pobierz i zainstaluj</strong>. Tak samo sprawdza oprogramowanie połączonej głowicy: gdy jest nowsze, pokazuje dymek, a po jego kliknięciu mówi krok po kroku, co zrobić. Żeby wyłączyć to sprawdzanie, utwórz pusty plik <code>bez-sprawdzania.txt</code> w folderze <code>%LOCALAPPDATA%\OptoBtBridge</code> i uruchom mostek od nowa.</p>
     <p><strong>Aktualizacja:</strong> kliknij „Sprawdź aktualizacje” w oknie mostka (mostek od 25.12.2026) — sam pobierze nową wersję, zainstaluje ją i uruchomi się od nowa. Najpierw zamknij program licznika. Parowanie i ustawienia zostają. Starszy mostek zaktualizuj raz tak jak przy instalacji poniżej.</p>
     <p><strong>Instalacja (raz):</strong></p>
     <ol class="steps">
@@ -925,7 +926,7 @@
       <thead><tr><th>Komunikat</th><th>Co zrobić</th></tr></thead>
       <tbody>
         <tr><td>„tryb parowania - mostek się nie łączy”</td><td>Głowica czeka na parowanie (niebieska dioda miga, 60 s). Żeby sparować ją z tym komputerem, kliknij „Sparuj głowicę”; w przeciwnym razie poczekaj — mostek połączy się sam.</td></tr>
-        <tr><td>JEST NOWE OPROGRAMOWANIE GŁOWICY</td><td>w oknie mostka kliknij czerwony przycisk <strong>Zaktualizuj głowicę</strong>, potem „Pokaż, jak zainstalować”; możesz to zrobić później, głowica działa dalej</td></tr>
+        <tr><td>JEST NOWE OPROGRAMOWANIE GŁOWICY</td><td>w oknie mostka kliknij czerwony przycisk <strong>Zaktualizuj głowicę</strong>, potem „Pokaż, jak zainstalować”; potrzebny jest kabel USB-C, a po instalacji głowicę paruje się od nowa; możesz to zrobić później, głowica działa dalej</td></tr>
         <tr><td>Czekam na głowicę</td><td>obudź głowicę przyciskiem; sprawdź, czy na liście „Głowica” u góry okna nie jest wybrana inna; sprawdź, czy nie jest za daleko albo połączona z innym urządzeniem</td></tr>
         <tr><td>Czekam na sparowaną głowicę … W zasięgu jest niesparowana OptoBT-XXXX</td><td>obudź przyciskiem swoją głowicę; jeśli chcesz korzystać z tej w zasięgu, kliknij <strong>Sparuj głowicę</strong></td></tr>
         <tr><td>Windows nie ma sparowania</td><td>w oknie mostka kliknij <strong>Sparuj głowicę</strong></td></tr>
@@ -1164,7 +1165,8 @@
     <div class="table-wrap"><table class="hist">
       <thead><tr><th scope="col">Co</th><th scope="col">Wersja</th><th scope="col">Co nowego</th></tr></thead>
       <tbody>
-        <tr><td>Mostek</td><td><code>dc7cb41</code></td><td><strong>Aktualna wersja.</strong> Mostek sprawdza, czy jest nowsza wersja, także przy łączeniu z głowicą (najwyżej raz na godzinę).</td></tr>
+        <tr><td>Mostek</td><td><code>42a5182</code></td><td><strong>Aktualna wersja.</strong> Drobne poprawki: komunikat „Gotowe” po aktualizacji głowicy czeka na koniec odczytu, a po braku internetu mostek szybciej ponawia sprawdzanie wersji.</td></tr>
+        <tr><td>Mostek</td><td><code>dc7cb41</code></td><td>Mostek sprawdza, czy jest nowsza wersja, także przy łączeniu z głowicą (najwyżej raz na godzinę).</td></tr>
         <tr><td>Mostek</td><td><code>4618edd</code></td><td>Gdy głowica Bluetooth ma starsze oprogramowanie, mostek pokazuje dymek, mówi o tym i prowadzi przez aktualizację krok po kroku.</td></tr>
       </tbody>
     </table></div>
